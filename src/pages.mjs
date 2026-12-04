@@ -1,8 +1,13 @@
 // Page bodies. Each function returns a page object for layout.render().
-import { SITE, SERVICES, WORK, ARTICLES, FAQ, CAREER, TALKS, SPEAKING_INTRO, SPEAKING_TOPICS } from './data.mjs';
+import { SITE, SERVICES, WORK, VENTURES, ARTICLES, FAQ, CAREER, TALKS, SPEAKING_INTRO, SPEAKING_TOPICS } from './data.mjs';
 import { esc, linker, abs, svc, wrk, book, kicker, cover, ARROW, ARROW_OUT, faqNode, businessNode, personNode, websiteNode } from './layout.mjs';
 
+// Drafts never reach a page: every list of articles goes through this.
 const published = () => ARTICLES.filter((a) => a.status === 'published');
+const ALL_WORK = [...WORK, ...VENTURES];
+const isVenture = (w) => VENTURES.includes(w);
+const ideasFor = (pred) => published().filter(pred);
+const ideasBlock = (L, ideas) => ideas.length ? `<div class="ideas rv"><p class="ideas-h">From the notebook</p><ul>${ideas.map((a) => `<li><a href="${L(`insights/${a.slug}/`)}"><span>${esc(a.topic)}</span>${esc(a.title)}</a></li>`).join('')}</ul></div>` : '';
 
 // ---------- Shared components ----------
 function hero(L, { k, title, lede, actions = '', aside = '', cls = '' }) {
@@ -43,7 +48,7 @@ function workCard(L, w, i = 0) {
       <p class="wc-meta"><span>${esc(w.client)}</span><span>${esc(w.where)}</span></p>
       <h3 class="wc-title">${esc(w.name)}</h3>
       <p class="wc-sum">${esc(w.summary)}</p>
-      <span class="wc-more">Read the case study ${ARROW}</span>
+      <span class="wc-more">${isVenture(w) ? 'Read the story' : 'Read the case study'} ${ARROW}</span>
     </div>
   </a>
   <p class="wc-svc"><span class="sr-only">Services used: </span>${w.services.map((s) => `<a href="${L(`services/${s}/`)}">${esc(svc(s).short)}</a>`).join('')}</p>
@@ -70,14 +75,16 @@ function servicesIndex(L, { compact = false } = {}) {
 }
 
 // The connection map: services, work and ideas, with the threads between them.
+// Only published articles appear; with none yet, the map has two columns.
 function connectionMap(L) {
   const links = new Map();
   const add = (a, b) => { (links.get(a) || links.set(a, new Set()).get(a)).add(b); (links.get(b) || links.set(b, new Set()).get(b)).add(a); };
-  WORK.forEach((w) => w.services.forEach((s) => add(`s-${s}`, `w-${w.slug}`)));
-  ARTICLES.forEach((a) => { a.work.forEach((w) => add(`w-${w}`, `a-${a.slug}`)); a.services.forEach((s) => add(`s-${s}`, `a-${a.slug}`)); });
+  const ideas = published();
+  ALL_WORK.forEach((w) => w.services.forEach((s) => add(`s-${s}`, `w-${w.slug}`)));
+  ideas.forEach((a) => { a.work.forEach((w) => add(`w-${w}`, `a-${a.slug}`)); a.services.forEach((s) => add(`s-${s}`, `a-${a.slug}`)); });
   const attr = (id) => `data-node="${id}" data-links="${[...(links.get(id) || [])].join(' ')}"`;
-  const pub = new Set(published().map((a) => a.slug));
-  return `<div class="cmap" data-cmap>
+  return `<p class="cmap-hint">Hover over anything, or move through with the Tab key, to see what it connects to.</p>
+<div class="cmap${ideas.length ? '' : ' cmap-2'}" data-cmap>
   <svg class="cmap-lines" aria-hidden="true"></svg>
   <div class="cmap-col">
     <p class="cmap-h"><span>01</span> What I do</p>
@@ -85,16 +92,13 @@ function connectionMap(L) {
   </div>
   <div class="cmap-col">
     <p class="cmap-h"><span>02</span> Where I did it</p>
-    ${WORK.map((w) => `<a class="cmap-node" href="${L(`work/${w.slug}/`)}" ${attr(`w-${w.slug}`)}><span class="cn-k">${esc(w.sector)}</span>${esc(w.name)}</a>`).join('\n    ')}
+    ${ALL_WORK.map((w) => `<a class="cmap-node" href="${L(`work/${w.slug}/`)}" ${attr(`w-${w.slug}`)}><span class="cn-k">${esc(isVenture(w) ? w.kind : w.sector)}</span>${esc(w.name)}</a>`).join('\n    ')}
   </div>
-  <div class="cmap-col">
+  ${ideas.length ? `<div class="cmap-col">
     <p class="cmap-h"><span>03</span> What I learned</p>
-    ${ARTICLES.map((a) => pub.has(a.slug)
-      ? `<a class="cmap-node idea" href="${L(`insights/${a.slug}/`)}" ${attr(`a-${a.slug}`)}><span class="cn-k">${esc(a.topic)}</span>${esc(a.question)}</a>`
-      : `<a class="cmap-node idea" href="${L('insights/')}#${a.slug}" ${attr(`a-${a.slug}`)}><span class="cn-k">${esc(a.topic)} · in draft</span>${esc(a.question)}</a>`).join('\n    ')}
-  </div>
-</div>
-<p class="cmap-hint">Hover or tap anything to see what it connects to.</p>`;
+    ${ideas.map((a) => `<a class="cmap-node idea" href="${L(`insights/${a.slug}/`)}" ${attr(`a-${a.slug}`)}><span class="cn-k">${esc(a.topic)}</span>${esc(a.question)}</a>`).join('\n    ')}
+  </div>` : ''}
+</div>`;
 }
 
 function steps(items) {
@@ -129,7 +133,7 @@ export function home() {
   const L = linker(path);
   const problems = [
     ['operations', 'Operations are messy and everything runs through one person', 'business-consulting', 'See the problem clearly, then fix how it runs', 'I sit with how the work really moves through your business, find where it breaks, and agree on a practical path before anyone talks about software. Sometimes the fix is a process. Sometimes it is a tool. You will know which, and why.', 'rebuildmeconnect', 'RebuildMeConnect started as a consulting engagement. The portal came after the process made sense.'],
-    ['software', 'We need a tool built for how we actually work', 'custom-software', 'A tool shaped around your work, not the other way round', 'Off the shelf software makes your team bend to fit it. I build the system around the way your people already work, then make it fast, clear, and easy to hand over.', 'quickpos', 'QuickPOS runs a multi store retailer in Jamaica, and Spanvo runs the back office for GTA trades shops.'],
+    ['software', 'We need a tool built for how we actually work', 'custom-software', 'A tool shaped around your work, not the other way round', 'Off the shelf software makes your team bend to fit it. I build the system around the way your people already work, then make it fast, clear, and easy to hand over.', 'quickpos', 'QuickPOS was built around how a multi store retailer in Jamaica sells, and Spanvo, my own product, covers the back office for small GTA trades shops.'],
     ['ai', 'We need AI and data that actually help, not hype', 'ai-and-data', 'AI that hands time back to your people', 'I start with the hours your team loses to repetitive work and the numbers nobody trusts. Then I put dashboards and AI assistance on top of your own information, so decisions get clearer and the busywork shrinks.', 'rebuildmeconnect', 'RebuildMeConnect handles summaries and matching inside the system, so facilitators spend their time with people.'],
     ['website', 'Our website does not bring work in', 'websites', 'A website that earns its keep', 'A good site has one clear job on every page and loads fast on a phone. I build that, then add the installable app, so your business sits on your customer’s home screen with no App Store in between.', 'cara-burke', 'The Cara Burke site is live at her own domain with booking forms and a working contact path.'],
   ];
@@ -142,10 +146,10 @@ ${hero(L, {
     lede: 'For small businesses and nonprofits in the GTA that have outgrown spreadsheets, group chats and memory. Consulting first, then the software, AI and websites that follow from it.',
     actions: `${book('Book a call', 'btn btn-gold btn-lg')}<a class="btn btn-line on-dark" href="${L('work/')}">See the work</a>`,
     aside: `${rings('hero-rings')}
-      <a class="founder" href="${L('about/')}"><img src="${L('assets/joel-callou-thumb.jpg')}" alt="" width="56" height="56" /><span><strong>Joel Callou, founder.</strong> Law at UWI, the FIFA Innovation Lab, AI and data at Skillhat. You work with me from the first call to handover.</span></a>`,
+      <a class="founder" href="${L('about/')}"><img src="${L('assets/joel-callou-thumb.jpg')}" alt="" width="56" height="56" /><span><strong>Joel Callou, founder.</strong> Studied law, then senior business analyst at Skillhat. You work with me from the first call to handover.</span></a>`,
   })}
 
-${marquee(['Nonprofits', 'Small businesses', 'Trades', 'Retail', 'Hospitality', 'Greater Toronto Area', 'Canada', 'United States', 'Jamaica'])}
+${marquee(['Nonprofits', 'Small businesses', 'Trades', 'Retail', 'Hospitality', 'Greater Toronto Area', 'Canada', 'The Caribbean', 'Anywhere online'])}
 
 <section class="sec" id="start">
   <div class="wrap">
@@ -176,7 +180,7 @@ ${marquee(['Nonprofits', 'Small businesses', 'Trades', 'Retail', 'Hospitality', 
 
 <section class="sec sec-dark" id="connected">
   <div class="wrap">
-    ${sectionHead('03', 'How it connects', 'Every build starts <em>as a conversation.</em>', 'The services, the work and the lessons are one practice. Follow a thread from the problem to the build to what it taught me.')}
+    ${sectionHead('03', 'How it connects', 'Every build starts <em>as a conversation.</em>', 'The services and the work are one practice. Follow a thread from the problem to the build that answered it.')}
     ${connectionMap(L)}
   </div>
 </section>
@@ -186,6 +190,10 @@ ${marquee(['Nonprofits', 'Small businesses', 'Trades', 'Retail', 'Hospitality', 
     ${sectionHead('04', 'Selected work', 'Work you <em>can check.</em>', 'Real builds, live now, described the way the clients would describe them. No invented numbers, no borrowed results.')}
     <div class="work-grid">
       ${WORK.map((w, i) => workCard(L, w, i)).join('\n      ')}
+    </div>
+    <div class="ventures rv">
+      <p class="ideas-h">Also building</p>
+      <ul>${VENTURES.map((v) => `<li><a href="${L(`work/${v.slug}/`)}"><span>${esc(v.kind)} · ${esc(v.when)}</span><strong>${esc(v.name)}</strong> ${esc(v.summary)}</a></li>`).join('')}</ul>
     </div>
     <p class="more-link rv"><a href="${L('work/')}">All work, and how each one connects ${ARROW}</a></p>
   </div>
@@ -210,8 +218,8 @@ ${marquee(['Nonprofits', 'Small businesses', 'Trades', 'Retail', 'Hospitality', 
     <div class="founder-copy">
       ${kicker('06', 'The founder')}
       <blockquote class="pull rv"><p>Technology should <em>amplify people,</em> not replace them.</p></blockquote>
-      <p class="rv">I started out in law, trained at the University of the West Indies, and built a career on walking into a room, understanding people fast, and getting complicated work moving. That path ran through the FIFA Innovation Lab, AI and data work at Skillhat, and acquisitions at Obsidi by BPTN.</p>
-      <p class="rv">Callou Consulting is where those threads meet. I am also a two-time guest speaker for <a href="${L('speaking/')}">Jays Care Foundation</a>, the Toronto Blue Jays\u2019 charity, talking with young people about how a career or a business actually starts.</p>
+      <p class="rv">I studied law at the University of the West Indies. At Skillhat I started in the cohort and became a senior business analyst, and at Touch of Class Soccer I ran growth as Director of Growth and Business. The job was always the same one: understand people fast and get complicated work moving.</p>
+      <p class="rv">Callou Consulting is where those threads meet. I also founded <a href="${L('work/openpinna/')}">OpenPinna</a>, an AI startup for public safety, and I speak for <a href="${L('speaking/')}">Jays Care Foundation, YRDSB and NACCA</a> about how a career or a business actually starts.</p>
       <p class="rv"><a class="text-link" href="${L('about/')}">The longer story ${ARROW}</a></p>
     </div>
   </div>
@@ -283,8 +291,8 @@ ${hero(L, {
 export function servicePage(s, i) {
   const path = `services/${s.slug}/`;
   const L = linker(path);
-  const work = WORK.filter((w) => w.services.includes(s.slug));
-  const ideas = ARTICLES.filter((a) => a.services.includes(s.slug));
+  const work = ALL_WORK.filter((w) => w.services.includes(s.slug));
+  const ideas = ideasFor((a) => a.services.includes(s.slug));
   const others = SERVICES.filter((o) => o.slug !== s.slug);
   const nxt = SERVICES[i + 1];
   const body = `
@@ -323,7 +331,7 @@ ${hero(L, {
   <div class="wrap">
     ${sectionHead('05', 'In practice', `Where I have <em>done this.</em>`)}
     <div class="work-grid">${work.map((w, j) => workCard(L, w, j)).join('')}</div>
-    ${ideas.length ? `<div class="ideas rv"><p class="ideas-h">From the notebook</p><ul>${ideas.map((a) => `<li><a href="${L('insights/')}#${a.slug}"><span>${esc(a.topic)}</span>${esc(a.title)}</a></li>`).join('')}</ul></div>` : ''}
+    ${ideasBlock(L, ideas)}
   </div>
 </section>
 <section class="sec">
@@ -358,93 +366,117 @@ ${hero(L, {
 }
 
 // ---------- Work ----------
+function workRows(L, list, label) {
+  return `<ol class="work-list">
+      ${list.map((w, i) => `<li class="rv">
+        <a class="wl-row" href="${L(`work/${w.slug}/`)}">
+          <span class="wl-n">0${i + 1}</span>
+          <span class="wl-cover">${cover(w, { label: false })}</span>
+          <span class="wl-main"><span class="wl-name">${esc(w.name)}</span><span class="wl-sum">${esc(w.summary)}</span></span>
+          <span class="wl-meta"><span>${esc(w.kind)}</span><span>${esc(label(w))}</span></span>
+          <span class="wl-go" aria-hidden="true">${ARROW}</span>
+        </a>
+      </li>`).join('\n      ')}
+    </ol>`;
+}
+
 export function workPage() {
   const path = 'work/';
   const L = linker(path);
   const body = `
 ${hero(L, {
-    k: '<span>Work</span><span>Live builds</span>',
+    k: '<span>Work</span><span>Live builds and ventures</span>',
     title: lines(['Work you', '<em>can check.</em>']),
-    lede: 'Real builds, live now, described the way the clients would describe them. No invented numbers, no borrowed results.',
+    lede: 'Real builds, described the way the clients would describe them, and the ventures I am building myself. No invented numbers, no borrowed results.',
     actions: book('Book a call', 'btn btn-gold btn-lg'),
     aside: rings('hero-rings'),
   })}
 <section class="sec">
   <div class="wrap">
-    <ol class="work-list">
-      ${WORK.map((w, i) => `<li class="rv">
-        <a class="wl-row" href="${L(`work/${w.slug}/`)}">
-          <span class="wl-n">0${i + 1}</span>
-          <span class="wl-cover">${cover(w, { label: false })}</span>
-          <span class="wl-main"><span class="wl-name">${esc(w.name)}</span><span class="wl-sum">${esc(w.summary)}</span></span>
-          <span class="wl-meta"><span>${esc(w.kind)}</span><span>${esc(w.sector)} · ${esc(w.where)}</span></span>
-          <span class="wl-go" aria-hidden="true">${ARROW}</span>
-        </a>
-      </li>`).join('\n      ')}
-    </ol>
+    ${sectionHead('01', 'Client work', 'Built for <em>real operations.</em>', 'Each one started as a conversation about how the work runs.')}
+    ${workRows(L, WORK, (w) => `${w.sector} · ${w.when}`)}
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    ${sectionHead('02', 'Ventures', 'What I am <em>building myself.</em>', 'A startup I founded, and a division of Callou Consulting. Where each one stands, plainly.')}
+    ${workRows(L, VENTURES, (w) => `${w.sector} · ${w.when}`)}
   </div>
 </section>
 <section class="sec sec-dark">
   <div class="wrap">
-    ${sectionHead('02', 'How it connects', 'Each build, <em>and what it took.</em>', 'Which services went into each piece of work, and what each one taught me.')}
+    ${sectionHead('03', 'How it connects', 'Each build, <em>and what it took.</em>', 'Which services went into each piece of work.')}
     ${connectionMap(L)}
   </div>
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('03', 'On stage', 'Beyond <em>client work.</em>', 'Talks for Jays Care Foundation, the Toronto Blue Jays\u2019 charity, and for NACCA in Newmarket.')}
+    ${sectionHead('04', 'On stage', 'Beyond <em>client work.</em>', 'Talks and workshops for Jays Care Foundation, the York Region District School Board and NACCA.')}
     ${talksList(L, { compact: true })}
     <p class="more-link rv"><a href="${L('speaking/')}">Speaking ${ARROW}</a></p>
   </div>
 </section>`;
   return {
     path, body,
-    title: 'Work: case studies from GTA nonprofits, retail, trades and more',
-    description: 'Case studies by Joel Callou: RebuildMeConnect for a youth nonprofit, QuickPOS for a retailer in Jamaica, Spanvo for GTA trades shops, and the Cara Burke website.',
+    title: 'Work: case studies and ventures by Joel Callou',
+    description: 'Case studies by Joel Callou for a youth nonprofit, a retailer, trades shops and a coach, plus his ventures OpenPinna and Demand Trades.',
     crumbs: [['Home', ''], ['Work', path]],
     pageType: 'CollectionPage',
     schema: [{
-      '@type': 'ItemList', '@id': abs(path + '#list'), name: 'Case studies',
-      itemListElement: WORK.map((w, i) => ({ '@type': 'ListItem', position: i + 1, name: w.name, url: abs(`work/${w.slug}/`) })),
+      '@type': 'ItemList', '@id': abs(path + '#list'), name: 'Case studies and ventures',
+      itemListElement: ALL_WORK.map((w, i) => ({ '@type': 'ListItem', position: i + 1, name: w.name, url: abs(`work/${w.slug}/`) })),
     }],
     next: [WORK[0].name, `work/${WORK[0].slug}/`, 'Case study 01'],
   };
 }
 
-export function caseStudy(w, i) {
+export function caseStudy(w) {
   const path = `work/${w.slug}/`;
   const L = linker(path);
-  const nxt = WORK[i + 1];
-  const ideas = ARTICLES.filter((a) => a.work.includes(w.slug));
+  const venture = isVenture(w);
+  const list = venture ? VENTURES : WORK;
+  const i = list.indexOf(w);
+  const nxt = ALL_WORK[ALL_WORK.indexOf(w) + 1];
+  const label = (x) => isVenture(x) ? `Venture 0${VENTURES.indexOf(x) + 1}` : `Case study 0${WORK.indexOf(x) + 1}`;
+  const ideas = ideasFor((a) => a.work.includes(w.slug));
+  const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  const ext = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+  let n = 0;
+  const ch = (title, inner) => `<div class="chapter rv">${kicker(`0${++n}`, title)}${inner}</div>`;
   const body = `
 ${hero(L, {
     cls: 'hero-case',
-    k: `<span>Case study 0${i + 1} / 0${WORK.length}</span><span>${esc(w.kind)}</span>`,
+    k: `<span>${label(w)} / 0${list.length}</span><span>${esc(w.kind)}</span>`,
     title: lines([esc(w.name)]),
     lede: esc(w.summary),
-    actions: w.url ? `<a class="btn btn-line on-dark" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.urlLabel)} ${ARROW_OUT}</a>` : '',
+    actions: [
+      w.url ? `<a class="btn btn-line on-dark" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.urlLabel)} ${ARROW_OUT}</a>` : '',
+      w.video ? `<a class="btn btn-line on-dark" href="${esc(w.video)}" target="_blank" rel="noopener">Watch the walkthrough ${ARROW_OUT}</a>` : '',
+    ].join(''),
   })}
 <div class="case-cover"><div class="wrap">${cover(w, { label: false })}</div></div>
 <section class="sec">
   <div class="wrap case-grid">
-    <aside class="facts rv" aria-label="Project facts">
+    <aside class="facts rv" aria-label="${venture ? 'Venture' : 'Project'} facts">
       <dl>
-        <div><dt>Client</dt><dd>${esc(w.client)}</dd></div>
+        <div><dt>${venture ? 'Role' : 'Client'}</dt><dd>${esc(w.client)}</dd></div>
+        <div><dt>When</dt><dd>${esc(w.when)}</dd></div>
         <div><dt>Sector</dt><dd>${esc(w.sector)}</dd></div>
         <div><dt>Where</dt><dd>${esc(w.where)}</dd></div>
         <div><dt>Services</dt><dd>${w.services.map((s) => `<a href="${L(`services/${s}/`)}">${esc(svc(s).short)}</a>`).join('<br>')}</dd></div>
-        ${w.url ? `<div><dt>Live</dt><dd><a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.url.replace(/^https?:\/\//, ''))}</a></dd></div>` : ''}
+        ${w.url ? `<div><dt>Live</dt><dd>${ext(w.url, host(w.url))}</dd></div>` : ''}
+        ${w.video ? `<div><dt>Video</dt><dd>${ext(w.video, 'Product walkthrough')}</dd></div>` : ''}
       </dl>
     </aside>
     <div class="case-body">
-      <div class="chapter rv">${kicker('01', 'The problem')}<p class="lead">${esc(w.problem)}</p></div>
-      <div class="chapter rv">${kicker('02', 'What I built')}<p class="lead">${esc(w.built)}</p>
-        <ul class="features">${w.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div>
-      <div class="chapter rv">${kicker('03', 'Where it stands')}<p class="lead">${esc(w.status)}</p></div>
-      <blockquote class="pull rv"><p>${esc(w.lesson)}</p><footer>What it taught me</footer></blockquote>
-      <!-- TODO(Joel): when the client agrees, add their words here, word for word:
+      ${ch('The problem', `<p class="lead">${esc(w.problem)}</p>`)}
+      ${ch(venture ? 'What it is' : 'What I built', `<p class="lead">${esc(w.built)}</p><ul class="features">${w.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>`)}
+      ${ch('Where it stands', `<p class="lead">${esc(w.status)}</p>`)}
+      ${w.milestones ? ch('Milestones', `<ol class="milestones">${w.milestones.map(([d, t]) => `<li><span>${esc(d)}</span>${esc(t)}</li>`).join('')}</ol>`) : ''}
+      <blockquote class="pull rv"><p>${esc(w.lesson)}</p><footer>${venture ? 'The idea' : 'What it taught me'}</footer></blockquote>
+      ${venture ? '' : `<!-- TODO(Joel): when the client agrees, add their words here, word for word:
       <figure class="quote"><blockquote><p>"Client's words."</p></blockquote><figcaption><strong>Name</strong>, Role, ${esc(w.client)}</figcaption></figure>
-      -->
+      -->`}
     </div>
   </div>
 </section>
@@ -452,29 +484,38 @@ ${hero(L, {
   <div class="wrap">
     <p class="also-h rv">The services behind it</p>
     <ul class="also">${w.services.map((s) => `<li class="rv"><a href="${L(`services/${s}/`)}"><span class="svc-n">${svc(s).n}</span>${esc(svc(s).short)}${ARROW}</a></li>`).join('')}</ul>
-    ${ideas.length ? `<div class="ideas rv"><p class="ideas-h">From the notebook</p><ul>${ideas.map((a) => `<li><a href="${L('insights/')}#${a.slug}"><span>${esc(a.topic)}</span>${esc(a.title)}</a></li>`).join('')}</ul></div>` : ''}
+    ${ideasBlock(L, ideas)}
   </div>
 </section>
 <section class="sec sec-tight">
   <div class="wrap case-cta rv">
-    <p class="h3">Something like this in your week?</p>
+    <p class="h3">${venture ? 'Want to talk about it?' : 'Something like this in your week?'}</p>
     ${book('Book a call', 'btn btn-gold')}
   </div>
 </section>`;
+  const schema = venture
+    ? [{
+      '@type': 'Organization', '@id': abs(path + '#work'), name: w.name, description: w.summary, url: w.url || abs(path),
+      founder: { '@id': abs('#joel') },
+      ...(w.slug === 'demand-trades' ? { parentOrganization: { '@id': abs('#business') } } : {}),
+      ...(w.url ? { sameAs: [w.url, ...(w.video ? [w.video] : [])] } : {}),
+      knowsAbout: w.features,
+    }]
+    : [{
+      '@type': 'CreativeWork', '@id': abs(path + '#work'), name: w.name, description: w.built, url: abs(path),
+      creator: { '@id': abs('#joel') }, publisher: { '@id': abs('#business') },
+      about: { '@type': 'Organization', name: w.client },
+      keywords: [w.sector, w.kind, ...w.services.map((s) => svc(s).short)].join(', '),
+      ...(w.url ? { sameAs: w.url } : {}),
+    }];
   return {
     path, body,
     title: w.title,
     description: w.description,
     crumbs: [['Home', ''], ['Work', 'work/'], [w.name, path]],
     about: abs(path + '#work'),
-    schema: [{
-      '@type': 'CreativeWork', '@id': abs(path + '#work'), name: w.name, description: w.built, url: abs(path),
-      creator: { '@id': abs('#joel') }, publisher: { '@id': abs('#business') },
-      about: { '@type': 'Organization', name: w.client },
-      keywords: [w.sector, w.kind, ...w.services.map((s) => svc(s).short)].join(', '),
-      ...(w.url ? { sameAs: w.url } : {}),
-    }],
-    next: nxt ? [nxt.name, `work/${nxt.slug}/`, `Case study 0${i + 2}`] : ['About Joel', 'about/', 'Who does the work'],
+    schema,
+    next: nxt ? [nxt.name, `work/${nxt.slug}/`, label(nxt)] : ['About Joel', 'about/', 'Who does the work'],
   };
 }
 
@@ -487,7 +528,7 @@ ${hero(L, {
     cls: 'hero-about',
     k: '<span>About</span><span>Joel Callou, founder</span>',
     title: lines(['Where the', '<em>threads meet.</em>']),
-    lede: 'Law, innovation, AI and data, acquisitions. Callou Consulting is what happens when one person who has worked all of those rooms sits down with a small business and asks what is really going on.',
+    lede: 'Law, business analysis, innovation, growth. Callou Consulting is what happens when one person who has worked all of those rooms sits down with a small business and asks what is really going on.',
     actions: `${book('Book a call', 'btn btn-gold btn-lg')}<a class="btn btn-line on-dark" data-linkedin href="#" target="_blank" rel="noopener" hidden>LinkedIn ${ARROW_OUT}</a>`,
     aside: `<figure class="portrait hero-portrait"><img src="${L('assets/joel-callou-800.webp')}" alt="Portrait of Joel Callou, founder of Callou Consulting" width="800" height="1044" fetchpriority="high" /></figure>`,
   })}
@@ -495,9 +536,9 @@ ${hero(L, {
   <div class="wrap split">
     <div>${sectionHead('01', 'The story', 'Understand people fast. <em>Get the work moving.</em>')}</div>
     <div class="prose rv">
-      <p class="lead">Joel Callou started out in law, trained at the University of the West Indies, and built a career on the thing he does best: walking into a room, understanding people fast, and getting complicated work moving.</p>
-      <p>That path ran through innovation work at the FIFA Innovation Lab, where he worked on dashboards tied to goal line and VAR technology, then senior business analysis and AI and data work at Skillhat, acquisitions at Obsidi by BPTN, and account work at Mears Media. At Touch of Class he worked marketing and acquisitions, close to the ground with a community sports academy.</p>
-      <p>Callou Consulting is where those threads meet. The first client engagement, <a href="${L('work/rebuildmeconnect/')}">RebuildMeConnect for RebuildMe Inc.</a>, set the pattern that still holds: understand the operation first, then build the tool the operation actually needs. The firm works with clients in Canada, the US, and Jamaica, and the point of view has not changed.</p>
+      <p class="lead">Joel Callou studied law at the University of the West Indies, then built a career on the thing he does best: walking into a room, understanding people fast, and getting complicated work moving.</p>
+      <p>That path ran through account work at Mears Media in Kingston, member acquisition at Obsidi by BPTN, Skillhat, where he started in the cohort and became a senior business analyst, and growth at Touch of Class Soccer, a community sports academy, as Director of Growth and Business.</p>
+      <p>Callou Consulting is where those threads meet. The first client engagement, <a href="${L('work/rebuildmeconnect/')}">RebuildMeConnect for Re-Build Me Inc.</a>, set the pattern that still holds: understand the operation first, then build the tool the operation actually needs. Alongside the client work he founded <a href="${L('work/openpinna/')}">OpenPinna</a>, an AI startup for public safety, runs <a href="${L('work/demand-trades/')}">Demand Trades</a> as a division of the firm, and writes the <a href="${SITE.newsletter.substack}" target="_blank" rel="noopener">${SITE.newsletter.name}</a> newsletter.</p>
     </div>
   </div>
 </section>
@@ -517,7 +558,7 @@ ${hero(L, {
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('03', 'On stage', 'In the room, <em>beyond client work.</em>', 'Twice a guest speaker for Jays Care Foundation, the Toronto Blue Jays\u2019 charity, and a session leader for NACCA.')}
+    ${sectionHead('03', 'On stage', 'In the room, <em>beyond client work.</em>', 'Twice a guest speaker for Jays Care Foundation, the Toronto Blue Jays\u2019 charity, keynote speaker for the York Region District School Board, and a panelist and workshop lead for NACCA.')}
     ${talksList(L)}
     <p class="more-link rv"><a href="${L('speaking/')}">Speaking, and how to book me ${ARROW}</a></p>
   </div>
@@ -536,7 +577,7 @@ ${hero(L, {
   return {
     path, body, bodyClass: 'page-about',
     title: 'About Joel Callou, founder of Callou Consulting',
-    description: 'Joel Callou: law at the University of the West Indies, the FIFA Innovation Lab, AI and data at Skillhat, acquisitions at Obsidi by BPTN. Now founder of Callou Consulting, Toronto.',
+    description: 'Joel Callou studied law at UWI, then became a senior business analyst at Skillhat. Founder of Callou Consulting and the OpenPinna AI startup.',
     crumbs: [['Home', ''], ['About', path]],
     pageType: 'ProfilePage',
     about: abs('#joel'),
@@ -554,7 +595,7 @@ export function speakingPage() {
 ${hero(L, {
     k: '<span>Speaking</span><span>Careers, business, AI</span>',
     title: lines(['How a career', '<em>actually starts.</em>']),
-    lede: 'Talks and sessions for young people, community organizations and teams. Straight answers about skills, mistakes, money and the network, from someone who went from law to innovation to running a business.',
+    lede: 'Keynotes, panels and workshops for young people, schools, community organizations and teams. Straight answers about skills, mistakes, money and the network, from someone who went from law to innovation to running a business.',
     actions: `<a class="btn btn-gold btn-lg" href="mailto:${SITE.email}?subject=${encodeURIComponent('Speaking request for Joel Callou')}">Ask about a talk</a>${book('Book a call', 'btn btn-line on-dark')}`,
     aside: `<figure class="portrait hero-portrait"><img src="${L('assets/joel-callou-800.webp')}" alt="Portrait of Joel Callou, guest speaker" width="800" height="1044" fetchpriority="high" /></figure>`,
   })}
@@ -575,6 +616,7 @@ ${hero(L, {
           <h3>${esc(t.title)}</h3>
           ${t.event ? `<p class="td-event">${esc(t.event)}${t.place ? ` · ${esc(t.place.name)}, ${esc(t.place.city)}` : ''}</p>` : ''}
           <p>${esc(t.summary)}</p>
+          ${t.link ? `<p class="td-link"><a class="text-link" href="${esc(t.link[1])}" target="_blank" rel="noopener">${esc(t.link[0])} ${ARROW_OUT}</a></p>` : ''}
         </div>
       </li>`).join('\n      ')}
     </ol>
@@ -592,7 +634,7 @@ ${hero(L, {
     ${steps([
       ['Keynote or talk', 'One story, told straight, with time for questions.'],
       ['Booth or expo', 'Walk and talk. Small groups, real questions, the format I ran for Jays Care in 2025.'],
-      ['Workshop', 'Hands on, for a team or a cohort, on careers, business or AI at work.'],
+      ['Workshop', 'Hands on, for a team, a class or a camp, on careers, business or AI. For NACCA\u2019s March Break camp I built the apps the kids used.'],
     ])}
   </div>
 </section>
@@ -616,8 +658,8 @@ ${hero(L, {
   });
   return {
     path, body,
-    title: 'Speaking: Joel Callou, guest speaker for Jays Care Foundation',
-    description: 'Joel Callou has spoken twice for Jays Care Foundation, the Toronto Blue Jays\u2019 charity, at its RBI Summer Edition Staff Summit, and led a session for NACCA. Talks on careers, business and AI.',
+    title: 'Speaking: Joel Callou on careers, business and AI',
+    description: 'Joel Callou has spoken twice for Jays Care Foundation, the Toronto Blue Jays\u2019 charity, keynoted for York Region District School Board, and led sessions for NACCA.',
     crumbs: [['Home', ''], ['Speaking', path]],
     about: abs('#joel'),
     schema: TALKS.map(event),
@@ -630,50 +672,59 @@ export function insightsPage() {
   const path = 'insights/';
   const L = linker(path);
   const pub = published();
+  const NL = SITE.newsletter;
   const body = `
 ${hero(L, {
     k: '<span>Insights</span><span>Notes from the work</span>',
     title: lines(['Notes from', '<em>the work.</em>']),
-    lede: 'Plain answers to the questions owners and nonprofit directors actually ask, each one tied to a real build. Story first, no jargon.',
-    actions: book('Book a call', 'btn btn-gold btn-lg'),
+    lede: `Where I write in public. ${NL.name} is my newsletter, published on Substack and on LinkedIn.`,
+    actions: `<a class="btn btn-gold btn-lg" href="${NL.substack}" target="_blank" rel="noopener">Read ${NL.name} ${ARROW_OUT}</a>`,
     aside: rings('hero-rings'),
   })}
 <section class="sec">
-  <div class="wrap">
-    ${sectionHead('01', pub.length ? 'Published and coming' : 'In the notebook', pub.length ? 'Read, <em>then ask me.</em>' : 'Writing now, <em>publishing soon.</em>', pub.length ? '' : 'These pieces are in draft. Each one answers a real question and links to the work it came from.')}
-    <ol class="notes">
-      ${ARTICLES.map((a, i) => {
-        const isPub = a.status === 'published';
-        const inner = `<span class="nt-n">0${i + 1}</span>
-          <span class="nt-main"><span class="nt-q">${esc(a.question)}</span><span class="nt-title">${esc(a.title)}</span><span class="nt-teaser">${esc(a.teaser)}</span></span>
-          <span class="nt-meta"><span>${esc(a.topic)}</span><span>${isPub ? esc(a.date) : 'In draft'}</span></span>`;
-        return `<li class="rv" id="${a.slug}">
-        ${isPub ? `<a class="nt-row" href="${L(`insights/${a.slug}/`)}">${inner}</a>` : `<div class="nt-row is-draft">${inner}</div>`}
-        <p class="nt-links">${a.services.map((s) => `<a href="${L(`services/${s}/`)}">${esc(svc(s).short)}</a>`).join('')}${a.work.map((w) => `<a href="${L(`work/${w}/`)}">${esc(wrk(w).name)}</a>`).join('')}</p>
-      </li>`;
-      }).join('\n      ')}
-    </ol>
+  <div class="wrap split">
+    <div>${sectionHead('01', 'The newsletter', esc(NL.name))}</div>
+    <div class="prose rv">
+      <p class="lead">${NL.name} is my newsletter. It goes out on Substack and on LinkedIn, so read it wherever you already are.</p>
+      <ul class="nl-links">
+        <li><a href="${NL.substack}" target="_blank" rel="noopener"><span>Substack</span>countoncallou.substack.com ${ARROW_OUT}</a></li>
+        <li><a href="${NL.linkedin}" target="_blank" rel="noopener"><span>LinkedIn</span>${NL.name} newsletter ${ARROW_OUT}</a></li>
+      </ul>
+    </div>
   </div>
 </section>
+${pub.length ? `<section class="sec">
+  <div class="wrap">
+    ${sectionHead('02', 'On this site', 'Read, <em>then ask me.</em>')}
+    <ol class="notes">
+      ${pub.map((a, i) => `<li class="rv" id="${a.slug}">
+        <a class="nt-row" href="${L(`insights/${a.slug}/`)}"><span class="nt-n">0${i + 1}</span>
+          <span class="nt-main"><span class="nt-q">${esc(a.question)}</span><span class="nt-title">${esc(a.title)}</span><span class="nt-teaser">${esc(a.teaser)}</span></span>
+          <span class="nt-meta"><span>${esc(a.topic)}</span><span>${esc(a.date)}</span></span></a>
+        <p class="nt-links">${a.services.map((s) => `<a href="${L(`services/${s}/`)}">${esc(svc(s).short)}</a>`).join('')}${a.work.map((w) => `<a href="${L(`work/${w}/`)}">${esc(wrk(w).name)}</a>`).join('')}</p>
+      </li>`).join('\n      ')}
+    </ol>
+  </div>
+</section>` : ''}
 <section class="sec sec-tight">
   <div class="wrap case-cta rv">
-    <p class="h3">Want the next one when it lands?</p>
-    <a class="btn btn-line" data-linkedin href="#" target="_blank" rel="noopener" hidden>Follow on LinkedIn ${ARROW_OUT}</a>
-    <a class="btn btn-gold" href="mailto:${SITE.email}?subject=${encodeURIComponent('Send me the next Callou Consulting article')}">Ask to be emailed</a>
+    <p class="h3">Have a question you want answered?</p>
+    <a class="btn btn-gold" href="${L('contact/')}">Ask me</a>
   </div>
 </section>`;
   return {
     path, body,
-    title: 'Insights: notes on operations, software, AI and websites',
-    description: 'Plain answers for GTA small business owners and nonprofit directors on operations, custom software, AI and websites, from Joel Callou of Callou Consulting.',
+    title: `Insights: ${NL.name}, the newsletter by Joel Callou`,
+    description: `${NL.name} is the newsletter by Joel Callou, founder of Callou Consulting in Toronto. Read it on Substack or LinkedIn.`,
     crumbs: [['Home', ''], ['Insights', path]],
     pageType: 'CollectionPage',
-    // Until the first piece is published this page is a list of drafts, so it stays out of search.
-    noindex: pub.length === 0,
-    schema: pub.length ? [{
+    schema: [{
+      '@type': 'Periodical', '@id': abs(path + '#newsletter'), name: NL.name, url: NL.substack, sameAs: [NL.linkedin],
+      author: { '@id': abs('#joel') }, publisher: { '@id': abs('#business') }, inLanguage: 'en-CA',
+    }, ...(pub.length ? [{
       '@type': 'Blog', '@id': abs(path + '#blog'), name: 'Callou Consulting Insights', url: abs(path), publisher: { '@id': abs('#business') },
       blogPost: pub.map((a) => ({ '@id': abs(`insights/${a.slug}/#article`) })),
-    }] : [],
+    }] : [])],
     next: ['Contact', 'contact/', 'Tell me what is not working'],
   };
 }
@@ -786,7 +837,7 @@ export function contactPage() {
   const L = linker(path);
   const body = `
 ${hero(L, {
-    k: '<span>Contact</span><span>Toronto · Canada · US · Jamaica</span>',
+    k: '<span>Contact</span><span>Toronto · Canada · The Caribbean · Anywhere</span>',
     title: lines(['Tell me what', '<em>is not working.</em>']),
     lede: 'Book a short intro call, or send a note and I will reply personally. One conversation first, no pitch deck.',
     actions: `${book('Book a call', 'btn btn-gold btn-lg')}<a class="btn btn-line on-dark" href="mailto:${SITE.email}">${SITE.email}</a>`,
@@ -802,16 +853,24 @@ ${hero(L, {
         <li class="rv"><span>03</span><p>You leave with a clear next step, whether or not it involves me.</p></li>
       </ol>
     </div>
-    <form class="cform rv" id="cform" novalidate>
+    <form class="cform rv" id="cform" action="${esc(SITE.formEndpoint)}" method="post" data-endpoint="${esc(SITE.formEndpoint)}" novalidate>
       <p class="cform-h">Prefer to write?</p>
-      <label for="cf-name">Your name</label>
-      <input type="text" id="cf-name" name="name" autocomplete="name" placeholder="Full name" />
-      <label for="cf-email">Your email</label>
-      <input type="email" id="cf-email" name="email" autocomplete="email" placeholder="you@yourbusiness.com" />
-      <label for="cf-need">What do you need help with?</label>
-      <textarea id="cf-need" name="need" rows="5" placeholder="The problem, in your own words. A few lines is plenty."></textarea>
-      <button class="btn btn-gold" type="submit">Send by email</button>
-      <p class="fine">This opens your email app with the message ready to go to ${SITE.email}. Nothing is stored on this page.</p>
+      <div class="cf-fields">
+        <label for="cf-name">Your name</label>
+        <input type="text" id="cf-name" name="name" autocomplete="name" placeholder="Full name" required maxlength="120" aria-describedby="cf-name-err" />
+        <p class="cf-err" id="cf-name-err" hidden>Please add your name.</p>
+        <label for="cf-email">Your email</label>
+        <input type="email" id="cf-email" name="email" autocomplete="email" placeholder="you@yourbusiness.com" required maxlength="200" aria-describedby="cf-email-err" />
+        <p class="cf-err" id="cf-email-err" hidden>Please add an email address I can reply to.</p>
+        <label for="cf-need">What do you need help with?</label>
+        <textarea id="cf-need" name="message" rows="5" placeholder="The problem, in your own words. A few lines is plenty." required minlength="10" maxlength="5000" aria-describedby="cf-need-err"></textarea>
+        <p class="cf-err" id="cf-need-err" hidden>A sentence or two about the problem, please.</p>
+        <div class="cf-hp" aria-hidden="true"><label for="cf-hp">Leave this empty</label><input type="text" id="cf-hp" name="_honey" tabindex="-1" autocomplete="off" /></div>
+        <button class="btn btn-gold" type="submit">Send message</button>
+        <p class="fine">Your note comes straight to me by email, delivered by FormSubmit. It is not added to any list.</p>
+      </div>
+      <div class="cf-status" role="status" aria-live="polite" tabindex="-1"></div>
+      <noscript><p class="fine">Or email <a href="mailto:${SITE.email}">${SITE.email}</a> directly.</p></noscript>
     </form>
   </div>
 </section>
@@ -824,7 +883,7 @@ ${hero(L, {
   return {
     path, body,
     title: 'Contact Joel Callou · Book a call',
-    description: 'Book a call with Joel Callou of Callou Consulting, or send a note. Toronto based, working with small businesses and nonprofits across the GTA, the US and Jamaica.',
+    description: 'Book a call with Joel Callou of Callou Consulting, or send a note and get a personal reply. Toronto based, working with small businesses and nonprofits in Canada, the Caribbean and beyond.',
     crumbs: [['Home', ''], ['Contact', path]],
     pageType: 'ContactPage',
     next: ['Back to the start', '', 'Home'],

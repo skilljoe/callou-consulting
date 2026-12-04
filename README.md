@@ -11,12 +11,13 @@ Live: https://skilljoe.github.io/callou-consulting/
 | `/` | Home: hero, problem picker, services, the connection map, selected work, founder, FAQ |
 | `/services/` | The four services, and how they connect |
 | `/services/business-consulting/` and three more | One page per service: approach, signs, outcomes, steps, the work that used it, FAQ |
-| `/work/` | All case studies, the connection map, and talks |
+| `/work/` | Client work, ventures, the connection map, and talks |
 | `/work/rebuildmeconnect/` and three more | One page per case study: problem, build, status, services behind it |
+| `/work/openpinna/`, `/work/demand-trades/` | Ventures: Joel's startup and a Callou Consulting division, with milestones |
 | `/about/` | Joel's story, career path, talks, how he works |
-| `/speaking/` | Jays Care Foundation and NACCA talks, topics, formats |
-| `/insights/` | Article list. Hidden from search until the first piece is published |
-| `/contact/` | Booking, the email form, FAQ |
+| `/speaking/` | Jays Care Foundation, YRDSB and NACCA talks, topics, formats |
+| `/insights/` | The Count on Callou newsletter, plus articles once they are published. Drafts never appear on any page |
+| `/contact/` | Booking, the contact form, FAQ |
 | `404.html` | Catches old one-page links |
 
 ## The design idea: the thread
@@ -40,14 +41,15 @@ That rewrites every page, `404.html`, `sitemap.xml`, `robots.txt` and `llms.txt`
 ## Things to fill in (search `src/data.mjs` for `TODO(Joel)`)
 
 - **Domain**: change `SITE.url` and rebuild. Canonical tags, social cards, structured data, sitemap, robots and llms.txt all follow it. Switch `SITE.email` to the domain address at the same time.
-- **LinkedIn**: set `SITE.linkedinUrl`. LinkedIn links appear on About, Insights and the footer, and it is added to the structured data.
+- **LinkedIn**: `SITE.linkedinUrl` drives the LinkedIn links and structured data.
 - **Client quotes**: each case study has a commented-out quote block in `src/pages.mjs`.
-- **Articles**: to publish one, set its `status` to `'published'`, add `date` and `body`, rebuild. It gets its own page with article schema, and the Insights page becomes searchable.
+- **Articles**: to publish one, set its `status` to `'published'`, add `date` and `body`, rebuild. It gets its own page with article schema and joins the connection map and the "From the notebook" links.
+- **Contact form**: messages go through FormSubmit to `SITE.email` (endpoint in `SITE.formEndpoint`). The very first message triggers a one-time "Activate Form" email from FormSubmit: click it once and every later message arrives normally. If you change `SITE.email`, update the endpoint too and activate again.
 - **Speaking topics**: check `SPEAKING_TOPICS` are the ones you want to be booked for.
 
 ## Search and AI search
 
-Every page has its own title, description, canonical address and structured data: the business, Joel and the website on every page, plus breadcrumbs, a Service and FAQ for each service, a CreativeWork for each case study, a ProfilePage for About, and an Event for each talk.
+Every page has its own title, description, canonical address and structured data: the business, Joel and the website on every page, plus breadcrumbs, a Service and FAQ for each service, a CreativeWork for each case study, an Organization for each venture, a Periodical for the newsletter, a ProfilePage for About, and an Event for each talk.
 
 ## Notes
 
