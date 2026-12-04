@@ -185,6 +185,7 @@ export const WORK = [
   },
   {
     slug: 'quickpos',
+    shot: 'the QuickPOS home page',
     name: 'QuickPOS',
     client: 'Grenade Grade Herb House',
     sector: 'Retail',
@@ -206,6 +207,7 @@ export const WORK = [
   },
   {
     slug: 'spanvo',
+    shot: 'the Spanvo home page',
     name: 'Spanvo',
     client: 'A Callou Consulting product',
     sector: 'Trades',
@@ -227,6 +229,7 @@ export const WORK = [
   },
   {
     slug: 'cara-burke',
+    shot: 'Cara Burke\u2019s home page',
     name: 'Cara Burke',
     client: 'Cara Burke',
     sector: 'Entertainment',
@@ -252,6 +255,7 @@ export const WORK = [
 export const VENTURES = [
   {
     slug: 'openpinna',
+    shot: 'the OpenPinna home page',
     name: 'OpenPinna',
     client: 'Founder',
     sector: 'Public safety AI',

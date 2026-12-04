@@ -1,5 +1,12 @@
 // Shared page shell: head, header, menu, the gold thread, next chapter, footer.
 import { SITE, SERVICES, WORK } from './data.mjs';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+// Asset version = a hash of the file itself, so browsers and the CDN pick up every change to the
+// stylesheet or script the moment a page that references it is deployed, even on the same day.
+const ver = (file) => createHash('sha256').update(readFileSync(new URL(`../assets/${file}`, import.meta.url))).digest('hex').slice(0, 10);
+const VER = { css: ver('site.css'), js: ver('site.js') };
 
 export const esc = (s = '') => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -184,7 +191,7 @@ ${robots}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=DM+Sans:opsz,wght@9..40,400..700&family=DM+Mono:wght@400;500&display=swap" />
-<link rel="stylesheet" href="${L('assets/site.css')}?v=${SITE.updated}" />
+<link rel="stylesheet" href="${L('assets/site.css')}?v=${VER.css}" />
 <script>document.documentElement.classList.replace('no-js','js')</script>
 <script type="application/ld+json">
 ${schema(page)}
@@ -247,8 +254,8 @@ ${footer(L)}
   </div>
 </dialog>
 
-<script>window.SITE=${JSON.stringify({ bookingUrl: SITE.bookingUrl, linkedinUrl: SITE.linkedinUrl, email: SITE.email })}</script>
-<script src="${L('assets/site.js')}?v=${SITE.updated}" defer></script>
+<script>window.SITE=${JSON.stringify({ bookingUrl: SITE.bookingUrl, email: SITE.email })}</script>
+<script src="${L('assets/site.js')}?v=${VER.js}" defer></script>
 </body>
 </html>
 `;
@@ -259,7 +266,7 @@ function nextChapter(L, [label, path, note]) {
   <a class="nc-link" href="${L(path)}">
     <span class="wrap nc-inner">
       <span class="nc-top"><span class="nc-k">Next</span>${note ? `<span class="nc-note">${esc(note)}</span>` : ''}</span>
-      <span class="nc-title">${esc(label)}<span class="nc-arrow" aria-hidden="true">${ARROW}</span></span>
+      <span class="nc-title"><span class="nc-label">${esc(label)}</span><span class="nc-arrow" aria-hidden="true">${ARROW}</span></span>
     </span>
   </a>
 </nav>`;
@@ -289,7 +296,7 @@ function footer(L) {
           <li><a href="${L('insights/')}">Insights</a></li>
           <li><a href="${L('contact/')}">Contact</a></li>
           <li><a href="${L('contact/')}#faq">Questions</a></li>
-          <li><a data-linkedin href="#" target="_blank" rel="noopener" hidden>LinkedIn</a></li>
+          ${SITE.linkedinUrl ? `<li><a href="${SITE.linkedinUrl}" target="_blank" rel="noopener me">LinkedIn</a></li>` : ''}
         </ul>
       </div>
       <div>
@@ -313,7 +320,26 @@ function rng(seed) {
   let s = seed * 9301 + 49297;
   return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
 }
-export function cover(w, { label = true } = {}) {
+// Real screenshots of the live builds (assets/work/), captured at 1440px and on an iPhone 13.
+// `cover` gives the 3:2 card image; `caseShots` gives the desktop and phone pair for a case study.
+export function cover(w, { label = true, L = (p) => p, sizes = '(min-width: 820px) 45vw, 92vw', eager = false } = {}) {
+  if (w.shot) {
+    const src = (n) => L(`assets/work/${w.slug}-card-${n}.webp`);
+    return `<img class="cover-shot" src="${src(640)}" srcset="${src(640)} 640w, ${src(1280)} 1280w" sizes="${sizes}" width="1280" height="853" alt="Screenshot of ${esc(w.shot)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />`;
+  }
+  return art(w, { label });
+}
+
+export function caseShots(L, w) {
+  const d = (n) => L(`assets/work/${w.slug}-desktop-${n}.webp`);
+  const p = (n) => L(`assets/work/${w.slug}-phone-${n}.webp`);
+  return `<figure class="shots">
+  <img class="shot-d" src="${d(1440)}" srcset="${d(800)} 800w, ${d(1440)} 1440w" sizes="(min-width: 1300px) 1200px, 94vw" width="1440" height="900" alt="Screenshot of ${esc(w.shot)} on a desktop browser" fetchpriority="high" decoding="async" />
+  <img class="shot-p" src="${p(300)}" srcset="${p(300)} 300w, ${p(600)} 600w" sizes="(min-width: 1300px) 260px, 22vw" width="600" height="1022" alt="Screenshot of ${esc(w.shot)} on a phone" loading="lazy" decoding="async" />
+</figure>`;
+}
+
+function art(w, { label = true } = {}) {
   const r = rng(w.seed);
   const rings = [];
   const cx = 260 + r() * 80, cy = 200 + r() * 30;
