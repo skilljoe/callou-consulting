@@ -1,6 +1,6 @@
 // Page bodies. Each function returns a page object for layout.render().
 import { SITE, SERVICES, WORK, VENTURES, ARTICLES, FAQ, CAREER, TALKS, SPEAKING_INTRO, SPEAKING_TOPICS } from './data.mjs';
-import { esc, linker, abs, svc, wrk, book, kicker, cover, ARROW, ARROW_OUT, faqNode, businessNode, personNode, websiteNode } from './layout.mjs';
+import { esc, linker, abs, svc, wrk, book, kicker, cover, caseShots, ARROW, ARROW_OUT, faqNode, businessNode, personNode, websiteNode } from './layout.mjs';
 
 // Drafts never reach a page: every list of articles goes through this.
 const published = () => ARTICLES.filter((a) => a.status === 'published');
@@ -43,7 +43,7 @@ function chips(L, slugs) {
 function workCard(L, w, i = 0) {
   return `<article class="work-card rv" style="--d:${i % 2}">
   <a class="wc-link" href="${L(`work/${w.slug}/`)}">
-    <div class="wc-cover">${cover(w)}</div>
+    <div class="wc-cover${w.shot ? ' has-shot' : ''}">${cover(w, { L })}</div>
     <div class="wc-body">
       <p class="wc-meta"><span>${esc(w.client)}</span><span>${esc(w.where)}</span></p>
       <h3 class="wc-title">${esc(w.name)}</h3>
@@ -371,7 +371,7 @@ function workRows(L, list, label) {
       ${list.map((w, i) => `<li class="rv">
         <a class="wl-row" href="${L(`work/${w.slug}/`)}">
           <span class="wl-n">0${i + 1}</span>
-          <span class="wl-cover">${cover(w, { label: false })}</span>
+          <span class="wl-cover">${cover(w, { label: false, L, sizes: '(min-width: 601px) 280px, 1px' })}</span>
           <span class="wl-main"><span class="wl-name">${esc(w.name)}</span><span class="wl-sum">${esc(w.summary)}</span></span>
           <span class="wl-meta"><span>${esc(w.kind)}</span><span>${esc(label(w))}</span></span>
           <span class="wl-go" aria-hidden="true">${ARROW}</span>
@@ -454,7 +454,7 @@ ${hero(L, {
       w.video ? `<a class="btn btn-line on-dark" href="${esc(w.video)}" target="_blank" rel="noopener">Watch the walkthrough ${ARROW_OUT}</a>` : '',
     ].join(''),
   })}
-<div class="case-cover"><div class="wrap">${cover(w, { label: false })}</div></div>
+<div class="case-cover"><div class="wrap">${w.shot ? caseShots(L, w) : cover(w, { label: false })}</div></div>
 <section class="sec">
   <div class="wrap case-grid">
     <aside class="facts rv" aria-label="${venture ? 'Venture' : 'Project'} facts">
@@ -529,7 +529,7 @@ ${hero(L, {
     k: '<span>About</span><span>Joel Callou, founder</span>',
     title: lines(['Where the', '<em>threads meet.</em>']),
     lede: 'Law, business analysis, innovation, growth. Callou Consulting is what happens when one person who has worked all of those rooms sits down with a small business and asks what is really going on.',
-    actions: `${book('Book a call', 'btn btn-gold btn-lg')}<a class="btn btn-line on-dark" data-linkedin href="#" target="_blank" rel="noopener" hidden>LinkedIn ${ARROW_OUT}</a>`,
+    actions: `${book('Book a call', 'btn btn-gold btn-lg')}${SITE.linkedinUrl ? `<a class="btn btn-line on-dark" href="${SITE.linkedinUrl}" target="_blank" rel="noopener me">LinkedIn ${ARROW_OUT}</a>` : ''}`,
     aside: `<figure class="portrait hero-portrait"><img src="${L('assets/joel-callou-800.webp')}" alt="Portrait of Joel Callou, founder of Callou Consulting" width="800" height="1044" fetchpriority="high" /></figure>`,
   })}
 <section class="sec">
@@ -538,7 +538,8 @@ ${hero(L, {
     <div class="prose rv">
       <p class="lead">Joel Callou studied law at the University of the West Indies, then built a career on the thing he does best: walking into a room, understanding people fast, and getting complicated work moving.</p>
       <p>That path ran through account work at Mears Media in Kingston, member acquisition at Obsidi by BPTN, Skillhat, where he started in the cohort and became a senior business analyst, and growth at Touch of Class Soccer, a community sports academy, as Director of Growth and Business.</p>
-      <p>Callou Consulting is where those threads meet. The first client engagement, <a href="${L('work/rebuildmeconnect/')}">RebuildMeConnect for Re-Build Me Inc.</a>, set the pattern that still holds: understand the operation first, then build the tool the operation actually needs. Alongside the client work he founded <a href="${L('work/openpinna/')}">OpenPinna</a>, an AI startup for public safety, runs <a href="${L('work/demand-trades/')}">Demand Trades</a> as a division of the firm, and writes the <a href="${SITE.newsletter.substack}" target="_blank" rel="noopener">${SITE.newsletter.name}</a> newsletter.</p>
+      <p>Callou Consulting is where those threads meet. The first client engagement, <a href="${L('work/rebuildmeconnect/')}">RebuildMeConnect for Re-Build Me Inc.</a>, set the pattern that still holds: understand the operation first, then build the tool the operation actually needs. Alongside the client work he founded <a href="${L('work/openpinna/')}">OpenPinna</a>, an AI startup for public safety that graduated from League of Innovators Labs Batch 12 and worked with the Osgoode Hall Law School IP Innovation Clinic at York University. He also runs <a href="${L('work/demand-trades/')}">Demand Trades</a> as a division of the firm, and writes the <a href="${SITE.newsletter.substack}" target="_blank" rel="noopener">${SITE.newsletter.name}</a> newsletter.</p>
+      <p>Right now he is also driving a Stream 2 application to Ontario’s Community Sport and Recreation Infrastructure Fund (CSRIF) for a proposed community sport facility in Mono.</p>
     </div>
   </div>
 </section>

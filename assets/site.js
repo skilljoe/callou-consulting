@@ -6,12 +6,14 @@
 
   // Site settings
   if (S.bookingUrl) $$('[data-book]').forEach(function (a) { a.href = S.bookingUrl; });
-  if (S.linkedinUrl) $$('[data-linkedin]').forEach(function (a) { a.href = S.linkedinUrl; a.hidden = false; });
 
   // Menu
   var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+  // While the menu is open, everything behind it is inert, so Tab stays in the header and the menu.
+  var behind = function () { return $$('body > *').filter(function (el) { return el !== menu && !el.matches('header.site, script, dialog'); }); };
   function setMenu(open) {
     if (!btn || !menu) return;
+    behind().forEach(function (el) { el.inert = open; });
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.querySelector('.mb-label').textContent = open ? 'Close' : 'Menu';
     menu.hidden = !open;
@@ -25,25 +27,31 @@
     window.matchMedia('(min-width: 961px)').addEventListener('change', function (m) { if (m.matches && !menu.hidden) setMenu(false); });
   }
 
-  // Reveal on scroll, and light up the thread's nodes as they pass
-  // Content starts revealing before it reaches the viewport (positive bottom margin), so it is
-  // already settling by the time you see it. A scroll check also catches anything a fast scroll,
-  // an anchor jump or a restored scroll position carried past without ever intersecting.
+  // Reveal on scroll, and light up the thread's nodes as they pass.
+  // Everything is visible by default. Only blocks that start below the first screen are hidden
+  // (.rv-wait), so content on screen at load never fades in and never depends on this script.
+  // Hidden blocks reveal a little before they reach the viewport (positive bottom margin). A scroll
+  // check also catches anything a fast scroll, an anchor jump or a restored scroll position carried
+  // past without ever intersecting.
   var rv = $$('.rv'), ks = $$('.kicker');
-  var show = function (el) { el.classList.add('in'); };
+  var show = function (el) { el.classList.remove('rv-wait'); el.classList.add('in'); };
   if ('IntersectionObserver' in window && !reduce) {
-    var pending = rv.slice();
+    var fold = innerHeight;
+    var pending = rv.filter(function (el) {
+      if (el.getBoundingClientRect().top < fold) { el.classList.add('in'); return false; }
+      el.classList.add('rv-wait');
+      return true;
+    });
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px 20% 0px', threshold: 0 });
-    rv.forEach(function (el) { io.observe(el); });
-    var sweeping = false, done = false;
+    pending.forEach(function (el) { io.observe(el); });
+    var sweeping = false, done = !pending.length;
     var sweep = function () {
       sweeping = false;
       if (done) return;
       var limit = innerHeight * 1.2;
       pending = pending.filter(function (el) {
-        if (el.classList.contains('in')) return false;
         if (el.getBoundingClientRect().top < limit) { show(el); io.unobserve(el); return false; }
         return true;
       });
@@ -158,8 +166,11 @@
       });
     }
     var touch = window.matchMedia('(hover: none)').matches;
+    // Hover highlighting is for a mouse only. Touch browsers fire emulated mouse enter and leave events
+    // around a tap in different orders, which would clear the highlight a tap just set.
+    var mouse = function (e) { return e.pointerType === 'mouse'; };
     nodes.forEach(function (n) {
-      n.addEventListener('mouseenter', function () { focus(n); });
+      n.addEventListener('pointerenter', function (e) { if (mouse(e)) focus(n); });
       n.addEventListener('focus', function () { focus(n); });
       // On touch, the first tap highlights and the second opens. Whether this node was already selected
       // is read when the finger lands: Android focuses a link before its click, which would otherwise
@@ -169,7 +180,7 @@
         n.addEventListener('click', function (e) { if (!n._armed) { e.preventDefault(); focus(n); } n._armed = false; });
       }
     });
-    map.addEventListener('mouseleave', function () { focus(null); });
+    map.addEventListener('pointerleave', function (e) { if (mouse(e)) focus(null); });
     map.addEventListener('focusout', function (e) { if (!map.contains(e.relatedTarget)) focus(null); });
     var hint = map.previousElementSibling;
     if (touch && hint && hint.classList.contains('cmap-hint')) hint.textContent = 'Tap + to see what anything connects to. Tap the arrow to open it.';
