@@ -4,37 +4,37 @@
 
 ## Services
 
-- [Business consulting, strategy and operations](https://skilljoe.github.io/callou-consulting/services/business-consulting/): I help small businesses and nonprofits in the GTA see where the work breaks down, then fix how it runs, before anyone talks about software.
-- [Custom software and web applications](https://skilljoe.github.io/callou-consulting/services/custom-software/): I build the software a business needs around how its team already works: portals, back office systems, point of sale, booking and review flows.
-- [AI and data](https://skilljoe.github.io/callou-consulting/services/ai-and-data/): I build dashboards people actually read, automation that takes repetitive work off a team, and AI assistance that answers from the business’s own information, so people keep the judgment.
-- [Websites and installable apps](https://skilljoe.github.io/callou-consulting/services/websites/): I build fast websites with one clear job on every page, plus an installable app that puts the business on a customer’s home screen, with no App Store and no store fees.
+- [Business consulting, strategy and operations](https://joelcallou.com/services/business-consulting/): I help small businesses and nonprofits in the GTA see where the work breaks down, then fix how it runs, before anyone talks about software.
+- [Custom software and web applications](https://joelcallou.com/services/custom-software/): I build the software a business needs around how its team already works: portals, back office systems, point of sale, booking and review flows.
+- [AI and data](https://joelcallou.com/services/ai-and-data/): I build dashboards people actually read, automation that takes repetitive work off a team, and AI assistance that answers from the business’s own information, so people keep the judgment.
+- [Websites and installable apps](https://joelcallou.com/services/websites/): I build fast websites with one clear job on every page, plus an installable app that puts the business on a customer’s home screen, with no App Store and no store fees.
 
 ## Work
 
-- [RebuildMeConnect](https://skilljoe.github.io/callou-consulting/work/rebuildmeconnect/): A case management portal for a nonprofit serving young people in Brampton and Toronto. The consulting came first. The portal is what it turned into. Client: Re-Build Me Inc., Brampton and Toronto. Services: Business consulting, Custom software, AI and data.
-- [QuickPOS](https://skilljoe.github.io/callou-consulting/work/quickpos/): A multi store point of sale for a licensed retailer growing past one counter, with a customer storefront. Client: Grenade Grade Herb House, Jamaica. Services: Custom software, Websites and apps.
-- [Spanvo](https://skilljoe.github.io/callou-consulting/work/spanvo/): My own product, not a client build: a back office for small GTA trades shops, from booking request to invoice and review request. Client: A Callou Consulting product, Greater Toronto Area. Services: Custom software, AI and data.
-- [Cara Burke](https://skilljoe.github.io/callou-consulting/work/cara-burke/): A six page site with booking forms and her own domain mailbox for an entertainment consultant. Client: Cara Burke, thecarawburke.com. Services: Websites and apps.
+- [RebuildMeConnect](https://joelcallou.com/work/rebuildmeconnect/): A case management portal for a nonprofit serving young people in Brampton and Toronto. The consulting came first. The portal is what it turned into. Client: Re-Build Me Inc., Brampton and Toronto. Services: Business consulting, Custom software, AI and data.
+- [QuickPOS](https://joelcallou.com/work/quickpos/): A multi store point of sale for a licensed retailer growing past one counter, with a customer storefront. Client: Grenade Grade Herb House, Jamaica. Services: Custom software, Websites and apps.
+- [Spanvo](https://joelcallou.com/work/spanvo/): My own product, not a client build: a back office for small GTA trades shops, from booking request to invoice and review request. Client: A Callou Consulting product, Greater Toronto Area. Services: Custom software, AI and data.
+- [Cara Burke](https://joelcallou.com/work/cara-burke/): A six page site with booking forms and her own domain mailbox for an entertainment consultant. Client: Cara Burke, thecarawburke.com. Services: Websites and apps.
 
 ## Ventures
 
-- [OpenPinna](https://skilljoe.github.io/callou-consulting/work/openpinna/): The AI startup I founded: a real-time assistant that gives officers guidance grounded in law, policy and rights, built to support their judgment, not replace it. In development, with more than 90 discovery interviews and surveys with officers and departments behind it, and municipal pilots being explored. OpenPinna graduated from League of Innovators Labs Batch 12 in May 2024, and worked with the Osgoode Hall Law School IP Innovation Clinic at York University on prior art and trademark research.
-- [Demand Trades](https://skilljoe.github.io/callou-consulting/work/demand-trades/): A Callou Consulting division connecting licensed mechanical, electrical and controls trades with GTA data centre operators, contractors and facility teams. Launched September 2026. A roster of licence-verified journeymen is built and employer outreach is running.
+- [OpenPinna](https://joelcallou.com/work/openpinna/): The AI startup I founded: a real-time assistant that gives officers guidance grounded in law, policy and rights, built to support their judgment, not replace it. In development, with more than 90 discovery interviews and surveys with officers and departments behind it, and municipal pilots being explored. OpenPinna graduated from League of Innovators Labs Batch 12 in May 2024, and worked with the Osgoode Hall Law School IP Innovation Clinic at York University on prior art and trademark research.
+- [Demand Trades](https://joelcallou.com/work/demand-trades/): A Callou Consulting division connecting licensed mechanical, electrical and controls trades with GTA data centre operators, contractors and facility teams. Launched September 2026. A roster of licence-verified journeymen is built and employer outreach is running.
 
 ## About
 
-- [Joel Callou](https://skilljoe.github.io/callou-consulting/about/): founder. Studied law at the University of the West Indies; senior business analyst at Skillhat, where he started in the cohort; Director of Growth and Business at Touch of Class Soccer; member acquisition at Obsidi by BPTN (2022). Writes the [Count on Callou](https://countoncallou.substack.com/) newsletter.
+- [Joel Callou](https://joelcallou.com/about/): founder. Studied law at the University of the West Indies; senior business analyst at Skillhat, where he started in the cohort; Director of Growth and Business at Touch of Class Soccer; member acquisition at Obsidi by BPTN (2022). Writes the [Count on Callou](https://countoncallou.substack.com/) newsletter.
 
 ## Speaking
 
-- [Startup Sprint: an AI and STEM workshop](https://skilljoe.github.io/callou-consulting/speaking/#nacca-2026): Workshop lead, Newmarket African Caribbean Canadian Association, March 2026. NACCA Kuumba March Break Camp.
-- [Cool Careers and Entrepreneurial Pathways Expo](https://skilljoe.github.io/callou-consulting/speaking/#jays-care-2025): Honorary guest speaker, Jays Care Foundation, the charitable arm of the Toronto Blue Jays, August 2025. RBI Summer Edition Staff Summit 2025.
-- [Keynote at the AEBS Achievement Awards](https://skilljoe.github.io/callou-consulting/speaking/#yrdsb-aebs-2025): Keynote speaker, York Region District School Board, Alliance of Educators for Black Students, May 2025. Alliance of Educators for Black Students Achievement Awards Ceremony.
-- [Empowering Futures: Leadership, Innovation and Wellness for Black Destiny](https://skilljoe.github.io/callou-consulting/speaking/#nacca-bhm-2025): Panelist, Newmarket African Caribbean Canadian Association, February 2025. NACCA Black History Month Reception 2025.
-- [Sessions and booths at the RBI Summer Edition Staff Summit](https://skilljoe.github.io/callou-consulting/speaking/#jays-care-2024): Guest speaker, Jays Care Foundation, the charitable arm of the Toronto Blue Jays, August 2024. RBI Summer Edition Staff Summit 2024.
+- [Startup Sprint: an AI and STEM workshop](https://joelcallou.com/speaking/#nacca-2026): Workshop lead, Newmarket African Caribbean Canadian Association, March 2026. NACCA Kuumba March Break Camp.
+- [Cool Careers and Entrepreneurial Pathways Expo](https://joelcallou.com/speaking/#jays-care-2025): Honorary guest speaker, Jays Care Foundation, the charitable arm of the Toronto Blue Jays, August 2025. RBI Summer Edition Staff Summit 2025.
+- [Keynote at the AEBS Achievement Awards](https://joelcallou.com/speaking/#yrdsb-aebs-2025): Keynote speaker, York Region District School Board, Alliance of Educators for Black Students, May 2025. Alliance of Educators for Black Students Achievement Awards Ceremony.
+- [Empowering Futures: Leadership, Innovation and Wellness for Black Destiny](https://joelcallou.com/speaking/#nacca-bhm-2025): Panelist, Newmarket African Caribbean Canadian Association, February 2025. NACCA Black History Month Reception 2025.
+- [Sessions and booths at the RBI Summer Edition Staff Summit](https://joelcallou.com/speaking/#jays-care-2024): Guest speaker, Jays Care Foundation, the charitable arm of the Toronto Blue Jays, August 2024. RBI Summer Edition Staff Summit 2024.
 
 ## Contact
 
 - [Book a call](https://calendly.com/joecallou)
-- [Contact page and FAQ](https://skilljoe.github.io/callou-consulting/contact/)
-- [Website](https://skilljoe.github.io/callou-consulting/)
+- [Contact page and FAQ](https://joelcallou.com/contact/)
+- [Website](https://joelcallou.com/)

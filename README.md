@@ -2,7 +2,7 @@
 
 Multipage site for Callou Consulting, Toronto. Business consulting first, then custom software, AI and data, and websites.
 
-Live: https://skilljoe.github.io/callou-consulting/
+Live: https://joelcallou.com/ (GitHub Pages, custom domain set by the `CNAME` file)
 
 ## Pages
 
