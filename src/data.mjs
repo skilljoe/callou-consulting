@@ -297,7 +297,7 @@ export const VENTURES = [
     description: 'Demand Trades, a Callou Consulting division connecting licensed electrical, mechanical and controls trades with GTA data centre teams.',
     summary: 'A Callou Consulting division connecting licensed mechanical, electrical and controls trades with GTA data centre operators, contractors and facility teams.',
     problem: 'Data centres in the GTA need licensed, mission critical trades, and the people with those licences are hard to find and harder to reach at the moment a site needs them.',
-    built: 'A recruitment practice focused on seven licensed roles: electricians (309A), HVAC and refrigeration mechanics (313A), plumbers and steamfitters (306A, 307A), building automation and controls technicians, millwrights (433A), sheet metal workers (308A) and sprinkler fitters (427A).',
+    built: 'A recruitment practice for the seven licensed roles a data centre cannot run without: electricians (309A), HVAC and refrigeration mechanics (313A), plumbers and steamfitters (306A, 307A), building automation and controls technicians, millwrights (433A), sheet metal workers (308A) and sprinkler fitters (427A).',
     status: 'Launched September 2026. A roster of licence-verified journeymen is built and employer outreach is running.',
     features: ['309A electricians', '313A HVAC and refrigeration', '306A and 307A pipe trades', 'Controls technicians', '433A millwrights', '308A sheet metal', '427A sprinkler fitters'],
     milestones: [
@@ -381,7 +381,7 @@ export const TALKS = [
   },
 ];
 
-export const SPEAKING_INTRO = 'I have spoken twice for Jays Care Foundation, the Toronto Blue Jays’ charity, at its RBI Summer Edition Staff Summit, in 2024 and 2025. In 2024 I spoke to 700 youth staff. In 2025 I ran the Cool Careers and Entrepreneurial Pathways Expo at the Beanfield Centre, talking with youth staff aged 16 to 25 about how a career or a business actually starts: the skills, the mistakes, the money, and the network. That summit supported more than 450 young people moving from summer work into what comes next, and Jays Care has kept me on its list for future speaking and facilitation.';
+export const SPEAKING_INTRO = 'I tell it straight: the skills, the mistakes, the money and the network, from someone who went from studying law to founding a startup and a consulting firm. I have been a guest speaker twice at Jays Care Foundation\u2019s RBI Summer Edition Staff Summit. In 2024 I spoke to 700 youth staff. In 2025 I ran the Cool Careers and Entrepreneurial Pathways Expo at the Beanfield Centre, talking with youth staff aged 16 to 25 about how a career or a business actually starts. That summit supported more than 450 young people moving from summer work into what comes next, and Jays Care has kept me on its list for future speaking and facilitation.';
 
 // TODO(Joel): check these are the topics you want to be booked for.
 export const SPEAKING_TOPICS = [
@@ -465,11 +465,14 @@ export const FAQ = [
   ['Who owns what you build?', 'You do. At launch it is documented and built to hand over, not to hold hostage.'],
 ];
 
+// Joel's path, oldest first. Each chapter is told as what it taught him, not a job description.
+// Facts only from his confirmed records. [org, when, headline, story]
 export const CAREER = [
-  ['Touch of Class Soccer', 'Director of Growth and Business, from 2022: marketing, financials, website and copy'],
-  ['Skillhat', 'Started in the cohort, then senior business analyst, 2023 to 2025'],
-  ['Obsidi by BPTN', 'Member acquisition and customer experience, 2022'],
-  ['Mears Media', 'Senior account executive, Kingston, 2014 to 2018'],
-  ['University of the West Indies', 'Studied law'],
-  ['Kingston College', 'President of the student council'],
+  ['Kingston College', 'Student council president', 'Led before I had a title for it.', 'Elected president of the student council. My first lesson in getting a room full of strong opinions to agree on something, and then deliver it.'],
+  ['University of the West Indies', 'Studied law', 'Learned to find the real question.', 'Law taught me to read past what people say they want to the question underneath, and to respect the rules that protect people. Both show up in everything I build, OpenPinna most of all.'],
+  ['Mears Media, Kingston', 'Senior account executive, 2014 to 2018', 'Learned to sell by listening.', 'Four years across the table from clients. Clients told me what they wanted. The job was hearing what they needed. It is still the first thing I do on every call.'],
+  ['Obsidi by BPTN', 'Member acquisition and customer experience, 2022', 'Grew a community, one person at a time.', 'I brought people into a community built for Black professionals in tech, and learned what makes someone join something, and what makes them stay.'],
+  ['Touch of Class Soccer', 'Director of Growth and Business, since 2022', 'Ran the business side of a sports academy.', 'Marketing, financials, the website, the copy. Every hat a small business owner wears, I wear at once. It is why I never hand a client a plan I would not want to run myself.'],
+  ['Skillhat', 'From the cohort to senior business analyst, 2023 to 2025', 'Turned messy processes into systems that work.', 'I came in through the cohort and became a senior business analyst, with AI and data part of the daily work. Mapping how work really flows, then designing what it should become, became my craft.'],
+  ['OpenPinna', 'Founder, since January 2024', 'Took on one of the hardest problems in AI.', 'An AI startup that helps officers make in-the-moment decisions grounded in law and people\u2019s rights. League of Innovators Labs Batch 12, the Osgoode Hall Law School IP Innovation Clinic, and more than 90 discovery interviews with officers and departments.'],
 ];
