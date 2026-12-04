@@ -4,23 +4,30 @@
 
 ## Services
 
-- Business consulting, strategy and operations: find where the work breaks down before anything is built.
-- Custom software and web applications, built around how the team actually works.
-- AI and data: automation that hands time back to people, and numbers the team can trust.
-- Websites and installable apps.
+- [Business consulting, strategy and operations](https://skilljoe.github.io/callou-consulting/services/business-consulting/): I help small businesses and nonprofits in the GTA see where the work breaks down, then fix how it runs, before anyone talks about software.
+- [Custom software and web applications](https://skilljoe.github.io/callou-consulting/services/custom-software/): I build the software a business needs around how its team already works: portals, back office systems, point of sale, booking and review flows.
+- [AI and data](https://skilljoe.github.io/callou-consulting/services/ai-and-data/): I build dashboards people actually read, automation that takes repetitive work off a team, and AI assistance that answers from the business’s own information, so people keep the judgment.
+- [Websites and installable apps](https://skilljoe.github.io/callou-consulting/services/websites/): I build fast websites with one clear job on every page, plus an installable app that puts the business on a customer’s home screen, with no App Store and no store fees.
 
 ## Work
 
-- [RebuildMeConnect](https://rebuildmeconnect.org): case management portal for RebuildMe Inc., a nonprofit serving young people in Brampton and Toronto. Referrals, eligibility and case files. The founding client engagement.
-- [QuickPOS](https://quickpos-gamma.vercel.app): multi-store point of sale for a licensed retailer in Jamaica, with staff roles, stock transfers and a customer storefront.
-- Spanvo: back office for small trades shops in the GTA. Booking requests, a paid job flow and automatic review requests.
-- [Cara Burke](https://thecarawburke.com): six-page site with booking forms and a domain mailbox for an entertainment consultant.
+- [RebuildMeConnect](https://skilljoe.github.io/callou-consulting/work/rebuildmeconnect/): A case management portal for a nonprofit serving young people in Brampton and Toronto. The consulting came first. The portal is what it turned into. Client: RebuildMe Inc., Brampton and Toronto. Services: Business consulting, Custom software, AI and data.
+- [QuickPOS](https://skilljoe.github.io/callou-consulting/work/quickpos/): A multi store point of sale for a licensed retailer growing past one counter, with a customer storefront. Client: Grenade Grade Herb House, Jamaica. Services: Custom software, Websites and apps.
+- [Spanvo](https://skilljoe.github.io/callou-consulting/work/spanvo/): A back office for small GTA trades shops: booking requests, a paid job flow, and automatic review requests. Client: Small trades shops, Greater Toronto Area. Services: Custom software, AI and data.
+- [Cara Burke](https://skilljoe.github.io/callou-consulting/work/cara-burke/): A six page site with booking forms and her own domain mailbox for an entertainment consultant. Client: Cara Burke, thecarawburke.com. Services: Websites and apps.
 
 ## About
 
-- [Joel Callou](https://skilljoe.github.io/callou-consulting/#about): law degree from the University of the West Indies; innovation work at the FIFA Innovation Lab; senior business analyst and AI and data subject matter expert at Skillhat; acquisitions at Obsidi by BPTN.
+- [Joel Callou](https://skilljoe.github.io/callou-consulting/about/): founder. Law degree from the University of the West Indies; innovation work at the FIFA Innovation Lab; senior business analyst and AI and data subject matter expert at Skillhat; acquisitions at Obsidi by BPTN.
+
+## Speaking
+
+- [A session with young people at NACCA](https://skilljoe.github.io/callou-consulting/speaking/#nacca-2026): Session lead, Newmarket African Caribbean Canadian Association, March 2026.
+- [Cool Careers and Entrepreneurial Pathways Expo](https://skilljoe.github.io/callou-consulting/speaking/#jays-care-2025): Honorary guest speaker, Jays Care Foundation, the charitable arm of the Toronto Blue Jays, August 2025. RBI Summer Edition Staff Summit 2025.
+- [Sessions and booths at the RBI Summer Edition Staff Summit](https://skilljoe.github.io/callou-consulting/speaking/#jays-care-2024): Guest speaker, Jays Care Foundation, the charitable arm of the Toronto Blue Jays, August 2024. RBI Summer Edition Staff Summit 2024.
 
 ## Contact
 
 - [Book a call](https://calendly.com/joecallou)
+- [Contact page and FAQ](https://skilljoe.github.io/callou-consulting/contact/)
 - [Website](https://skilljoe.github.io/callou-consulting/)

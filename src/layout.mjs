@@ -1,0 +1,333 @@
+// Shared page shell: head, header, menu, the gold thread, next chapter, footer.
+import { SITE, SERVICES, WORK } from './data.mjs';
+
+export const esc = (s = '') => String(s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// Paths are site relative with a trailing slash ('' is home). Links are written relative,
+// so the site works on github.io today and on its own domain later without changes.
+export const depth = (path) => (path.match(/\//g) || []).length;
+export const linker = (from) => (to) => {
+  const up = '../'.repeat(depth(from));
+  return (up + to) || './';
+};
+export const abs = (path) => SITE.url + path;
+
+export const svc = (slug) => SERVICES.find((s) => s.slug === slug);
+export const wrk = (slug) => WORK.find((w) => w.slug === slug);
+
+export const NAV = [
+  ['Services', 'services/'],
+  ['Work', 'work/'],
+  ['About', 'about/'],
+  ['Speaking', 'speaking/'],
+  ['Insights', 'insights/'],
+  ['Contact', 'contact/'],
+];
+
+const LOGO = `<svg class="logo" width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <circle class="logo-a" cx="19" cy="24" r="13" stroke="var(--gold)" stroke-width="2.5"/>
+  <circle class="logo-b" cx="29" cy="24" r="13" stroke="currentColor" stroke-width="2.5" opacity=".85"/>
+</svg>`;
+
+const ARROW = '<svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ARROW_OUT = '<svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+export { ARROW, ARROW_OUT };
+
+export const book = (label = 'Book a call', cls = 'btn btn-gold') =>
+  `<a class="${cls}" data-book href="${SITE.bookingUrl}" target="_blank" rel="noopener">${label}<span class="sr-only"> (opens Calendly in a new tab)</span></a>`;
+
+export const kicker = (n, label) =>
+  `<p class="kicker"><span class="k-n">${n}</span><span class="k-l">${label}</span></p>`;
+
+// ---------- Structured data ----------
+const ID = {
+  business: () => abs('#business'),
+  person: () => abs('#joel'),
+  website: () => abs('#website'),
+};
+
+export function personNode(full = false) {
+  const sameAs = [SITE.bookingUrl];
+  if (SITE.linkedinUrl) sameAs.unshift(SITE.linkedinUrl);
+  const node = {
+    '@type': 'Person',
+    '@id': ID.person(),
+    name: SITE.founder,
+    jobTitle: 'Founder',
+    url: abs('about/'),
+    image: abs('assets/joel-callou.jpg'),
+    worksFor: { '@id': ID.business() },
+    sameAs,
+  };
+  if (full) {
+    Object.assign(node, {
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of the West Indies' },
+      homeLocation: { '@type': 'City', name: 'Toronto' },
+      knowsAbout: ['Business analysis', 'Operations', 'AI and data', 'Custom software', 'Nonprofit technology'],
+      description: 'Founder of Callou Consulting. Trained in law at the University of the West Indies; innovation work at the FIFA Innovation Lab; senior business analyst and AI and data subject matter expert at Skillhat; acquisitions at Obsidi by BPTN.',
+    });
+  }
+  return node;
+}
+
+export function businessNode() {
+  return {
+    '@type': 'ProfessionalService',
+    '@id': ID.business(),
+    name: SITE.name,
+    url: SITE.url,
+    description: SITE.oneLiner,
+    slogan: 'I fix how the business runs, then build what it needs.',
+    image: abs('assets/og-image.jpg'),
+    logo: abs('assets/icon-512.png'),
+    email: SITE.email,
+    founder: { '@id': ID.person() },
+    address: { '@type': 'PostalAddress', addressLocality: 'Toronto', addressRegion: 'ON', addressCountry: 'CA' },
+    areaServed: [
+      { '@type': 'Place', name: 'Greater Toronto Area' },
+      { '@type': 'Country', name: 'Canada' },
+      { '@type': 'Country', name: 'United States' },
+      { '@type': 'Country', name: 'Jamaica' },
+    ],
+    knowsAbout: ['Business process improvement', 'Operations consulting', 'Custom software development', 'Web applications', 'AI and data', 'Website development', 'Nonprofit technology'],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Services',
+      itemListElement: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: abs(`services/${s.slug}/`) } })),
+    },
+    potentialAction: { '@type': 'ReserveAction', target: SITE.bookingUrl, name: 'Book a call' },
+    sameAs: SITE.linkedinUrl ? [SITE.linkedinUrl] : undefined,
+  };
+}
+
+export const websiteNode = () => ({
+  '@type': 'WebSite', '@id': ID.website(), url: SITE.url, name: SITE.name, inLanguage: 'en-CA', publisher: { '@id': ID.business() },
+});
+
+export const faqNode = (path, items) => ({
+  '@type': 'FAQPage',
+  '@id': abs(path + '#faq'),
+  mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+});
+
+function breadcrumbNode(page) {
+  if (!page.crumbs) return null;
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': abs(page.path + '#breadcrumb'),
+    itemListElement: page.crumbs.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(p) })),
+  };
+}
+
+function schema(page) {
+  const webpage = {
+    '@type': page.pageType || 'WebPage',
+    '@id': abs(page.path + '#webpage'),
+    url: abs(page.path),
+    name: page.title,
+    description: page.description,
+    inLanguage: 'en-CA',
+    isPartOf: { '@id': ID.website() },
+    about: { '@id': page.about || ID.business() },
+    dateModified: SITE.updated,
+  };
+  const bc = breadcrumbNode(page);
+  if (bc) webpage.breadcrumb = { '@id': bc['@id'] };
+  if (page.mainEntity) webpage.mainEntity = page.mainEntity;
+  const graph = [webpage, bc, ...(page.schema || [])].filter(Boolean);
+  // Every page can resolve the business, person and website ids.
+  const ids = new Set(graph.map((n) => n['@id']));
+  if (!ids.has(ID.business())) graph.push(businessNode());
+  if (!ids.has(ID.person())) graph.push(personNode());
+  if (!ids.has(ID.website())) graph.push(websiteNode());
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 1);
+  return json.replace(/</g, '\\u003c');
+}
+
+// ---------- Shell ----------
+export function render(page) {
+  const L = linker(page.path);
+  const cur = (p) => (page.path === p || (p !== '' && page.path.startsWith(p)) ? ' aria-current="page"' : '');
+  const fullTitle = page.path === '' ? page.title : `${page.title} · Callou Consulting`;
+  const robots = page.noindex ? '<meta name="robots" content="noindex, follow" />' : '';
+  const crumbs = page.crumbs && page.crumbs.length > 1
+    ? `<nav class="crumbs" aria-label="Breadcrumb"><ol>${page.crumbs.map(([n, p], i) =>
+      i === page.crumbs.length - 1 ? `<li><span aria-current="page">${esc(n)}</span></li>` : `<li><a href="${L(p)}">${esc(n)}</a></li>`).join('')}</ol></nav>`
+    : '';
+
+  return `<!doctype html>
+<html lang="en-CA" class="no-js">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>${esc(fullTitle)}</title>
+<meta name="description" content="${esc(page.description)}" />
+${robots}
+<link rel="canonical" href="${abs(page.path)}" />
+<link rel="icon" href="${L('assets/icon.svg')}" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="${L('assets/icon-180.png')}" />
+<link rel="manifest" href="${L('manifest.webmanifest')}" />
+<meta name="theme-color" content="#13110d" />
+<meta property="og:type" content="${page.ogType || 'website'}" />
+<meta property="og:site_name" content="Callou Consulting" />
+<meta property="og:locale" content="en_CA" />
+<meta property="og:title" content="${esc(page.ogTitle || page.title)}" />
+<meta property="og:description" content="${esc(page.description)}" />
+<meta property="og:url" content="${abs(page.path)}" />
+<meta property="og:image" content="${abs('assets/og-image.jpg')}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Callou Consulting, Toronto" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=DM+Sans:opsz,wght@9..40,400..700&family=DM+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="${L('assets/site.css')}?v=${SITE.updated}" />
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<script type="application/ld+json">
+${schema(page)}
+</script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body class="${page.bodyClass || ''}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="thread" aria-hidden="true"><span class="thread-fill"></span></div>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="wordmark" href="${L('')}"${page.path === '' ? ' aria-current="page"' : ''}>${LOGO}<span class="wm-text"><span class="wm-name">Callou</span><span class="wm-sub">Consulting</span></span><span class="sr-only">, home</span></a>
+    <nav class="primary" aria-label="Main">
+      ${NAV.map(([n, p]) => `<a href="${L(p)}"${cur(p)}>${n}</a>`).join('\n      ')}
+    </nav>
+    ${book('Book a call', 'btn btn-gold btn-sm nav-cta')}
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="mb-lines" aria-hidden="true"></span><span class="mb-label">Menu</span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <div class="wrap menu-inner">
+    <nav aria-label="Menu">
+      <ol class="menu-list">
+        <li><a href="${L('')}"><span class="m-n">00</span>Home</a></li>
+        ${NAV.map(([n, p], i) => `<li><a href="${L(p)}"${cur(p)}><span class="m-n">0${i + 1}</span>${n}</a></li>`).join('\n        ')}
+      </ol>
+    </nav>
+    <div class="menu-side">
+      <p class="menu-h">Services</p>
+      <ul>${SERVICES.map((s) => `<li><a href="${L(`services/${s.slug}/`)}">${esc(s.short)}</a></li>`).join('')}</ul>
+      <p class="menu-h">Work</p>
+      <ul>${WORK.map((w) => `<li><a href="${L(`work/${w.slug}/`)}">${esc(w.name)}</a></li>`).join('')}</ul>
+      ${book('Book a call', 'btn btn-gold')}
+    </div>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+${crumbs}
+${page.body}
+</main>
+
+${page.next ? nextChapter(L, page.next) : ''}
+
+${footer(L)}
+
+<dialog class="sheet" id="app-sheet" aria-labelledby="app-title">
+  <div class="sheet-inner">
+    <button class="sheet-close" type="button" data-close-sheet aria-label="Close">&times;</button>
+    <svg width="52" height="52" viewBox="0 0 48 48" fill="none" aria-hidden="true" class="sheet-icon"><rect x="2" y="2" width="44" height="44" rx="11" fill="#1c1a17"/><circle cx="20" cy="24" r="10" stroke="#d9a94a" stroke-width="2.2"/><circle cx="28" cy="24" r="10" stroke="#f5efe3" stroke-width="2.2" opacity=".9"/></svg>
+    <h2 id="app-title">Get the Callou Consulting app</h2>
+    <ol class="app-steps">
+      <li><span class="n">1</span><span>Tap <strong>Share</strong> in your browser's toolbar. On newer iPhones, tap <strong>&middot;&middot;&middot;</strong> next to the address first, then <strong>Share</strong>.</span></li>
+      <li><span class="n">2</span><span>Scroll down and tap <strong>Add to Home Screen</strong>. If you don't see it, tap <strong>View More</strong>.</span></li>
+      <li><span class="n">3</span><span>Tap <strong>Add</strong>. The Callou Consulting icon appears on your home screen.</span></li>
+    </ol>
+    <button class="btn btn-gold" type="button" data-close-sheet>Got it</button>
+  </div>
+</dialog>
+
+<script>window.SITE=${JSON.stringify({ bookingUrl: SITE.bookingUrl, linkedinUrl: SITE.linkedinUrl, email: SITE.email })}</script>
+<script src="${L('assets/site.js')}?v=${SITE.updated}" defer></script>
+</body>
+</html>
+`;
+}
+
+function nextChapter(L, [label, path, note]) {
+  return `<nav class="next-chapter" aria-label="Next page">
+  <a class="nc-link" href="${L(path)}">
+    <span class="wrap nc-inner">
+      <span class="nc-top"><span class="nc-k">Next</span>${note ? `<span class="nc-note">${esc(note)}</span>` : ''}</span>
+      <span class="nc-title">${esc(label)}<span class="nc-arrow" aria-hidden="true">${ARROW}</span></span>
+    </span>
+  </a>
+</nav>`;
+}
+
+function footer(L) {
+  return `<footer class="site-foot">
+  <div class="wrap">
+    <div class="f-cta">
+      <p class="f-big">Tell me what is <em>not working.</em></p>
+      <div class="f-cta-row">${book('Book a call')}<a class="btn btn-line on-dark" href="${L('contact/')}">Other ways to reach me</a></div>
+    </div>
+    <div class="f-cols">
+      <div>
+        <p class="f-h">Services</p>
+        <ul>${SERVICES.map((s) => `<li><a href="${L(`services/${s.slug}/`)}">${esc(s.short)}</a></li>`).join('')}</ul>
+      </div>
+      <div>
+        <p class="f-h">Work</p>
+        <ul>${WORK.map((w) => `<li><a href="${L(`work/${w.slug}/`)}">${esc(w.name)}</a></li>`).join('')}</ul>
+      </div>
+      <div>
+        <p class="f-h">Callou</p>
+        <ul>
+          <li><a href="${L('about/')}">About Joel</a></li>
+          <li><a href="${L('speaking/')}">Speaking</a></li>
+          <li><a href="${L('insights/')}">Insights</a></li>
+          <li><a href="${L('contact/')}">Contact</a></li>
+          <li><a href="${L('contact/')}#faq">Questions</a></li>
+          <li><a data-linkedin href="#" target="_blank" rel="noopener" hidden>LinkedIn</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="f-h">Toronto</p>
+        <p class="f-small">Small businesses and nonprofits across the GTA, plus clients in the US and Jamaica. Guest speaker for <a href="${L('speaking/')}">Jays Care Foundation and NACCA</a>.</p>
+        <p class="f-small"><a href="mailto:${SITE.email}">${SITE.email}</a></p>
+        <button class="btn btn-line on-dark btn-sm" type="button" data-open-app>Get the app</button>
+      </div>
+    </div>
+    <div class="f-base">
+      <p>&copy; 2026 Callou Consulting &middot; Toronto, Ontario</p>
+      <p class="f-credit">Website by <a href="${L('')}">Callou Consulting</a></p>
+    </div>
+  </div>
+  <p class="f-mark" aria-hidden="true">Callou</p>
+</footer>`;
+}
+
+// ---------- Generative cover art for each piece of work (no stock photos, no fake screenshots) ----------
+function rng(seed) {
+  let s = seed * 9301 + 49297;
+  return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+}
+export function cover(w, { label = true } = {}) {
+  const r = rng(w.seed);
+  const rings = [];
+  const cx = 260 + r() * 80, cy = 200 + r() * 30;
+  for (let i = 0; i < 4; i++) {
+    const rx = 90 + r() * 120, ry = 60 + r() * 90, rot = Math.round(r() * 180);
+    const dx = (r() - 0.5) * 140, dy = (r() - 0.5) * 70;
+    rings.push(`<ellipse cx="${(cx + dx).toFixed(1)}" cy="${(cy + dy).toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" transform="rotate(${rot} ${(cx + dx).toFixed(1)} ${(cy + dy).toFixed(1)})" stroke-width="${i === 0 ? 2.4 : 1.2}" opacity="${i === 0 ? 1 : 0.55}" pathLength="1" />`);
+  }
+  const dots = Array.from({ length: 5 }, () => `<circle cx="${(120 + r() * 360).toFixed(0)}" cy="${(80 + r() * 240).toFixed(0)}" r="${(1.5 + r() * 2).toFixed(1)}" fill="var(--gold)" />`).join('');
+  return `<svg class="cover-art" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><pattern id="g-${w.slug}" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(243,236,223,.06)" stroke-width="1"/></pattern>
+  <radialGradient id="glow-${w.slug}" cx="${(cx / 6).toFixed(0)}%" cy="${(cy / 4).toFixed(0)}%" r="45%"><stop offset="0" stop-color="#d9a94a" stop-opacity=".28"/><stop offset="1" stop-color="#d9a94a" stop-opacity="0"/></radialGradient></defs>
+  <rect width="600" height="400" fill="#16130f"/><rect width="600" height="400" fill="url(#g-${w.slug})"/><rect width="600" height="400" fill="url(#glow-${w.slug})"/>
+  <g fill="none" stroke="#d9a94a" class="cover-rings">${rings.join('')}</g>${dots}
+  ${label ? `<text x="28" y="372" class="cover-label">${esc(w.kind)} · ${esc(w.sector)}</text>` : ''}
+</svg>`;
+}
