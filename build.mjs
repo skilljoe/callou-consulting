@@ -54,9 +54,7 @@ ${indexable.map((p) => `  <url>\n    <loc>${abs(p.path)}</loc>\n    <lastmod>${S
 </urlset>
 `);
 
-out('robots.txt', `# Crawlers only read robots.txt at a domain root, so this file starts working
-# once the site moves to its own domain. Until then it is ignored.
-# AI search and assistant crawlers are welcome: they are how the site gets cited.
+out('robots.txt', `# AI search and assistant crawlers are welcome: they are how the site gets cited.
 User-agent: *
 Allow: /
 

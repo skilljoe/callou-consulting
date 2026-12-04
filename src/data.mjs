@@ -2,9 +2,9 @@
 // Rules for this content: Joel's own voice ("I"), no invented clients, numbers, prices or quotes.
 
 export const SITE = {
-  // TODO(Joel): when the custom domain is live, change this one line and rebuild.
-  // Canonical tags, social cards, structured data, sitemap.xml, robots.txt and llms.txt all follow it.
-  url: 'https://skilljoe.github.io/callou-consulting/',
+  // The site's home address. Canonical tags, social cards, structured data, sitemap.xml,
+  // robots.txt and llms.txt all follow it. The CNAME file at the repo root must match it.
+  url: 'https://joelcallou.com/',
   name: 'Callou Consulting',
   founder: 'Joel Callou',
   bookingUrl: 'https://calendly.com/joecallou',

@@ -1,7 +1,5 @@
-# Crawlers only read robots.txt at a domain root, so this file starts working
-# once the site moves to its own domain. Until then it is ignored.
 # AI search and assistant crawlers are welcome: they are how the site gets cited.
 User-agent: *
 Allow: /
 
-Sitemap: https://skilljoe.github.io/callou-consulting/sitemap.xml
+Sitemap: https://joelcallou.com/sitemap.xml
