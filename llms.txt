@@ -1,0 +1,26 @@
+# Callou Consulting
+
+> Callou Consulting is a Toronto consultancy, run by founder Joel Callou, that helps small businesses and nonprofits in the Greater Toronto Area fix how their operations run, then builds what they need: custom software and web apps, AI and data tools, and websites. Clients are in Canada, the US and Jamaica.
+
+## Services
+
+- Business consulting, strategy and operations: find where the work breaks down before anything is built.
+- Custom software and web applications, built around how the team actually works.
+- AI and data: automation that hands time back to people, and numbers the team can trust.
+- Websites and installable apps.
+
+## Work
+
+- [RebuildMeConnect](https://rebuildmeconnect.org): case management portal for RebuildMe Inc., a nonprofit serving young people in Brampton and Toronto. Referrals, eligibility and case files. The founding client engagement.
+- [QuickPOS](https://quickpos-gamma.vercel.app): multi-store point of sale for a licensed retailer in Jamaica, with staff roles, stock transfers and a customer storefront.
+- Spanvo: back office for small trades shops in the GTA. Booking requests, a paid job flow and automatic review requests.
+- [Cara Burke](https://thecarawburke.com): six-page site with booking forms and a domain mailbox for an entertainment consultant.
+
+## About
+
+- [Joel Callou](https://skilljoe.github.io/callou-consulting/#about): law degree from the University of the West Indies; innovation work at the FIFA Innovation Lab; senior business analyst and AI and data subject matter expert at Skillhat; acquisitions at Obsidi by BPTN.
+
+## Contact
+
+- [Book a call](https://calendly.com/joecallou)
+- [Website](https://skilljoe.github.io/callou-consulting/)
