@@ -274,7 +274,7 @@
       <a href="#work">Work</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-      <a class="nav-cta" data-book href="mailto:joecallou@gmail.com?subject=Book%20a%20call%20with%20Callou%20Consulting">Book a call</a>
+      <a class="nav-cta" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call</a>
     </nav>
   </div>
 </header>
@@ -290,7 +290,7 @@
       <h1>I fix how the business runs. <em>Then I build what it needs.</em></h1>
       <p class="lede">For small businesses and nonprofits in the GTA that have outgrown spreadsheets, group chats and memory. Most come to me asking for a website or an app. The real problem is usually underneath: a process held together by memory, work done by hand that a system should do, numbers nobody trusts. I start there.</p>
       <div class="cta-row">
-        <a class="btn btn-gold" data-book href="mailto:joecallou@gmail.com?subject=Book%20a%20call%20with%20Callou%20Consulting" style="font-size:16px;padding:16px 30px">Book a call</a>
+        <a class="btn btn-gold" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener" style="font-size:16px;padding:16px 30px">Book a call</a>
         <a class="btn btn-ghost on-dark" href="#work">See the work</a>
       </div>
       <a class="founder-chip" href="#about"><img src="assets/joel-callou-thumb.jpg" alt="" width="52" height="52" /><span><strong>Joel Callou, founder.</strong> Law at UWI, the FIFA Innovation Lab, AI and data at Skillhat. One conversation first, no pitch deck. You work with me from the first call to handover.</span></a>
@@ -321,7 +321,7 @@
           <p id="a-body">I sit with how the work really moves through your business, find where it breaks, and agree on a practical path before anyone talks about software. Sometimes the fix is a process. Sometimes it is a tool. You will know which, and why.</p>
           <p class="a-get"><strong>What you get:</strong> <span id="a-get">a clear read of the problem, a plan in plain language, and the build that follows it, done by the same person who made the plan.</span></p>
           <p class="a-ex" id="a-ex">Proof it works: RebuildMeConnect started as a consulting engagement. The portal came after the process made sense. <a href="#work">See the work ↓</a></p>
-          <div class="a-cta"><a class="btn btn-gold btn-small" data-book href="mailto:joecallou@gmail.com?subject=Book%20a%20call%20with%20Callou%20Consulting">Book a call about this</a></div>
+          <div class="a-cta"><a class="btn btn-gold btn-small" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call about this</a></div>
         </div>
       </div>
     </div>
@@ -541,7 +541,7 @@
           </ul>
           <p class="about-links">
             <a data-linkedin href="#" target="_blank" rel="noopener" hidden>Joel on LinkedIn →</a>
-            <a href="#contact">Book a call →</a>
+            <a data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call →</a>
           </p>
         </div>
       </div>
@@ -557,7 +557,7 @@
           <p>Tell me what is not working. Book a short intro call, or send a note and I will reply personally.</p>
           <p><a class="mail-link" href="mailto:joecallou@gmail.com">joecallou@gmail.com</a></p>
           <p style="margin-top:22px">Toronto based. Building for clients in Canada, the US, and Jamaica.</p>
-          <a class="btn btn-gold" data-book href="mailto:joecallou@gmail.com?subject=Book%20a%20call%20with%20Callou%20Consulting" style="font-size:16px;padding:15px 28px">Book a call</a>
+          <a class="btn btn-gold" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener" style="font-size:16px;padding:15px 28px">Book a call</a>
         </div>
         <form class="cform" id="cform">
           <label>Your name<input type="text" id="cf-name" autocomplete="name" placeholder="Full name" /></label>
@@ -582,7 +582,7 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="f-btns">
-      <a class="btn btn-gold" data-book href="mailto:joecallou@gmail.com?subject=Book%20a%20call%20with%20Callou%20Consulting">Book a call →</a>
+      <a class="btn btn-gold" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call →</a>
       <button class="btn" type="button" data-open-app style="background:transparent;color:var(--gold-bright);border:1.5px solid var(--gold-bright)">Get the App</button>
     </div>
     <p class="f-copy">© 2026 Callou Consulting · Toronto, Ontario</p>
@@ -612,11 +612,11 @@
 
 <script>
 (function(){
-  // ===== Site settings. TODO(Joel): fill these in. =====
-  // bookingUrl: your Cal.com or Calendly link. While it is empty, every "Book a call" button opens an email instead.
+  // ===== Site settings. TODO(Joel): add linkedinUrl. =====
+  // bookingUrl: your booking link. Every "Book a call" button uses it. If it is ever emptied, the buttons keep whatever link is in the page.
   // linkedinUrl: your LinkedIn profile. While it is empty, the LinkedIn link stays hidden.
   var SITE = {
-    bookingUrl: '',
+    bookingUrl: 'https://calendly.com/joecallou',
     linkedinUrl: ''
   };
   if (SITE.bookingUrl) {
