@@ -48,7 +48,7 @@ const ID = {
 };
 
 export function personNode(full = false) {
-  const sameAs = [SITE.bookingUrl];
+  const sameAs = [SITE.bookingUrl, SITE.newsletter.substack];
   if (SITE.linkedinUrl) sameAs.unshift(SITE.linkedinUrl);
   const node = {
     '@type': 'Person',
@@ -65,7 +65,7 @@ export function personNode(full = false) {
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of the West Indies' },
       homeLocation: { '@type': 'City', name: 'Toronto' },
       knowsAbout: ['Business analysis', 'Operations', 'AI and data', 'Custom software', 'Nonprofit technology'],
-      description: 'Founder of Callou Consulting. Trained in law at the University of the West Indies; innovation work at the FIFA Innovation Lab; senior business analyst and AI and data subject matter expert at Skillhat; acquisitions at Obsidi by BPTN.',
+      description: 'Founder of Callou Consulting and OpenPinna. Studied law at the University of the West Indies; senior business analyst at Skillhat, where he started in the cohort; business analyst at the FIFA Innovation Hub; Director of Growth and Business at Touch of Class Soccer. Guest speaker for Jays Care Foundation, YRDSB and NACCA. Writes the Count on Callou newsletter.',
     });
   }
   return node;
@@ -87,7 +87,6 @@ export function businessNode() {
     areaServed: [
       { '@type': 'Place', name: 'Greater Toronto Area' },
       { '@type': 'Country', name: 'Canada' },
-      { '@type': 'Country', name: 'United States' },
       { '@type': 'Country', name: 'Jamaica' },
     ],
     knowsAbout: ['Business process improvement', 'Operations consulting', 'Custom software development', 'Web applications', 'AI and data', 'Website development', 'Nonprofit technology'],
@@ -294,7 +293,7 @@ function footer(L) {
       </div>
       <div>
         <p class="f-h">Toronto</p>
-        <p class="f-small">Small businesses and nonprofits across the GTA, plus clients in the US and Jamaica. Guest speaker for <a href="${L('speaking/')}">Jays Care Foundation and NACCA</a>.</p>
+        <p class="f-small">Small businesses and nonprofits across the GTA, plus clients in Jamaica. Speaker for <a href="${L('speaking/')}">Jays Care Foundation, YRDSB and NACCA</a>. Writes <a href="${SITE.newsletter.substack}" target="_blank" rel="noopener">${SITE.newsletter.name}</a>.</p>
         <p class="f-small"><a href="mailto:${SITE.email}">${SITE.email}</a></p>
         <button class="btn btn-line on-dark btn-sm" type="button" data-open-app>Get the app</button>
       </div>

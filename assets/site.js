@@ -26,14 +26,35 @@
   }
 
   // Reveal on scroll, and light up the thread's nodes as they pass
+  // Content starts revealing before it reaches the viewport (positive bottom margin), so it is
+  // already settling by the time you see it. A scroll check also catches anything a fast scroll,
+  // an anchor jump or a restored scroll position carried past without ever intersecting.
   var rv = $$('.rv'), ks = $$('.kicker');
+  var show = function (el) { el.classList.add('in'); };
   if ('IntersectionObserver' in window && !reduce) {
+    var pending = rv.slice();
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
+      es.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px 20% 0px', threshold: 0 });
     rv.forEach(function (el) { io.observe(el); });
+    var sweeping = false, done = false;
+    var sweep = function () {
+      sweeping = false;
+      if (done) return;
+      var limit = innerHeight * 1.2;
+      pending = pending.filter(function (el) {
+        if (el.classList.contains('in')) return false;
+        if (el.getBoundingClientRect().top < limit) { show(el); io.unobserve(el); return false; }
+        return true;
+      });
+      if (!pending.length) done = true;
+    };
+    addEventListener('scroll', function () { if (!sweeping && !done) { sweeping = true; requestAnimationFrame(sweep); } }, { passive: true });
+    addEventListener('hashchange', sweep);
+    addEventListener('pageshow', sweep);
+    sweep();
   } else {
-    rv.forEach(function (el) { el.classList.add('in'); });
+    rv.forEach(show);
   }
   if ('IntersectionObserver' in window) {
     var ko = new IntersectionObserver(function (es) {
@@ -140,12 +161,18 @@
     nodes.forEach(function (n) {
       n.addEventListener('mouseenter', function () { focus(n); });
       n.addEventListener('focus', function () { focus(n); });
-      if (touch) n.addEventListener('click', function (e) { if (!n.classList.contains('src')) { e.preventDefault(); focus(n); } });
+      // On touch, the first tap highlights and the second opens. Whether this node was already selected
+      // is read when the finger lands: Android focuses a link before its click, which would otherwise
+      // mark it selected and let the first tap navigate.
+      if (touch) {
+        n.addEventListener('pointerdown', function () { n._armed = n.classList.contains('src'); });
+        n.addEventListener('click', function (e) { if (!n._armed) { e.preventDefault(); focus(n); } n._armed = false; });
+      }
     });
     map.addEventListener('mouseleave', function () { focus(null); });
     map.addEventListener('focusout', function (e) { if (!map.contains(e.relatedTarget)) focus(null); });
-    var hint = map.nextElementSibling;
-    if (touch && hint && hint.classList.contains('cmap-hint')) hint.textContent = 'Tap anything once to see what it connects to, and again to open it.';
+    var hint = map.previousElementSibling;
+    if (touch && hint && hint.classList.contains('cmap-hint')) hint.textContent = 'Tap + to see what anything connects to. Tap the arrow to open it.';
     draw();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
     var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
@@ -155,16 +182,63 @@
     } else map.classList.add('drawn');
   });
 
-  // Contact form: compose an email, nothing is sent or stored by the page
+  // Contact form: posts to the form endpoint (FormSubmit) and shows the result in place.
   var form = document.getElementById('cform');
-  if (form) form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var v = function (id) { return document.getElementById(id).value.trim(); };
-    var name = v('cf-name');
-    var subject = 'New enquiry for Callou Consulting' + (name ? ' from ' + name : '');
-    var body = 'Name: ' + name + '\nEmail: ' + v('cf-email') + '\n\nWhat I need help with:\n' + v('cf-need');
-    location.href = 'mailto:' + (S.email || '') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  });
+  if (form && window.fetch) {
+    var status = form.querySelector('.cf-status');
+    var submit = form.querySelector('button[type="submit"]');
+    var field = function (id) { return document.getElementById(id); };
+    var checks = [
+      ['cf-name', function (v) { return v.length > 0; }],
+      ['cf-email', function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }],
+      ['cf-need', function (v) { return v.length >= 10; }],
+    ];
+    var valid = function (id, test) {
+      var el = field(id), ok = test(el.value.trim());
+      el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      field(id + '-err').hidden = ok;
+      return ok;
+    };
+    checks.forEach(function (c) {
+      field(c[0]).addEventListener('blur', function () { if (this.value.trim()) valid(c[0], c[1]); });
+      field(c[0]).addEventListener('input', function () { if (this.getAttribute('aria-invalid') === 'true') valid(c[0], c[1]); });
+    });
+    var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var say = function (cls, html) { status.className = 'cf-status ' + cls; status.innerHTML = html; status.focus(); };
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = checks.filter(function (c) { return !valid(c[0], c[1]); });
+      if (bad.length) { field(bad[0][0]).focus(); return; }
+      if (field('cf-hp').value) return; // a bot filled the hidden field
+      var name = field('cf-name').value.trim(), email = field('cf-email').value.trim(), need = field('cf-need').value.trim();
+      submit.disabled = true; submit.textContent = 'Sending…';
+      say('', 'Sending your message…');
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+      fetch(form.dataset.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: name, email: email, message: need,
+          _subject: 'New enquiry for Callou Consulting from ' + name,
+          _replyto: email, _template: 'table', _captcha: 'false', _honey: '',
+        }),
+        signal: ctl ? ctl.signal : undefined,
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; });
+      }).then(function (res) {
+        if (!res.ok || String(res.d.success) !== 'true') throw new Error(res.d.message || 'Request failed');
+        form.classList.add('sent');
+        say('ok', '<strong>Thanks, ' + esc(name.split(' ')[0]) + '. Your message is on its way.</strong>I read every note myself and will reply to ' + esc(email) + '. If it is urgent, <a href="' + esc(S.bookingUrl || '#') + '">book a call</a>.');
+      }).catch(function () {
+        var mail = 'mailto:' + (S.email || '') + '?subject=' + encodeURIComponent('New enquiry for Callou Consulting from ' + name) + '&body=' + encodeURIComponent(need + '\n\n' + name + '\n' + email);
+        say('err', '<strong>That did not go through.</strong>Nothing was lost: your message is still in the form. Try again, <a href="' + mail + '">send it by email instead</a>, or <a href="' + esc(S.bookingUrl || '#') + '">book a call</a>.');
+      }).then(function () {
+        clearTimeout(timer);
+        submit.disabled = false; submit.textContent = 'Send message';
+      });
+    });
+  }
 
   // Get the app sheet
   var sheet = document.getElementById('app-sheet');

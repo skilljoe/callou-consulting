@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, SERVICES, WORK, ARTICLES, TALKS } from './src/data.mjs';
+import { SITE, SERVICES, WORK, VENTURES, ARTICLES, TALKS } from './src/data.mjs';
 import { render, abs, esc } from './src/layout.mjs';
 import * as P from './src/pages.mjs';
 
@@ -19,7 +19,7 @@ const pages = [
   P.servicesPage(),
   ...SERVICES.map((s, i) => P.servicePage(s, i)),
   P.workPage(),
-  ...WORK.map((w, i) => P.caseStudy(w, i)),
+  ...[...WORK, ...VENTURES].map((w) => P.caseStudy(w)),
   P.aboutPage(),
   P.speakingPage(),
   P.insightsPage(),
@@ -66,7 +66,7 @@ Sitemap: ${abs('sitemap.xml')}
 const S = (s) => SERVICES.find((x) => x.slug === s);
 out('llms.txt', `# Callou Consulting
 
-> ${SITE.oneLiner} Clients are in Canada, the US and Jamaica.
+> ${SITE.oneLiner} Clients are in Canada and Jamaica.
 
 ## Services
 
@@ -76,9 +76,13 @@ ${SERVICES.map((s) => `- [${s.name}](${abs(`services/${s.slug}/`)}): ${s.answer}
 
 ${WORK.map((w) => `- [${w.name}](${abs(`work/${w.slug}/`)}): ${w.summary} Client: ${w.client}, ${w.where}. Services: ${w.services.map((s) => S(s).short).join(', ')}.`).join('\n')}
 
+## Ventures
+
+${VENTURES.map((v) => `- [${v.name}](${abs(`work/${v.slug}/`)}): ${v.summary} ${v.status}`).join('\n')}
+
 ## About
 
-- [Joel Callou](${abs('about/')}): founder. Law degree from the University of the West Indies; innovation work at the FIFA Innovation Lab; senior business analyst and AI and data subject matter expert at Skillhat; acquisitions at Obsidi by BPTN.
+- [Joel Callou](${abs('about/')}): founder. Studied law at the University of the West Indies; senior business analyst at Skillhat, where he started in the cohort; business analyst at the FIFA Innovation Hub; Director of Growth and Business at Touch of Class Soccer; member acquisition at Obsidi by BPTN. Writes the [${SITE.newsletter.name}](${SITE.newsletter.substack}) newsletter.
 
 ## Speaking
 
