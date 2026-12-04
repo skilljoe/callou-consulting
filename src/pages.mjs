@@ -109,11 +109,6 @@ function sectionHead(n, label, title, sub = '') {
   return `<div class="sec-head rv">${kicker(n, label)}<h2 class="h2">${title}</h2>${sub ? `<p class="sec-sub">${sub}</p>` : ''}</div>`;
 }
 
-function marquee(items) {
-  const row = items.map((t) => `<span>${esc(t)}</span><span class="mq-dot" aria-hidden="true"></span>`).join('');
-  return `<div class="marquee" aria-label="${esc(items.join(', '))}" role="img"><div class="mq-track" aria-hidden="true"><div class="mq-row">${row}</div><div class="mq-row">${row}</div></div></div>`;
-}
-
 function talksList(L, { compact = false } = {}) {
   return `<ol class="talks">
   ${TALKS.map((t, i) => `<li class="talk rv" style="--d:${i % 3}">
@@ -148,16 +143,6 @@ ${hero(L, {
     aside: `${rings('hero-rings')}
       <a class="founder" href="${L('about/')}"><img src="${L('assets/joel-callou-thumb.jpg')}" alt="" width="56" height="56" /><span><strong>Hi, I’m Joel.</strong> Law, sales, growth, systems analysis and an AI startup. Now all of it works for you, from the first call to handover.</span></a>`,
   })}
-
-${marquee([
-  'A youth nonprofit\u2019s portal, live since October 2026',
-  'A point of sale for a retailer in Jamaica',
-  'Spanvo, built for GTA trades shops',
-  'Twice on stage for the Blue Jays\u2019 charity',
-  'A keynote for 550 at York Region',
-  'An AI startup for public safety',
-  'Toronto, the Caribbean, and anywhere a call reaches',
-])}
 
 <section class="sec" id="start">
   <div class="wrap">
