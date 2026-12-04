@@ -24,6 +24,7 @@ const pages = [
   P.speakingPage(),
   P.insightsPage(),
   ...ARTICLES.filter((a) => a.status === 'published').map((a) => P.articlePage(a)),
+  P.creditPage(),
   P.contactPage(),
 ];
 

@@ -576,3 +576,24 @@ dialog.sheet[open]{animation:sheetUp .5s var(--ease)}
 .td-event{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .td-main p:last-child{color:var(--muted);max-width:40em;font-size:17px;margin:0}
 .founder-copy a{color:var(--gold-ink);text-underline-offset:3px}
+
+/* ---------- Website by Callou Consulting ---------- */
+.credit-big{margin:0;font:300 clamp(30px,3.6vw,52px)/1.1 var(--serif);letter-spacing:-.02em;color:var(--on-char);padding:28px 0;border-top:1px solid var(--char-line);border-bottom:1px solid var(--char-line);text-align:right}
+.credit-big span{color:var(--gold);font-style:italic;display:block}
+@media (max-width:959px){ .credit-big{text-align:left} }
+.credit-demo{display:grid;gap:40px;align-items:center}
+@media (min-width:960px){ .credit-demo{grid-template-columns:1fr 1fr;gap:80px} }
+.toggle-row{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--char-line);border-radius:999px}
+.toggle-row button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:none;color:var(--on-char-muted);font:600 14px var(--sans);cursor:pointer;transition:background .3s,color .3s}
+.toggle-row button[aria-pressed="true"]{background:var(--gold);color:var(--on-gold)}
+.fpreview{border-radius:var(--radius);padding:36px 32px;transition:background .5s var(--ease),color .5s var(--ease);border:1px solid var(--char-line)}
+.fpreview[data-mode="dark"]{background:#0c0a08;color:#b8ad99}
+.fpreview[data-mode="light"]{background:#faf7f1;color:#5b5247}
+.fpreview hr{border:0;border-top:1px solid currentColor;opacity:.25;margin:16px 0}
+.fp-copy{margin:0;font-size:14px}
+.fp-credit{margin:0;font-size:15.5px}
+.fp-credit a{font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
+.fpreview[data-mode="dark"] .fp-credit a{color:var(--gold)}
+.fpreview[data-mode="light"] .fp-credit a{color:#1a1712}
+.credit-actions{margin-top:18px}
+.copied{font:500 12px var(--mono);letter-spacing:.08em;color:var(--gold)}
