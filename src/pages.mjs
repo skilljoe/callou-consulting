@@ -141,15 +141,23 @@ export function home() {
   const body = `
 ${hero(L, {
     cls: 'hero-home',
-    k: '<span>Callou Consulting</span><span>Toronto</span><span>Est. by Joel Callou</span>',
+    k: '<span>Callou Consulting</span><span>Toronto</span><span>Founded by Joel Callou</span>',
     title: lines(['I fix how the', 'business runs.', '<em>Then I build</em>', '<em>what it needs.</em>']),
-    lede: 'For small businesses and nonprofits in the GTA that have outgrown spreadsheets, group chats and memory. Consulting first, then the software, AI and websites that follow from it.',
+    lede: 'Your business has outgrown the spreadsheet, the group chat and the one person who remembers everything. I come in, find where the work breaks, fix it, then build the software, AI and website that keep it fixed. One person, start to finish.',
     actions: `${book('Book a call', 'btn btn-gold btn-lg')}<a class="btn btn-line on-dark" href="${L('work/')}">See the work</a>`,
     aside: `${rings('hero-rings')}
-      <a class="founder" href="${L('about/')}"><img src="${L('assets/joel-callou-thumb.jpg')}" alt="" width="56" height="56" /><span><strong>Joel Callou, founder.</strong> Studied law, then senior business analyst at Skillhat. You work with me from the first call to handover.</span></a>`,
+      <a class="founder" href="${L('about/')}"><img src="${L('assets/joel-callou-thumb.jpg')}" alt="" width="56" height="56" /><span><strong>Hi, I’m Joel.</strong> Law, sales, growth, systems analysis and an AI startup. Now all of it works for you, from the first call to handover.</span></a>`,
   })}
 
-${marquee(['Nonprofits', 'Small businesses', 'Trades', 'Retail', 'Hospitality', 'Greater Toronto Area', 'Canada', 'The Caribbean', 'Anywhere online'])}
+${marquee([
+  'A youth nonprofit\u2019s portal, live since October 2026',
+  'A point of sale for a retailer in Jamaica',
+  'Spanvo, built for GTA trades shops',
+  'Twice on stage for the Blue Jays\u2019 charity',
+  'A keynote for 550 at York Region',
+  'An AI startup for public safety',
+  'Toronto, the Caribbean, and anywhere a call reaches',
+])}
 
 <section class="sec" id="start">
   <div class="wrap">
@@ -173,7 +181,7 @@ ${marquee(['Nonprofits', 'Small businesses', 'Trades', 'Retail', 'Hospitality', 
 
 <section class="sec" id="services">
   <div class="wrap">
-    ${sectionHead('02', 'Services', 'Four ways I help, <em>in the order they usually happen.</em>', 'Consulting first. The technology is how the advice gets delivered, not the other way around.')}
+    ${sectionHead('02', 'Services', 'Four ways I help, <em>in the order they usually happen.</em>', 'Consulting first. The technology is how the fix gets delivered, never the other way around.')}
     ${servicesIndex(L)}
   </div>
 </section>
@@ -187,7 +195,7 @@ ${marquee(['Nonprofits', 'Small businesses', 'Trades', 'Retail', 'Hospitality', 
 
 <section class="sec" id="work">
   <div class="wrap">
-    ${sectionHead('04', 'Selected work', 'Work you <em>can check.</em>', 'Real builds, live now, described the way the clients would describe them. No invented numbers, no borrowed results.')}
+    ${sectionHead('04', 'Selected work', 'Work you <em>can check.</em>', 'Real builds for real teams, live right now. Click through and see for yourself. No invented numbers, no borrowed results.')}
     <div class="work-grid">
       ${WORK.map((w, i) => workCard(L, w, i)).join('\n      ')}
     </div>
@@ -201,7 +209,7 @@ ${marquee(['Nonprofits', 'Small businesses', 'Trades', 'Retail', 'Hospitality', 
 
 <section class="sec" id="process">
   <div class="wrap">
-    ${sectionHead('05', 'How it runs', 'Simple <em>on purpose.</em>', 'You talk to the person doing the work, start to finish.')}
+    ${sectionHead('05', 'How it runs', 'Simple <em>on purpose.</em>', 'No account managers, no handoffs. The person you talk to on day one is the person who builds it.')}
     ${steps([
       ['Book a call', 'Tell me what is not working, in plain language. We talk through whether it is a process problem, a tools problem, or both.'],
       ['Agree the fix', 'You get a clear read of the problem and a practical plan before anything gets built. No surprises dressed up as scope.'],
@@ -218,9 +226,9 @@ ${marquee(['Nonprofits', 'Small businesses', 'Trades', 'Retail', 'Hospitality', 
     <div class="founder-copy">
       ${kicker('06', 'The founder')}
       <blockquote class="pull rv"><p>Technology should <em>amplify people,</em> not replace them.</p></blockquote>
-      <p class="rv">I studied law at the University of the West Indies. At Skillhat I started in the cohort and became a senior business analyst, and at Touch of Class Soccer I ran growth as Director of Growth and Business. The job was always the same one: understand people fast and get complicated work moving.</p>
-      <p class="rv">Callou Consulting is where those threads meet. I also founded <a href="${L('work/openpinna/')}">OpenPinna</a>, an AI startup for public safety, and I speak for <a href="${L('speaking/')}">Jays Care Foundation, YRDSB and NACCA</a> about how a career or a business actually starts.</p>
-      <p class="rv"><a class="text-link" href="${L('about/')}">The longer story ${ARROW}</a></p>
+      <p class="rv">I have sat on every side of the table. I led the student council at Kingston College, studied law at the University of the West Indies, sold for four years at Mears Media, grew a community at Obsidi by BPTN, run the business side of Touch of Class Soccer, and came through the Skillhat cohort to become a senior business analyst. Every one of those rooms taught me the same thing from a different angle: how people really work, and what it takes to get them moving.</p>
+      <p class="rv">Callou Consulting is where I put all of it to work for you. I also founded <a href="${L('work/openpinna/')}">OpenPinna</a>, an AI startup for public safety, and I speak to young people and educators for <a href="${L('speaking/')}">Jays Care Foundation, YRDSB and NACCA</a> about how a career or a business actually starts.</p>
+      <p class="rv"><a class="text-link" href="${L('about/')}">Read the whole story ${ARROW}</a></p>
     </div>
   </div>
 </section>
@@ -248,9 +256,9 @@ export function servicesPage() {
   const L = linker(path);
   const body = `
 ${hero(L, {
-    k: '<span>Services</span><span>04 offers, one practice</span>',
+    k: '<span>Services</span><span>How I can help</span>',
     title: lines(['Consulting first.', '<em>Then the build.</em>']),
-    lede: 'I help small businesses and nonprofits in the GTA in four ways, usually in this order. The technology is how the advice gets delivered, not the other way around.',
+    lede: 'Most businesses do not need more software. They need someone to figure out what is actually broken, fix it, and then build exactly what keeps it fixed. That is the whole job, and I do all of it.',
     actions: book('Book a call', 'btn btn-gold btn-lg'),
     aside: rings('hero-rings'),
   })}
@@ -297,7 +305,7 @@ export function servicePage(s, i) {
   const nxt = SERVICES[i + 1];
   const body = `
 ${hero(L, {
-    k: `<span>Service ${s.n} / 04</span><span>${esc(s.short)}</span>`,
+    k: `<span>Services</span><span>${esc(s.short)}</span>`,
     title: lines([esc(s.headline[0]), `<em>${esc(s.headline[1])}</em>`]),
     lede: esc(s.answer),
     actions: `${book('Book a call', 'btn btn-gold btn-lg')}<a class="btn btn-line on-dark" href="#proof">See it in practice</a>`,
@@ -317,7 +325,7 @@ ${hero(L, {
 </section>
 <section class="sec sec-dark">
   <div class="wrap">
-    ${sectionHead('03', 'What you get', 'Outcomes, <em>not deliverables for their own sake.</em>')}
+    ${sectionHead('03', 'What you get', 'What changes <em>for you.</em>')}
     <dl class="gets">${s.gets.map(([h, p], j) => `<div class="rv" style="--d:${j % 2}"><dt>${esc(h)}</dt><dd>${esc(p)}</dd></div>`).join('')}</dl>
   </div>
 </section>
@@ -336,7 +344,7 @@ ${hero(L, {
 </section>
 <section class="sec">
   <div class="wrap faq-grid">
-    ${sectionHead('06', 'Questions', 'Common questions, <em>answered.</em>')}
+    ${sectionHead('06', 'Questions', 'What people <em>ask me.</em>')}
     ${faqList(s.faq)}
   </div>
 </section>
@@ -385,9 +393,9 @@ export function workPage() {
   const L = linker(path);
   const body = `
 ${hero(L, {
-    k: '<span>Work</span><span>Live builds and ventures</span>',
+    k: '<span>Work</span><span>Things I have built</span>',
     title: lines(['Work you', '<em>can check.</em>']),
-    lede: 'Real builds, described the way the clients would describe them, and the ventures I am building myself. No invented numbers, no borrowed results.',
+    lede: 'A youth nonprofit running on a portal I built. A retailer in Jamaica selling through a point of sale I built. An entertainment consultant’s site. My own product for trades shops, and an AI startup. Every one is real, and most you can open right now.',
     actions: book('Book a call', 'btn btn-gold btn-lg'),
     aside: rings('hero-rings'),
   })}
@@ -446,7 +454,7 @@ export function caseStudy(w) {
   const body = `
 ${hero(L, {
     cls: 'hero-case',
-    k: `<span>${label(w)} / 0${list.length}</span><span>${esc(w.kind)}</span>`,
+    k: `<span>${venture ? 'Venture' : 'Case study'}</span><span>${esc(w.kind)}</span>`,
     title: lines([esc(w.name)]),
     lede: esc(w.summary),
     actions: [
@@ -527,19 +535,21 @@ export function aboutPage() {
 ${hero(L, {
     cls: 'hero-about',
     k: '<span>About</span><span>Joel Callou, founder</span>',
-    title: lines(['Where the', '<em>threads meet.</em>']),
-    lede: 'Law, business analysis, innovation, growth. Callou Consulting is what happens when one person who has worked all of those rooms sits down with a small business and asks what is really going on.',
+    title: lines(['I have sat on', 'every side', '<em>of the table.</em>']),
+    lede: 'Student leader. Law student. Salesman. Community builder. Operator. Analyst. Founder. I have been the one selling, the one buying, the one running the books and the one building the product. So when I sit down with your business, I already know how it feels from your chair.',
     actions: `${book('Book a call', 'btn btn-gold btn-lg')}${SITE.linkedinUrl ? `<a class="btn btn-line on-dark" href="${SITE.linkedinUrl}" target="_blank" rel="noopener me">LinkedIn ${ARROW_OUT}</a>` : ''}`,
     aside: `<figure class="portrait hero-portrait"><img src="${L('assets/joel-callou-800.webp')}" alt="Portrait of Joel Callou, founder of Callou Consulting" width="800" height="1044" fetchpriority="high" /></figure>`,
   })}
 <section class="sec">
   <div class="wrap split">
-    <div>${sectionHead('01', 'The story', 'Understand people fast. <em>Get the work moving.</em>')}</div>
+    <div>${sectionHead('01', 'The story', 'I walk into hard rooms <em>and get the work moving.</em>')}</div>
     <div class="prose rv">
-      <p class="lead">Joel Callou studied law at the University of the West Indies, then built a career on the thing he does best: walking into a room, understanding people fast, and getting complicated work moving.</p>
-      <p>That path ran through account work at Mears Media in Kingston, member acquisition at Obsidi by BPTN, Skillhat, where he started in the cohort and became a senior business analyst, and growth at Touch of Class Soccer, a community sports academy, as Director of Growth and Business.</p>
-      <p>Callou Consulting is where those threads meet. The first client engagement, <a href="${L('work/rebuildmeconnect/')}">RebuildMeConnect for Re-Build Me Inc.</a>, set the pattern that still holds: understand the operation first, then build the tool the operation actually needs. Alongside the client work he founded <a href="${L('work/openpinna/')}">OpenPinna</a>, an AI startup for public safety that graduated from League of Innovators Labs Batch 12 and worked with the Osgoode Hall Law School IP Innovation Clinic at York University. He also runs <a href="${L('work/demand-trades/')}">Demand Trades</a> as a division of the firm, and writes the <a href="${SITE.newsletter.substack}" target="_blank" rel="noopener">${SITE.newsletter.name}</a> newsletter.</p>
-      <p>Right now he is also driving a Stream 2 application to Ontario’s Community Sport and Recreation Infrastructure Fund (CSRIF) for a proposed community sport facility in Mono.</p>
+      <p class="lead">Every job I have had came down to the same thing: understand people fast, find where the work is stuck, and get it moving. I have done it on a student council, in a sales pitch, inside a startup and at the heart of a small business. Now I do it for yours.</p>
+      <p>My story starts in Kingston, Jamaica. I led the student council at Kingston College, studied law at the University of the West Indies, and spent four years as a senior account executive at Mears Media, learning that the best way to sell anything is to listen first.</p>
+      <p>In Toronto I grew a community at Obsidi by BPTN, took on the whole business side of Touch of Class Soccer as Director of Growth and Business, and came through the Skillhat cohort to become a senior business analyst, turning messy processes into systems people actually use.</p>
+      <p>In January 2024 I founded <a href="${L('work/openpinna/')}">OpenPinna</a> to take on one of the hardest problems in AI: helping officers make in-the-moment decisions that respect the law and people’s rights. It graduated from League of Innovators Labs Batch 12 and worked with the Osgoode Hall Law School IP Innovation Clinic at York University.</p>
+      <p>Callou Consulting is where all of it goes to work. My first engagement, <a href="${L('work/rebuildmeconnect/')}">RebuildMeConnect for Re-Build Me Inc.</a>, set the standard I still hold: fix the operation first, then build the tool it actually needs. It is live in production. Since then I have built <a href="${L('work/quickpos/')}">QuickPOS</a> for Grenade Grade Herb House in Jamaica, launched <a href="${L('work/spanvo/')}">Spanvo</a> for GTA trades shops, and started <a href="${L('work/demand-trades/')}">Demand Trades</a> as the firm’s skilled trades division. I write about what I learn along the way in <a href="${SITE.newsletter.substack}" target="_blank" rel="noopener">${SITE.newsletter.name}</a>.</p>
+      <p>And I am not done. Right now I am also driving a Stream 2 application to Ontario’s Community Sport and Recreation Infrastructure Fund (CSRIF) for a proposed community sport facility in Mono.</p>
     </div>
   </div>
 </section>
@@ -550,23 +560,23 @@ ${hero(L, {
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('02', 'The path', 'Every stop <em>left a tool.</em>')}
+    ${sectionHead('02', 'The path', 'Every chapter <em>was training for this one.</em>', 'What each stop taught me, and what I still bring from it to every client.')}
     <ol class="timeline">
-      ${CAREER.map(([org, role], i) => `<li class="rv"><span class="tl-dot" aria-hidden="true"></span><span class="tl-org">${esc(org)}</span><span class="tl-role">${esc(role)}</span></li>`).join('\n      ')}
-      <li class="rv tl-now"><span class="tl-dot" aria-hidden="true"></span><span class="tl-org">Callou Consulting</span><span class="tl-role">Founder. Where the threads meet.</span></li>
+      ${CAREER.map(([org, when, head, story]) => `<li class="rv"><span class="tl-dot" aria-hidden="true"></span><div class="tl-side"><span class="tl-org">${esc(org)}</span><span class="tl-when">${esc(when)}</span></div><div class="tl-main"><p class="tl-head">${esc(head)}</p><p class="tl-role">${esc(story)}</p></div></li>`).join('\n      ')}
+      <li class="rv tl-now"><span class="tl-dot" aria-hidden="true"></span><div class="tl-side"><span class="tl-org">Callou Consulting</span><span class="tl-when">Founder, today</span></div><div class="tl-main"><p class="tl-head">Built a firm to put all of it to work.</p><p class="tl-role">Consulting first, then the software, AI and websites that follow from it. A youth nonprofit’s portal live in production, a multi store point of sale in Jamaica, a product for GTA trades shops, and a skilled trades division. Everything above, pointed at your business.</p></div></li>
     </ol>
   </div>
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('03', 'On stage', 'In the room, <em>beyond client work.</em>', 'Twice a guest speaker for Jays Care Foundation, the Toronto Blue Jays\u2019 charity, keynote speaker for the York Region District School Board, and a panelist and workshop lead for NACCA.')}
+    ${sectionHead('03', 'On stage', 'From a keynote stage <em>to a kids\u2019 AI camp.</em>', 'Twice a guest speaker for Jays Care Foundation, the Toronto Blue Jays\u2019 charity, keynote speaker for the York Region District School Board, and a panelist and workshop lead for NACCA.')}
     ${talksList(L)}
     <p class="more-link rv"><a href="${L('speaking/')}">Speaking, and how to book me ${ARROW}</a></p>
   </div>
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('04', 'How I work', 'Four promises.')}
+    ${sectionHead('04', 'How I work', 'Four promises <em>I keep.</em>')}
     <dl class="gets gets-light">
       <div class="rv"><dt>Consulting first</dt><dd>I start with how the work runs. The technology is how the advice gets delivered.</dd></div>
       <div class="rv" style="--d:1"><dt>One person, start to finish</dt><dd>You work with me from the first call to handover.</dd></div>
@@ -838,7 +848,7 @@ export function contactPage() {
   const L = linker(path);
   const body = `
 ${hero(L, {
-    k: '<span>Contact</span><span>Toronto · Canada · The Caribbean · Anywhere</span>',
+    k: '<span>Contact</span><span>Let’s talk</span>',
     title: lines(['Tell me what', '<em>is not working.</em>']),
     lede: 'Book a short intro call, or send a note and I will reply personally. One conversation first, no pitch deck.',
     actions: `${book('Book a call', 'btn btn-gold btn-lg')}<a class="btn btn-line on-dark" href="mailto:${SITE.email}">${SITE.email}</a>`,
