@@ -211,18 +211,11 @@ body.menu-open{overflow:hidden}
 @media (max-width:959px){ .hero-portrait{width:min(70%,300px)} }
 
 /* ---------- Marquee ---------- */
-.marquee{background:var(--gold);color:var(--on-gold);overflow:hidden;padding:16px 0;border-block:1px solid rgba(0,0,0,.15)}
-.mq-track{display:flex;width:max-content}
-.mq-row{display:flex;align-items:center;flex:none}
-.mq-row span:not(.mq-dot){font:400 clamp(20px,2.4vw,30px)/1 var(--serif);font-style:italic;padding:0 22px;white-space:nowrap}
-.mq-dot{width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor}
-@media (prefers-reduced-motion:no-preference){ .mq-track{animation:mq 46s linear infinite} .marquee:hover .mq-track{animation-play-state:paused} }
-@keyframes mq{to{transform:translateX(-50%)}}
 
 /* ---------- Sections ---------- */
 .sec{padding:clamp(72px,10vw,140px) 0;position:relative}
 .sec+.sec:not(.sec-dark){padding-top:0}
-.sec.sec-dark+.sec:not(.sec-dark),.marquee+.sec{padding-top:clamp(72px,10vw,140px)}
+.sec.sec-dark+.sec:not(.sec-dark){padding-top:clamp(72px,10vw,140px)}
 .sec-tight{padding-block:clamp(40px,5vw,64px)!important}
 .sec-dark{background:var(--char);color:var(--on-char)}
 .sec-head{max-width:52em;margin-bottom:clamp(36px,5vw,64px)}
