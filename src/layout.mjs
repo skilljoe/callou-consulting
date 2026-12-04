@@ -301,7 +301,7 @@ function footer(L) {
     </div>
     <div class="f-base">
       <p>&copy; 2026 Callou Consulting &middot; Toronto, Ontario</p>
-      <p class="f-credit">Website by <a href="${L('')}">Callou Consulting</a></p>
+      <p class="f-credit">Website by <a href="${L('website-by-callou/')}">Callou Consulting</a></p>
     </div>
   </div>
   <p class="f-mark" aria-hidden="true">Callou</p>

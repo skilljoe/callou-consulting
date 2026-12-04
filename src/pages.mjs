@@ -711,6 +711,75 @@ ${hero(L, {
   };
 }
 
+// ---------- Website by Callou Consulting (where client footer credits land) ----------
+export function creditPage() {
+  const path = 'website-by-callou/';
+  const L = linker(path);
+  const body = `
+${hero(L, {
+    k: '<span>Website by Callou Consulting</span><span>The line in the footer</span>',
+    title: lines(['The line at the bottom', '<em>of every site I ship.</em>']),
+    lede: 'Every client site I build carries one quiet line in the footer. If you clicked it on a site you liked, welcome. This is where it lands.',
+    actions: `${book('Book a call', 'btn btn-gold btn-lg')}<a class="btn btn-line on-dark" href="${L('services/websites/')}">How I build websites</a>`,
+    aside: `<p class="credit-big" aria-hidden="true">Website by <span>Callou Consulting</span></p>`,
+  })}
+<section class="sec">
+  <div class="wrap split">
+    <div>${sectionHead('01', 'Plain on purpose', 'A signature, <em>not an ad.</em>')}</div>
+    <div class="prose rv">
+      <p class="lead">The wording is plain on purpose. Not “Powered by”, not “Crafted by”. Just “Website by Callou Consulting”.</p>
+      <p>The layout is just as fixed: the copyright line first, a thin divider, then the credit on its own line underneath, in warm gold on dark or charcoal on light. It reads as a signature, not an ad, and it never competes with the client’s own business.</p>
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    ${sectionHead('02', 'The rules', 'Four rules <em>I keep.</em>')}
+    <dl class="gets gets-light">
+      <div class="rv"><dt>New builds get it by default</dt><dd>It goes in the agreement and in the footer from day one, so nobody is surprised.</dd></div>
+      <div class="rv" style="--d:1"><dt>Existing clients get asked first</dt><dd>No credit added to someone else’s site after the fact without a yes.</dd></div>
+      <div class="rv"><dt>The link lands somewhere real</dt><dd>A credit that clicks through to a placeholder wastes the visit. This page is the landing spot.</dd></div>
+      <div class="rv" style="--d:1"><dt>Your site comes first</dt><dd>One line, small, at the very bottom. Your business is the story on every page above it.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="sec sec-dark">
+  <div class="wrap credit-demo">
+    <div>
+      ${sectionHead('03', 'See it', 'How it looks <em>on a client site.</em>', 'Switch between a dark and a light footer. The client’s own line always comes first.')}
+      <div class="toggle-row" role="group" aria-label="Footer preview style">
+        <button type="button" data-preview="dark" aria-pressed="true">On dark</button>
+        <button type="button" data-preview="light" aria-pressed="false">On light</button>
+      </div>
+    </div>
+    <div>
+      <div class="fpreview" id="fpreview" data-mode="dark">
+        <p class="fp-copy">© 2026 Your Business Name · Privacy · Terms</p>
+        <hr>
+        <p class="fp-credit">Website by <a href="${L('website-by-callou/')}">Callou Consulting</a></p>
+      </div>
+      <div class="cta-row credit-actions">
+        <button class="btn btn-gold btn-sm" type="button" data-copy="Website by Callou Consulting">Copy the credit line</button>
+        <span class="copied" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    ${sectionHead('04', 'Sites that carry it', 'Work <em>you can check.</em>')}
+    <div class="work-grid">${WORK.filter((w) => w.services.includes('websites')).map((w, j) => workCard(L, w, j)).join('')}</div>
+  </div>
+</section>`;
+  return {
+    path, body,
+    title: 'Website by Callou Consulting: the credit line on every client site',
+    description: 'Every site Joel Callou builds carries one quiet line in the footer: Website by Callou Consulting. Here is what it means, the rules behind it, and where it leads.',
+    crumbs: [['Home', ''], ['Website by Callou Consulting', path]],
+    next: ['Websites and apps', 'services/websites/', 'How I build them'],
+  };
+}
+
 // ---------- Contact ----------
 export function contactPage() {
   const path = 'contact/';

@@ -151,6 +151,7 @@ export const SERVICES = [
       ['What is an installable app?', 'Your website, saved to a phone’s home screen with its own icon, in three taps. It opens like an app, with no App Store and no store fees.'],
       ['Do you only build websites?', 'No. Most clients come asking for a website, but I start with how the work actually runs. Sometimes the site is the answer. Sometimes the real fix is a booking flow or a back office behind it.'],
       ['Can you set up email on my own domain?', 'Yes. The Cara Burke site launched with her own domain mailbox, so work enquiries land somewhere real.'],
+      ['What is the line in the footer?', 'Every site I build carries one quiet line at the bottom: Website by Callou Consulting. New builds get it by default, existing clients get asked first, and it links to a page that explains it.'],
     ],
   },
 ];

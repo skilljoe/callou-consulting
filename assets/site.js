@@ -174,3 +174,23 @@
     sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
   }
 })();
+
+// Footer credit preview and copy button
+(function () {
+  var prev = document.getElementById('fpreview');
+  var btns = Array.prototype.slice.call(document.querySelectorAll('[data-preview]'));
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      if (prev) prev.dataset.mode = b.dataset.preview;
+    });
+  });
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var out = b.parentNode.querySelector('.copied');
+      var done = function (msg) { if (out) out.textContent = msg; };
+      if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(function () { done('Copied'); }, function () { done(b.dataset.copy); });
+      else done(b.dataset.copy);
+    });
+  });
+})();
