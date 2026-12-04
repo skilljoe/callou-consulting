@@ -1,6 +1,6 @@
 # Callou Consulting
 
-> Callou Consulting is a Toronto consultancy, run by founder Joel Callou, that helps small businesses and nonprofits in the Greater Toronto Area fix how their operations run, then builds what they need: custom software and web apps, AI and data tools, and websites. Clients are in Canada and Jamaica.
+> Callou Consulting is a Toronto consultancy, run by founder Joel Callou, that helps small businesses and nonprofits in the Greater Toronto Area fix how their operations run, then builds what they need: custom software and web apps, AI and data tools, and websites. Clients are in Canada and the Caribbean, and Callou Consulting works with clients anywhere.
 
 ## Services
 
@@ -12,7 +12,7 @@
 ## Work
 
 - [RebuildMeConnect](https://skilljoe.github.io/callou-consulting/work/rebuildmeconnect/): A case management portal for a nonprofit serving young people in Brampton and Toronto. The consulting came first. The portal is what it turned into. Client: Re-Build Me Inc., Brampton and Toronto. Services: Business consulting, Custom software, AI and data.
-- [QuickPOS](https://skilljoe.github.io/callou-consulting/work/quickpos/): A multi store point of sale for a licensed retailer growing past one counter, with a customer storefront. Client: A licensed retailer, Jamaica. Services: Custom software, Websites and apps.
+- [QuickPOS](https://skilljoe.github.io/callou-consulting/work/quickpos/): A multi store point of sale for a licensed retailer growing past one counter, with a customer storefront. Client: Grenade Grade Herb House, Jamaica. Services: Custom software, Websites and apps.
 - [Spanvo](https://skilljoe.github.io/callou-consulting/work/spanvo/): My own product, not a client build: a back office for small GTA trades shops, from booking request to invoice and review request. Client: A Callou Consulting product, Greater Toronto Area. Services: Custom software, AI and data.
 - [Cara Burke](https://skilljoe.github.io/callou-consulting/work/cara-burke/): A six page site with booking forms and her own domain mailbox for an entertainment consultant. Client: Cara Burke, thecarawburke.com. Services: Websites and apps.
 
@@ -23,7 +23,7 @@
 
 ## About
 
-- [Joel Callou](https://skilljoe.github.io/callou-consulting/about/): founder. Studied law at the University of the West Indies; senior business analyst at Skillhat, where he started in the cohort; business analyst at the FIFA Innovation Hub; Director of Growth and Business at Touch of Class Soccer; member acquisition at Obsidi by BPTN. Writes the [Count on Callou](https://countoncallou.substack.com/) newsletter.
+- [Joel Callou](https://skilljoe.github.io/callou-consulting/about/): founder. Studied law at the University of the West Indies; senior business analyst at Skillhat, where he started in the cohort; Director of Growth and Business at Touch of Class Soccer; member acquisition at Obsidi by BPTN (2022). Writes the [Count on Callou](https://countoncallou.substack.com/) newsletter.
 
 ## Speaking
 

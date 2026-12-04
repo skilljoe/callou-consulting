@@ -66,7 +66,7 @@ Sitemap: ${abs('sitemap.xml')}
 const S = (s) => SERVICES.find((x) => x.slug === s);
 out('llms.txt', `# Callou Consulting
 
-> ${SITE.oneLiner} Clients are in Canada and Jamaica.
+> ${SITE.oneLiner} Clients are in Canada and the Caribbean, and Callou Consulting works with clients anywhere.
 
 ## Services
 
@@ -82,7 +82,7 @@ ${VENTURES.map((v) => `- [${v.name}](${abs(`work/${v.slug}/`)}): ${v.summary} ${
 
 ## About
 
-- [Joel Callou](${abs('about/')}): founder. Studied law at the University of the West Indies; senior business analyst at Skillhat, where he started in the cohort; business analyst at the FIFA Innovation Hub; Director of Growth and Business at Touch of Class Soccer; member acquisition at Obsidi by BPTN. Writes the [${SITE.newsletter.name}](${SITE.newsletter.substack}) newsletter.
+- [Joel Callou](${abs('about/')}): founder. Studied law at the University of the West Indies; senior business analyst at Skillhat, where he started in the cohort; Director of Growth and Business at Touch of Class Soccer; member acquisition at Obsidi by BPTN (2022). Writes the [${SITE.newsletter.name}](${SITE.newsletter.substack}) newsletter.
 
 ## Speaking
 

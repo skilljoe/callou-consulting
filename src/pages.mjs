@@ -146,10 +146,10 @@ ${hero(L, {
     lede: 'For small businesses and nonprofits in the GTA that have outgrown spreadsheets, group chats and memory. Consulting first, then the software, AI and websites that follow from it.',
     actions: `${book('Book a call', 'btn btn-gold btn-lg')}<a class="btn btn-line on-dark" href="${L('work/')}">See the work</a>`,
     aside: `${rings('hero-rings')}
-      <a class="founder" href="${L('about/')}"><img src="${L('assets/joel-callou-thumb.jpg')}" alt="" width="56" height="56" /><span><strong>Joel Callou, founder.</strong> Studied law, then senior business analyst at Skillhat and the FIFA Innovation Hub. You work with me from the first call to handover.</span></a>`,
+      <a class="founder" href="${L('about/')}"><img src="${L('assets/joel-callou-thumb.jpg')}" alt="" width="56" height="56" /><span><strong>Joel Callou, founder.</strong> Studied law, then senior business analyst at Skillhat. You work with me from the first call to handover.</span></a>`,
   })}
 
-${marquee(['Nonprofits', 'Small businesses', 'Trades', 'Retail', 'Hospitality', 'Greater Toronto Area', 'Canada', 'Jamaica'])}
+${marquee(['Nonprofits', 'Small businesses', 'Trades', 'Retail', 'Hospitality', 'Greater Toronto Area', 'Canada', 'The Caribbean', 'Anywhere online'])}
 
 <section class="sec" id="start">
   <div class="wrap">
@@ -218,7 +218,7 @@ ${marquee(['Nonprofits', 'Small businesses', 'Trades', 'Retail', 'Hospitality', 
     <div class="founder-copy">
       ${kicker('06', 'The founder')}
       <blockquote class="pull rv"><p>Technology should <em>amplify people,</em> not replace them.</p></blockquote>
-      <p class="rv">I studied law at the University of the West Indies. At Skillhat I started in the cohort and became a senior business analyst, and I have done business analysis at the FIFA Innovation Hub and growth as Director of Growth and Business at Touch of Class Soccer. The job was always the same one: understand people fast and get complicated work moving.</p>
+      <p class="rv">I studied law at the University of the West Indies. At Skillhat I started in the cohort and became a senior business analyst, and at Touch of Class Soccer I ran growth as Director of Growth and Business. The job was always the same one: understand people fast and get complicated work moving.</p>
       <p class="rv">Callou Consulting is where those threads meet. I also founded <a href="${L('work/openpinna/')}">OpenPinna</a>, an AI startup for public safety, and I speak for <a href="${L('speaking/')}">Jays Care Foundation, YRDSB and NACCA</a> about how a career or a business actually starts.</p>
       <p class="rv"><a class="text-link" href="${L('about/')}">The longer story ${ARROW}</a></p>
     </div>
@@ -537,7 +537,7 @@ ${hero(L, {
     <div>${sectionHead('01', 'The story', 'Understand people fast. <em>Get the work moving.</em>')}</div>
     <div class="prose rv">
       <p class="lead">Joel Callou studied law at the University of the West Indies, then built a career on the thing he does best: walking into a room, understanding people fast, and getting complicated work moving.</p>
-      <p>That path ran through account work at Mears Media in Kingston, business analysis at the FIFA Innovation Hub on technology pilots and fan engagement dashboards, Skillhat, where he started in the cohort and became a senior business analyst, member acquisition at Obsidi by BPTN, and growth at Touch of Class Soccer, a community sports academy, as Director of Growth and Business.</p>
+      <p>That path ran through account work at Mears Media in Kingston, member acquisition at Obsidi by BPTN, Skillhat, where he started in the cohort and became a senior business analyst, and growth at Touch of Class Soccer, a community sports academy, as Director of Growth and Business.</p>
       <p>Callou Consulting is where those threads meet. The first client engagement, <a href="${L('work/rebuildmeconnect/')}">RebuildMeConnect for Re-Build Me Inc.</a>, set the pattern that still holds: understand the operation first, then build the tool the operation actually needs. Alongside the client work he founded <a href="${L('work/openpinna/')}">OpenPinna</a>, an AI startup for public safety, runs <a href="${L('work/demand-trades/')}">Demand Trades</a> as a division of the firm, and writes the <a href="${SITE.newsletter.substack}" target="_blank" rel="noopener">${SITE.newsletter.name}</a> newsletter.</p>
     </div>
   </div>
@@ -577,7 +577,7 @@ ${hero(L, {
   return {
     path, body, bodyClass: 'page-about',
     title: 'About Joel Callou, founder of Callou Consulting',
-    description: 'Joel Callou studied law at UWI, then became a senior business analyst at Skillhat and worked at the FIFA Innovation Hub. Founder of Callou Consulting.',
+    description: 'Joel Callou studied law at UWI, then became a senior business analyst at Skillhat. Founder of Callou Consulting and the OpenPinna AI startup.',
     crumbs: [['Home', ''], ['About', path]],
     pageType: 'ProfilePage',
     about: abs('#joel'),
@@ -837,7 +837,7 @@ export function contactPage() {
   const L = linker(path);
   const body = `
 ${hero(L, {
-    k: '<span>Contact</span><span>Toronto · Canada · Jamaica</span>',
+    k: '<span>Contact</span><span>Toronto · Canada · The Caribbean · Anywhere</span>',
     title: lines(['Tell me what', '<em>is not working.</em>']),
     lede: 'Book a short intro call, or send a note and I will reply personally. One conversation first, no pitch deck.',
     actions: `${book('Book a call', 'btn btn-gold btn-lg')}<a class="btn btn-line on-dark" href="mailto:${SITE.email}">${SITE.email}</a>`,
@@ -883,7 +883,7 @@ ${hero(L, {
   return {
     path, body,
     title: 'Contact Joel Callou · Book a call',
-    description: 'Book a call with Joel Callou of Callou Consulting, or send a note and get a personal reply. Toronto based, working with small businesses and nonprofits across the GTA.',
+    description: 'Book a call with Joel Callou of Callou Consulting, or send a note and get a personal reply. Toronto based, working with small businesses and nonprofits in Canada, the Caribbean and beyond.',
     crumbs: [['Home', ''], ['Contact', path]],
     pageType: 'ContactPage',
     next: ['Back to the start', '', 'Home'],

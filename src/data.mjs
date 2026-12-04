@@ -9,7 +9,7 @@ export const SITE = {
   founder: 'Joel Callou',
   bookingUrl: 'https://calendly.com/joecallou',
   email: 'joecallou@gmail.com', // TODO(Joel): switch to joel@ your domain once it exists.
-  linkedinUrl: '', // TODO(Joel): paste your LinkedIn profile URL. Links and structured data appear once it is set.
+  linkedinUrl: 'https://www.linkedin.com/in/callou876/',
   city: 'Toronto',
   // The contact form posts here. FormSubmit forwards each message to the email above.
   // The first message triggers a one-time activation email from FormSubmit; click its link once.
@@ -121,7 +121,7 @@ export const SERVICES = [
     faq: [
       ['How does AI fit in?', 'AI should hand time back, not take people out. I use it for the busywork, such as summaries, follow ups and finding the right number, so your people keep the judgment.'],
       ['Is AI a good idea for a small nonprofit?', 'It can be, if it starts with the boring work and keeps people in charge of decisions about people. That is where I start.'],
-      ['Where does your AI and data experience come from?', 'Senior business analysis at Skillhat, where AI and data were part of the work, and business analysis on technology pilots and dashboards at the FIFA Innovation Hub, before Callou Consulting.'],
+      ['Where does your AI and data experience come from?', 'Senior business analysis at Skillhat, where AI and data were part of the work, and building OpenPinna, my own public safety AI startup.'],
     ],
   },
   {
@@ -186,7 +186,7 @@ export const WORK = [
   {
     slug: 'quickpos',
     name: 'QuickPOS',
-    client: 'A licensed retailer', // TODO(Joel): name the client here only if you want it public.
+    client: 'Grenade Grade Herb House',
     sector: 'Retail',
     where: 'Jamaica',
     when: 'October to November 2026',
@@ -195,7 +195,7 @@ export const WORK = [
     url: 'https://quickpos-gamma.vercel.app',
     urlLabel: 'See the demo',
     title: 'QuickPOS: multi store point of sale for a retailer in Jamaica',
-    description: 'QuickPOS, a multi store point of sale Joel Callou built for a licensed retailer in Jamaica: JMD pricing with GCT, staff roles, stock transfers and a customer storefront.',
+    description: 'QuickPOS, the multi store point of sale Joel Callou built for Grenade Grade Herb House, a licensed retailer in Jamaica, with staff roles, stock transfers and a storefront.',
     summary: 'A multi store point of sale for a licensed retailer growing past one counter, with a customer storefront.',
     problem: 'A licensed cannabis retailer growing past one counter, needing sales, stock, and staff handled the same way at every location.',
     built: 'A multi store point of sale: JMD pricing with GCT at 15 percent included in the price, staff roles, transfers between locations, disposals and quarantine, plus a customer storefront with an age gate.',
@@ -453,7 +453,7 @@ export const ARTICLES = [
 ];
 
 export const FAQ = [
-  ['Who do you work with?', 'Mostly small businesses and nonprofits across the Greater Toronto Area, plus clients in Jamaica. Usually teams that have outgrown spreadsheets, group chats and memory.'],
+  ['Who do you work with?', 'Mostly small businesses and nonprofits across the Greater Toronto Area, plus clients in the Caribbean, and anywhere else a video call reaches. Usually teams that have outgrown spreadsheets, group chats and memory.'],
   ['Do you only build websites?', 'No. Most clients come asking for a website or an app, but I start with how the work actually runs. Then I build what it needs: custom software and web apps, AI and data tools, or a website.'],
   ['Do you work with nonprofits?', 'Yes. My first client engagement was RebuildMeConnect, the case management portal Re-Build Me Inc. uses for referrals, eligibility and case files for young people in Brampton and Toronto.'],
   ['How does AI fit in?', 'AI should hand time back, not take people out. I use it for the busywork, such as summaries, follow ups and finding the right number, so your people keep the judgment.'],
@@ -462,10 +462,9 @@ export const FAQ = [
 ];
 
 export const CAREER = [
-  ['FIFA Innovation Hub', 'Business analyst, from 2022: technology pilot intake, fan engagement and partnership dashboards, and AI discovery'],
   ['Touch of Class Soccer', 'Director of Growth and Business, from 2022: marketing, financials, website and copy'],
   ['Skillhat', 'Started in the cohort, then senior business analyst, 2023 to 2025'],
-  ['Obsidi by BPTN', 'Member acquisition and customer experience'],
+  ['Obsidi by BPTN', 'Member acquisition and customer experience, 2022'],
   ['Mears Media', 'Senior account executive, Kingston, 2014 to 2018'],
   ['University of the West Indies', 'Studied law'],
   ['Kingston College', 'President of the student council'],

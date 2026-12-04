@@ -41,7 +41,7 @@ That rewrites every page, `404.html`, `sitemap.xml`, `robots.txt` and `llms.txt`
 ## Things to fill in (search `src/data.mjs` for `TODO(Joel)`)
 
 - **Domain**: change `SITE.url` and rebuild. Canonical tags, social cards, structured data, sitemap, robots and llms.txt all follow it. Switch `SITE.email` to the domain address at the same time.
-- **LinkedIn**: set `SITE.linkedinUrl`. LinkedIn links appear on About, Insights and the footer, and it is added to the structured data.
+- **LinkedIn**: `SITE.linkedinUrl` drives the LinkedIn links and structured data.
 - **Client quotes**: each case study has a commented-out quote block in `src/pages.mjs`.
 - **Articles**: to publish one, set its `status` to `'published'`, add `date` and `body`, rebuild. It gets its own page with article schema and joins the connection map and the "From the notebook" links.
 - **Contact form**: messages go through FormSubmit to `SITE.email` (endpoint in `SITE.formEndpoint`). The very first message triggers a one-time "Activate Form" email from FormSubmit: click it once and every later message arrives normally. If you change `SITE.email`, update the endpoint too and activate again.

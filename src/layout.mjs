@@ -65,7 +65,7 @@ export function personNode(full = false) {
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of the West Indies' },
       homeLocation: { '@type': 'City', name: 'Toronto' },
       knowsAbout: ['Business analysis', 'Operations', 'AI and data', 'Custom software', 'Nonprofit technology'],
-      description: 'Founder of Callou Consulting and OpenPinna. Studied law at the University of the West Indies; senior business analyst at Skillhat, where he started in the cohort; business analyst at the FIFA Innovation Hub; Director of Growth and Business at Touch of Class Soccer. Guest speaker for Jays Care Foundation, YRDSB and NACCA. Writes the Count on Callou newsletter.',
+      description: 'Founder of Callou Consulting and OpenPinna. Studied law at the University of the West Indies; senior business analyst at Skillhat, where he started in the cohort; Director of Growth and Business at Touch of Class Soccer. Guest speaker for Jays Care Foundation, YRDSB and NACCA. Writes the Count on Callou newsletter.',
     });
   }
   return node;
@@ -88,6 +88,7 @@ export function businessNode() {
       { '@type': 'Place', name: 'Greater Toronto Area' },
       { '@type': 'Country', name: 'Canada' },
       { '@type': 'Country', name: 'Jamaica' },
+      { '@type': 'Place', name: 'Caribbean' },
     ],
     knowsAbout: ['Business process improvement', 'Operations consulting', 'Custom software development', 'Web applications', 'AI and data', 'Website development', 'Nonprofit technology'],
     hasOfferCatalog: {
@@ -293,7 +294,7 @@ function footer(L) {
       </div>
       <div>
         <p class="f-h">Toronto</p>
-        <p class="f-small">Small businesses and nonprofits across the GTA, plus clients in Jamaica. Speaker for <a href="${L('speaking/')}">Jays Care Foundation, YRDSB and NACCA</a>. Writes <a href="${SITE.newsletter.substack}" target="_blank" rel="noopener">${SITE.newsletter.name}</a>.</p>
+        <p class="f-small">Small businesses and nonprofits across the GTA and the Caribbean, and anywhere a call can reach. Speaker for <a href="${L('speaking/')}">Jays Care Foundation, YRDSB and NACCA</a>. Writes <a href="${SITE.newsletter.substack}" target="_blank" rel="noopener">${SITE.newsletter.name}</a>.</p>
         <p class="f-small"><a href="mailto:${SITE.email}">${SITE.email}</a></p>
         <button class="btn btn-line on-dark btn-sm" type="button" data-open-app>Get the app</button>
       </div>
