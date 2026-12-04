@@ -10,7 +10,7 @@ One-page site for Callou Consulting, Toronto. Business consulting first, not jus
 
 ## Things to fill in (search the page for `TODO(Joel)`)
 
-- **Booking link**: set `SITE.bookingUrl` near the top of the script in `index.html` to a Cal.com or Calendly link. Every "Book a call" button switches to it. Until then they open an email.
+- **Booking link**: done. Every "Book a call" button opens https://calendly.com/joecallou. To change it, replace that address in `index.html` (the buttons and `SITE.bookingUrl`).
 - **LinkedIn**: set `SITE.linkedinUrl`. The link in About stays hidden until then.
 - **Client quote**: a ready-made quote block sits, commented out, under the Work section.
 - **Insights**: the three draft pieces are commented out. Publish one, then bring the section and its nav links back.
