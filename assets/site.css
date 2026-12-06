@@ -8,7 +8,7 @@
   --char:#13110d; --char-2:#1b1813; --char-3:#25211a;
   --on-char:#f3ecdf; --on-char-muted:#b8ad99; --char-line:rgba(243,236,223,.13);
   --gold:#d9a94a; --gold-hi:#e8bd66; --gold-ink:#7a5814; --on-gold:#16130f;
-  --serif:"Fraunces", "Iowan Old Style", Georgia, serif;
+  --serif:"DM Serif Display", "Iowan Old Style", Georgia, serif;
   --sans:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono:"DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --ease:cubic-bezier(.22,.8,.24,1);
@@ -32,6 +32,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--header-h) + 16px)}
 @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
+html{font-synthesis-weight:none}
 body{margin:0;position:relative;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip;font-optical-sizing:auto}
 img,svg{display:block;max-width:100%}
 a{color:inherit}
@@ -162,7 +163,7 @@ body.menu-open{overflow:hidden}
 .hero-grid{display:grid;gap:48px;align-items:end}
 @media (min-width:960px){ .hero-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)} }
 .hero-k{color:var(--gold);margin-bottom:28px}
-.hero-h{font:300 clamp(44px,7.4vw,112px)/.96 var(--serif);letter-spacing:-.035em;margin:0 0 30px;font-variation-settings:"SOFT" 30}
+.hero-h{font:300 clamp(44px,7.4vw,112px)/.96 var(--serif);letter-spacing:-.035em;margin:0 0 30px}
 .hero-h em{color:var(--gold);font-weight:300}
 .page-home .hero{min-height:calc(100svh - var(--header-h));display:flex;align-items:center}
 .page-home .hero-h{font-size:clamp(50px,8.2vw,124px)}
