@@ -30,12 +30,12 @@
   // Reveal on scroll.
   // Everything is visible by default. Only blocks that start below the first screen are hidden
   // (.rv-wait), so content on screen at load never fades in and never depends on this script.
-  // Hidden blocks reveal a little before they reach the viewport (positive bottom margin). A scroll
+  // Hidden blocks rise in as they come on screen, so the motion is seen on phones too. A scroll
   // check also catches anything a fast scroll, an anchor jump or a restored scroll position carried
   // past without ever intersecting.
   var rv = $$('.rv');
   var show = function (el) { el.classList.remove('rv-wait'); el.classList.add('in'); };
-  if ('IntersectionObserver' in window && !reduce) {
+  if ('IntersectionObserver' in window) {
     var fold = innerHeight;
     var pending = rv.filter(function (el) {
       if (el.getBoundingClientRect().top < fold) { el.classList.add('in'); return false; }
@@ -44,13 +44,13 @@
     });
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px 20% 0px', threshold: 0 });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
     pending.forEach(function (el) { io.observe(el); });
     var sweeping = false, done = !pending.length;
     var sweep = function () {
       sweeping = false;
       if (done) return;
-      var limit = innerHeight * 1.2;
+      var limit = innerHeight * 0.96;
       pending = pending.filter(function (el) {
         if (el.getBoundingClientRect().top < limit) { show(el); io.unobserve(el); return false; }
         return true;
@@ -92,8 +92,9 @@
   if (head) head.addEventListener('focusin', function () { head.classList.remove('is-hidden'); });
   onScroll();
 
-  // Motion that only runs when people have not asked for less of it.
-  if (!reduce) {
+  // Gentle motion: the changing word and the counting numbers. With reduced motion they still run,
+  // but the CSS turns the word's slide into a plain fade. Pointer effects and parallax stay off.
+  {
     // The changing word in the home headline. The last option is the one in the markup's reading
     // order, so screen readers and no-script visitors get the full sentence; the loop starts on it.
     $$('[data-swap]').forEach(function (sw) {
@@ -129,7 +130,7 @@
       });
     }
 
-    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var fine = !reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (fine) {
       // Cards: a soft light follows the pointer.
       $$('[data-spot]').forEach(function (c) {
@@ -152,7 +153,7 @@
     }
 
     // Gentle parallax on marked images: they drift a little slower than the page.
-    var par = $$('[data-parallax]');
+    var par = reduce ? [] : $$('[data-parallax]');
     if (par.length && 'IntersectionObserver' in window) {
       var live = [];
       var po = new IntersectionObserver(function (es) {
@@ -176,6 +177,41 @@
     }
   }
 
+  // Scroll-linked effects, driven here so they run in every browser (Safari and phones included):
+  // the showreel grows into place, work cards recede as the next one slides over, and the footer
+  // line lights up word by word. Only elements near the screen are measured on each frame.
+  // With reduced motion only the word lighting runs: it is a change of opacity, not movement.
+  {
+    var reelEl = reduce ? null : document.querySelector('.reel-frame');
+    var stackItems = reduce ? [] : $$('.stack-item');
+    var wordLines = $$('[data-words]').map(function (el) { var w = $$('.w', el); w.forEach(function (x) { x.classList.add('dim'); }); return { el: el, w: w }; });
+    var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+    var drive = function () {
+      var vh = innerHeight;
+      if (reelEl) {
+        var r = reelEl.getBoundingClientRect();
+        if (r.top < vh && r.bottom > 0) reelEl.style.setProperty('--sp', clamp((vh - r.top) / (vh * 0.55)).toFixed(3));
+      }
+      for (var k = 0; k < stackItems.length - 1; k++) {
+        var card = stackItems[k].firstElementChild, a = stackItems[k].getBoundingClientRect();
+        if (a.bottom < -200 || a.top > vh) continue;
+        var next = stackItems[k + 1].getBoundingClientRect();
+        card.style.setProperty('--rc', clamp((a.bottom - next.top) / a.height).toFixed(3));
+      }
+      wordLines.forEach(function (l) {
+        var r = l.el.getBoundingClientRect();
+        if (r.top > vh || r.bottom < 0) return;
+        var p = clamp((vh * 0.92 - r.top) / (vh * 0.45)), n = l.w.length;
+        l.w.forEach(function (x, i) { x.classList.toggle('dim', p < (i + 1) / (n + 1)); });
+      });
+      dTick = false;
+    };
+    var dTick = false;
+    addEventListener('scroll', function () { if (!dTick) { dTick = true; requestAnimationFrame(drive); } }, { passive: true });
+    addEventListener('resize', drive);
+    drive();
+  }
+
   // Showreel: one live build at a time, cycling on its own while it is on screen.
   $$('[data-reel]').forEach(function (frame) {
     var slides = $$('.reel-slide', frame), urls = $$('.reel-url > span', frame), dots = $$('.reel-dots button', frame);
@@ -195,12 +231,12 @@
         else d.removeAttribute('aria-current');
       });
     }
-    function play() { stop(); if (reduce || !visible) return; frame.classList.add('playing'); timer = setInterval(function () { if (!document.hidden) go(i + 1); }, DUR); }
+    function play() { stop(); if (!visible) return; frame.classList.add('playing'); timer = setInterval(function () { if (!document.hidden) go(i + 1); }, DUR); }
     function stop() { clearInterval(timer); timer = null; frame.classList.remove('playing'); }
     dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); play(); }); });
     frame.addEventListener('focusin', stop);
     frame.addEventListener('focusout', function (e) { if (!frame.contains(e.relatedTarget)) play(); });
-    if (reduce) return;
+    // With reduced motion the slides still change, as a slow crossfade with no zoom.
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) play(); else stop(); }, { threshold: 0.3 }).observe(frame);
     } else { visible = true; play(); }
