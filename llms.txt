@@ -4,21 +4,21 @@
 
 ## Services
 
-- [Business consulting, strategy and operations](https://joelcallou.com/services/business-consulting/): I help small businesses and nonprofits in the GTA see where the work breaks down, then fix how it runs, before anyone talks about software.
-- [Custom software and web applications](https://joelcallou.com/services/custom-software/): I build the software a business needs around how its team already works: portals, back office systems, point of sale, booking and review flows.
-- [AI and data](https://joelcallou.com/services/ai-and-data/): I build dashboards people actually read, automation that takes repetitive work off a team, and AI assistance that answers from the business’s own information, so people keep the judgment.
-- [Websites and installable apps](https://joelcallou.com/services/websites/): I build fast websites with one clear job on every page, plus an installable app that puts the business on a customer’s home screen, with no App Store and no store fees.
+- [Business consulting, strategy and operations](https://joelcallou.com/services/business-consulting/): We help small businesses and nonprofits in the GTA see where the work breaks down, then fix how it runs, before anyone talks about software.
+- [Custom software and web applications](https://joelcallou.com/services/custom-software/): We build the software a business needs around how its team already works: portals, back office systems, point of sale, booking and review flows.
+- [AI and data](https://joelcallou.com/services/ai-and-data/): We build dashboards people actually read, automation that takes repetitive work off a team, and AI assistance that answers from the business’s own information, so people keep the judgment.
+- [Websites and installable apps](https://joelcallou.com/services/websites/): We build fast websites with one clear job on every page, plus an installable app that puts the business on a customer’s home screen, with no App Store and no store fees.
 
 ## Work
 
 - [RebuildMeConnect](https://joelcallou.com/work/rebuildmeconnect/): A case management portal for a nonprofit serving young people in Brampton and Toronto. The consulting came first. The portal is what it turned into. Client: Re-Build Me Inc., Brampton and Toronto. Services: Business consulting, Custom software, AI and data.
 - [QuickPOS](https://joelcallou.com/work/quickpos/): A multi store point of sale for a licensed retailer growing past one counter, with a customer storefront. Client: Grenade Grade Herb House, Jamaica. Services: Custom software, Websites and apps.
-- [Spanvo](https://joelcallou.com/work/spanvo/): My own product, not a client build: a back office for small GTA trades shops, from booking request to invoice and review request. Client: A Callou Consulting product, Greater Toronto Area. Services: Custom software, AI and data.
+- [Spanvo](https://joelcallou.com/work/spanvo/): Our own product, not a client build: a back office for small GTA trades shops, from booking request to invoice and review request. Client: A Callou Consulting product, Greater Toronto Area. Services: Custom software, AI and data.
 - [Cara Burke](https://joelcallou.com/work/cara-burke/): A six page site with booking forms and her own domain mailbox for an entertainment consultant. Client: Cara Burke, thecarawburke.com. Services: Websites and apps.
 
 ## Ventures
 
-- [OpenPinna](https://joelcallou.com/work/openpinna/): The AI startup I founded: a real-time assistant that gives officers guidance grounded in law, policy and rights, built to support their judgment, not replace it. In development, with more than 90 discovery interviews and surveys with officers and departments behind it, and municipal pilots being explored. OpenPinna graduated from League of Innovators Labs Batch 12 in May 2024, and worked with the Osgoode Hall Law School IP Innovation Clinic at York University on prior art and trademark research.
+- [OpenPinna](https://joelcallou.com/work/openpinna/): The AI startup Joel founded: a real-time assistant that gives officers guidance grounded in law, policy and rights, built to support their judgment, not replace it. In development, with more than 90 discovery interviews and surveys with officers and departments behind it, and municipal pilots being explored. OpenPinna graduated from League of Innovators Labs Batch 12 in May 2024, and worked with the Osgoode Hall Law School IP Innovation Clinic at York University on prior art and trademark research.
 - [Demand Trades](https://joelcallou.com/work/demand-trades/): A Callou Consulting division connecting licensed mechanical, electrical and controls trades with GTA data centre operators, contractors and facility teams. Launched September 2026. A roster of licence-verified journeymen is built and employer outreach is running.
 
 ## About

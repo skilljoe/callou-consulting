@@ -88,15 +88,15 @@ function connectionMap(L) {
 <div class="cmap${ideas.length ? '' : ' cmap-2'}" data-cmap>
   <svg class="cmap-lines" aria-hidden="true"></svg>
   <div class="cmap-col">
-    <p class="cmap-h"><span>01</span> What I do</p>
+    <p class="cmap-h"><span>01</span> What we do</p>
     ${SERVICES.map((s) => `<a class="cmap-node" href="${L(`services/${s.slug}/`)}" ${attr(`s-${s.slug}`)}><span class="cn-k">${s.n}</span>${esc(s.short)}</a>`).join('\n    ')}
   </div>
   <div class="cmap-col">
-    <p class="cmap-h"><span>02</span> Where I did it</p>
+    <p class="cmap-h"><span>02</span> Where we did it</p>
     ${ALL_WORK.map((w) => `<a class="cmap-node" href="${L(`work/${w.slug}/`)}" ${attr(`w-${w.slug}`)}><span class="cn-k">${esc(isVenture(w) ? w.kind : w.sector)}</span>${esc(w.name)}</a>`).join('\n    ')}
   </div>
   ${ideas.length ? `<div class="cmap-col">
-    <p class="cmap-h"><span>03</span> What I learned</p>
+    <p class="cmap-h"><span>03</span> What we learned</p>
     ${ideas.map((a) => `<a class="cmap-node idea" href="${L(`insights/${a.slug}/`)}" ${attr(`a-${a.slug}`)}><span class="cn-k">${esc(a.topic)}</span>${esc(a.question)}</a>`).join('\n    ')}
   </div>` : ''}
 </div>`;
@@ -128,10 +128,10 @@ export function home() {
   const path = '';
   const L = linker(path);
   const problems = [
-    ['operations', 'Operations are messy and everything runs through one person', 'business-consulting', 'See the problem clearly, then fix how it runs', 'I sit with how the work really moves through your business, find where it breaks, and agree on a practical path before anyone talks about software. Sometimes the fix is a process. Sometimes it is a tool. You will know which, and why.', 'rebuildmeconnect', 'RebuildMeConnect started as a consulting engagement. The portal came after the process made sense.'],
-    ['software', 'We need a tool built for how we actually work', 'custom-software', 'A tool shaped around your work, not the other way round', 'Off the shelf software makes your team bend to fit it. I build the system around the way your people already work, then make it fast, clear, and easy to hand over.', 'quickpos', 'QuickPOS was built around how a multi store retailer in Jamaica sells, and Spanvo, my own product, covers the back office for small GTA trades shops.'],
-    ['ai', 'We need AI and data that actually help, not hype', 'ai-and-data', 'AI that hands time back to your people', 'I start with the hours your team loses to repetitive work and the numbers nobody trusts. Then I put dashboards and AI assistance on top of your own information, so decisions get clearer and the busywork shrinks.', 'rebuildmeconnect', 'RebuildMeConnect handles summaries and matching inside the system, so facilitators spend their time with people.'],
-    ['website', 'Our website does not bring work in', 'websites', 'A website that earns its keep', 'A good site has one clear job on every page and loads fast on a phone. I build that, then add the installable app, so your business sits on your customer’s home screen with no App Store in between.', 'cara-burke', 'The Cara Burke site is live at her own domain with booking forms and a working contact path.'],
+    ['operations', 'Operations are messy and everything runs through one person', 'business-consulting', 'See the problem clearly, then fix how it runs', 'We sit with how the work really moves through your business, find where it breaks, and agree on a practical path before anyone talks about software. Sometimes the fix is a process. Sometimes it is a tool. You will know which, and why.', 'rebuildmeconnect', 'RebuildMeConnect started as a consulting engagement. The portal came after the process made sense.'],
+    ['software', 'We need a tool built for how we actually work', 'custom-software', 'A tool shaped around your work, not the other way round', 'Off the shelf software makes your team bend to fit it. We build the system around the way your people already work, then make it fast, clear, and easy to hand over.', 'quickpos', 'QuickPOS was built around how a multi store retailer in Jamaica sells, and Spanvo, our own product, covers the back office for small GTA trades shops.'],
+    ['ai', 'We need AI and data that actually help, not hype', 'ai-and-data', 'AI that hands time back to your people', 'We start with the hours your team loses to repetitive work and the numbers nobody trusts. Then we put dashboards and AI assistance on top of your own information, so decisions get clearer and the busywork shrinks.', 'rebuildmeconnect', 'RebuildMeConnect handles summaries and matching inside the system, so facilitators spend their time with people.'],
+    ['website', 'Our website does not bring work in', 'websites', 'A website that earns its keep', 'A good site has one clear job on every page and loads fast on a phone. We build that, then add the installable app, so your business sits on your customer’s home screen with no App Store in between.', 'cara-burke', 'The Cara Burke site is live at her own domain with booking forms and a working contact path.'],
   ];
 
   // The showreel: real screenshots of live builds, cycling in one browser frame.
@@ -150,10 +150,10 @@ export function home() {
   <div class="hero-tex" aria-hidden="true"></div>
   <div class="wrap hh-grid">
     <p class="hero-k hh-k"><span>Callou Consulting</span><span>Toronto</span><span>Founded by Joel Callou</span></p>
-    <h1 class="hero-h hh-h"><span class="line">I fix how the</span> <span class="line">business runs.</span> <span class="line"><em>Then I build</em></span> <span class="line"><em><span class="swap" data-swap>${['the software.', 'the AI tools.', 'the website.', 'what it needs.'].map((t, i, a) => `<span${i === a.length - 1 ? ' class="on"' : ' aria-hidden="true"'}>${t}</span>`).join('')}</span></em></span></h1>
+    <h1 class="hero-h hh-h"><span class="line">We fix how the</span> <span class="line">business runs.</span> <span class="line"><em>Then we build</em></span> <span class="line"><em><span class="swap" data-swap>${['the software.', 'the AI tools.', 'the website.', 'what it needs.'].map((t, i, a) => `<span${i === a.length - 1 ? ' class="on"' : ' aria-hidden="true"'}>${t}</span>`).join('')}</span></em></span></h1>
     <div class="hh-side">
       <a class="founder" href="${L('about/')}"><img src="${L('assets/joel-callou-thumb.jpg')}" alt="" width="56" height="56" /><span><strong>Hi, I’m Joel.</strong> Law, sales, growth, systems analysis and an AI startup. Now all of it works for you.</span></a>
-      <p class="hero-lede">Your business has outgrown the spreadsheet, the group chat and the one person who remembers everything. I come in, find where the work breaks, fix it, then build the software, AI and website that keep it fixed. One person, start to finish.</p>
+      <p class="hero-lede">Your business has outgrown the spreadsheet, the group chat and the one person who remembers everything. We come in, find where the work breaks, fix it, then build the software, AI and website that keep it fixed. One partner, start to finish.</p>
       <div class="cta-row">${book(`Book a call ${ARROW}`, 'btn btn-gold btn-lg')}<a class="btn btn-line on-dark btn-lg" href="${L('work/')}">See the work</a></div>
     </div>
   </div>
@@ -193,7 +193,7 @@ export function home() {
 
 <section class="sec" id="start">
   <div class="wrap">
-    ${sectionHead('01', 'Start here', 'What problem are you <em>trying to solve?</em>', 'Pick the one that sounds like your week. I will show you where I would start, what you would get, and a real job where I did it.')}
+    ${sectionHead('01', 'Start here', 'What problem are you <em>trying to solve?</em>', 'Pick the one that sounds like your week. We will show you where we would start, what you would get, and a real job where we did it.')}
     <div class="selector rv">
       <div class="sel-tabs" role="tablist" aria-label="Choose your problem">
         ${problems.map(([id, label], i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="sel-n">0${i + 1}</span><span>${esc(label)}</span></button>`).join('\n        ')}
@@ -204,7 +204,7 @@ export function home() {
           <h3>${esc(h)}</h3>
           <p>${esc(p)}</p>
           <p class="sel-proof"><span>Proof</span> ${esc(proof)} <a href="${L(`work/${w}/`)}">${esc(wrk(w).name)} case study ${ARROW}</a></p>
-          <div class="cta-row">${book('Book a call about this', 'btn btn-gold btn-sm')}<a class="btn btn-line on-dark btn-sm" href="${L(`services/${s}/`)}">How I do it</a></div>
+          <div class="cta-row">${book('Book a call about this', 'btn btn-gold btn-sm')}<a class="btn btn-line on-dark btn-sm" href="${L(`services/${s}/`)}">How we do it</a></div>
         </div>`).join('\n        ')}
       </div>
     </div>
@@ -213,7 +213,7 @@ export function home() {
 
 <section class="sec" id="services">
   <div class="wrap">
-    ${sectionHead('02', 'Services', 'Four ways I help, <em>in the order they usually happen.</em>', 'Consulting first. The technology is how the fix gets delivered, never the other way around.')}
+    ${sectionHead('02', 'Services', 'Four ways we help, <em>in the order they usually happen.</em>', 'Consulting first. The technology is how the fix gets delivered, never the other way around.')}
     ${serviceCards(L)}
   </div>
 </section>
@@ -247,7 +247,7 @@ export function home() {
   <div class="wrap">
     ${sectionHead('04', 'How it runs', 'Simple <em>on purpose.</em>', 'No account managers, no handoffs. The person you talk to on day one is the person who builds it.')}
     ${steps([
-      ['Book a call', 'Tell me what is not working, in plain language. We talk through whether it is a process problem, a tools problem, or both.'],
+      ['Book a call', 'Tell us what is not working, in plain language. We talk through whether it is a process problem, a tools problem, or both.'],
       ['Agree the fix', 'You get a clear read of the problem and a practical plan before anything gets built. No surprises dressed up as scope.'],
       ['Build, launch, hand over', 'You see the real thing as it comes together, on your phone. At launch it is yours, documented and built to hand over, not to hold hostage.'],
     ])}
@@ -279,10 +279,10 @@ export function home() {
   return {
     path, body, bodyClass: 'page-home',
     title: 'Callou Consulting · Joel Callou · Business consulting, software and AI in Toronto',
-    ogTitle: 'Callou Consulting · I fix how the business runs, then build what it needs',
+    ogTitle: 'Callou Consulting · We fix how the business runs, then build what it needs',
     description: 'Joel Callou helps GTA small businesses and nonprofits fix how the work runs, then builds what it needs: custom software, AI and data, and websites.',
     schema: [businessNode(), personNode(true), websiteNode(), faqNode(path, FAQ)],
-    next: ['Services', 'services/', 'Four ways I help'],
+    next: ['Services', 'services/', 'Four ways we help'],
   };
 }
 
@@ -292,9 +292,9 @@ export function servicesPage() {
   const L = linker(path);
   const body = `
 ${hero(L, {
-    k: '<span>Services</span><span>How I can help</span>',
+    k: '<span>Services</span><span>How we can help</span>',
     title: lines(['Consulting first.', '<em>Then the build.</em>']),
-    lede: 'Most businesses do not need more software. They need someone to figure out what is actually broken, fix it, and then build exactly what keeps it fixed. That is the whole job, and I do all of it.',
+    lede: 'Most businesses do not need more software. They need someone to figure out what is actually broken, fix it, and then build exactly what keeps it fixed. That is the whole job, and we do all of it.',
     actions: book('Book a call', 'btn btn-gold btn-lg'),
     aside: rings('hero-rings'),
   })}
@@ -314,7 +314,7 @@ ${hero(L, {
   <div class="wrap">
     ${sectionHead('03', 'Why this order', 'Most clients ask for a website. <em>The real problem is usually underneath.</em>')}
     <div class="prose rv">
-      <p>A process held together by memory. Work done by hand that a system should do. Numbers nobody trusts. If I build software on top of that, you get the same problem, faster. So I start with how the work actually runs, then build what it needs, and the same person does both.</p>
+      <p>A process held together by memory. Work done by hand that a system should do. Numbers nobody trusts. If we build software on top of that, you get the same problem, faster. So we start with how the work actually runs, then build what it needs, and the same person does both.</p>
     </div>
   </div>
 </section>`;
@@ -373,14 +373,14 @@ ${hero(L, {
 </section>
 <section class="sec" id="proof">
   <div class="wrap">
-    ${sectionHead('05', 'In practice', `Where I have <em>done this.</em>`)}
+    ${sectionHead('05', 'In practice', `Where we have <em>done this.</em>`)}
     <div class="work-grid">${work.map((w, j) => workCard(L, w, j)).join('')}</div>
     ${ideasBlock(L, ideas)}
   </div>
 </section>
 <section class="sec">
   <div class="wrap faq-grid">
-    ${sectionHead('06', 'Questions', 'What people <em>ask me.</em>')}
+    ${sectionHead('06', 'Questions', 'What people <em>ask us.</em>')}
     ${faqList(s.faq)}
   </div>
 </section>
@@ -429,9 +429,9 @@ export function workPage() {
   const L = linker(path);
   const body = `
 ${hero(L, {
-    k: '<span>Work</span><span>Things I have built</span>',
+    k: '<span>Work</span><span>Things we have built</span>',
     title: lines(['Work you', '<em>can check.</em>']),
-    lede: 'A youth nonprofit running on a portal I built. A retailer in Jamaica selling through a point of sale I built. An entertainment consultant’s site. My own product for trades shops, and an AI startup. Every one is real, and most you can open right now.',
+    lede: 'A youth nonprofit running on a portal we built. A retailer in Jamaica selling through a point of sale we built. An entertainment consultant’s site. Our own product for trades shops, and our founder’s AI startup. Every one is real, and most you can open right now.',
     actions: book('Book a call', 'btn btn-gold btn-lg'),
     aside: rings('hero-rings'),
   })}
@@ -443,7 +443,7 @@ ${hero(L, {
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('02', 'Ventures', 'What I am <em>building myself.</em>', 'A startup I founded, and a division of Callou Consulting. Where each one stands, plainly.')}
+    ${sectionHead('02', 'Ventures', 'What we are <em>building next.</em>', 'Our founder’s AI startup, and a division of Callou Consulting. Where each one stands, plainly.')}
     ${workRows(L, VENTURES, (w) => `${w.sector} · ${w.when}`)}
   </div>
 </section>
@@ -514,10 +514,10 @@ ${hero(L, {
     </aside>
     <div class="case-body">
       ${ch('The problem', `<p class="lead">${esc(w.problem)}</p>`)}
-      ${ch(venture ? 'What it is' : 'What I built', `<p class="lead">${esc(w.built)}</p><ul class="features">${w.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>`)}
+      ${ch(venture ? 'What it is' : 'What we built', `<p class="lead">${esc(w.built)}</p><ul class="features">${w.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>`)}
       ${ch('Where it stands', `<p class="lead">${esc(w.status)}</p>`)}
       ${w.milestones ? ch('Milestones', `<ol class="milestones">${w.milestones.map(([d, t]) => `<li><span>${esc(d)}</span>${esc(t)}</li>`).join('')}</ol>`) : ''}
-      <blockquote class="pull rv"><p>${esc(w.lesson)}</p><footer>${venture ? 'The idea' : 'What it taught me'}</footer></blockquote>
+      <blockquote class="pull rv"><p>${esc(w.lesson)}</p><footer>${venture ? 'The idea' : 'What it taught us'}</footer></blockquote>
       ${venture ? '' : `<!-- TODO(Joel): when the client agrees, add their words here, word for word:
       <figure class="quote"><blockquote><p>"Client's words."</p></blockquote><figcaption><strong>Name</strong>, Role, ${esc(w.client)}</figcaption></figure>
       -->`}
@@ -742,7 +742,7 @@ ${hero(L, {
 </section>
 ${pub.length ? `<section class="sec">
   <div class="wrap">
-    ${sectionHead('02', 'On this site', 'Read, <em>then ask me.</em>')}
+    ${sectionHead('02', 'On this site', 'Read, <em>then ask us.</em>')}
     <ol class="notes">
       ${pub.map((a, i) => `<li class="rv" id="${a.slug}">
         <a class="nt-row" href="${L(`insights/${a.slug}/`)}"><span class="nt-n">0${i + 1}</span>
@@ -756,7 +756,7 @@ ${pub.length ? `<section class="sec">
 <section class="sec sec-tight">
   <div class="wrap case-cta rv">
     <p class="h3">Have a question you want answered?</p>
-    <a class="btn btn-gold" href="${L('contact/')}">Ask me</a>
+    <a class="btn btn-gold" href="${L('contact/')}">Ask us</a>
   </div>
 </section>`;
   return {
@@ -772,7 +772,7 @@ ${pub.length ? `<section class="sec">
       '@type': 'Blog', '@id': abs(path + '#blog'), name: 'Callou Consulting Insights', url: abs(path), publisher: { '@id': abs('#business') },
       blogPost: pub.map((a) => ({ '@id': abs(`insights/${a.slug}/#article`) })),
     }] : [])],
-    next: ['Contact', 'contact/', 'Tell me what is not working'],
+    next: ['Contact', 'contact/', 'Tell us what is not working'],
   };
 }
 
@@ -816,9 +816,9 @@ export function creditPage() {
   const body = `
 ${hero(L, {
     k: '<span>Website by Callou Consulting</span><span>The line in the footer</span>',
-    title: lines(['The line at the bottom', '<em>of every site I ship.</em>']),
-    lede: 'Every client site I build carries one quiet line in the footer. If you clicked it on a site you liked, welcome. This is where it lands.',
-    actions: `${book('Book a call', 'btn btn-gold btn-lg')}<a class="btn btn-line on-dark" href="${L('services/websites/')}">How I build websites</a>`,
+    title: lines(['The line at the bottom', '<em>of every site we ship.</em>']),
+    lede: 'Every client site we build carries one quiet line in the footer. If you clicked it on a site you liked, welcome. This is where it lands.',
+    actions: `${book('Book a call', 'btn btn-gold btn-lg')}<a class="btn btn-line on-dark" href="${L('services/websites/')}">How we build websites</a>`,
     aside: `<p class="credit-big" aria-hidden="true">Website by <span>Callou Consulting</span></p>`,
   })}
 <section class="sec">
@@ -832,7 +832,7 @@ ${hero(L, {
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('02', 'The rules', 'Four rules <em>I keep.</em>')}
+    ${sectionHead('02', 'The rules', 'Four rules <em>we keep.</em>')}
     <dl class="gets gets-light">
       <div class="rv"><dt>New builds get it by default</dt><dd>It goes in the agreement and in the footer from day one, so nobody is surprised.</dd></div>
       <div class="rv" style="--d:1"><dt>Existing clients get asked first</dt><dd>No credit added to someone else’s site after the fact without a yes.</dd></div>
@@ -874,7 +874,7 @@ ${hero(L, {
     title: 'Website by Callou Consulting: the credit line on every client site',
     description: 'Every site Joel Callou builds carries one quiet line in the footer: Website by Callou Consulting. Here is what it means, the rules behind it, and where it leads.',
     crumbs: [['Home', ''], ['Website by Callou Consulting', path]],
-    next: ['Websites and apps', 'services/websites/', 'How I build them'],
+    next: ['Websites and apps', 'services/websites/', 'How we build them'],
   };
 }
 
@@ -885,8 +885,8 @@ export function contactPage() {
   const body = `
 ${hero(L, {
     k: '<span>Contact</span><span>Let’s talk</span>',
-    title: lines(['Tell me what', '<em>is not working.</em>']),
-    lede: 'Book a short intro call, or send a note and I will reply personally. One conversation first, no pitch deck.',
+    title: lines(['Tell us what', '<em>is not working.</em>']),
+    lede: 'Book a short intro call, or send a note and Joel will reply personally. One conversation first, no pitch deck.',
     actions: `${book('Book a call', 'btn btn-gold btn-lg')}<a class="btn btn-line on-dark" href="mailto:${SITE.email}">${SITE.email}</a>`,
     aside: rings('hero-rings'),
   })}
@@ -895,9 +895,9 @@ ${hero(L, {
     <div>
       ${sectionHead('01', 'The first call', 'What happens <em>when you book.</em>')}
       <ol class="mini-steps">
-        <li class="rv"><span>01</span><p>You tell me what is not working, in plain language.</p></li>
+        <li class="rv"><span>01</span><p>You tell us what is not working, in plain language.</p></li>
         <li class="rv"><span>02</span><p>We talk through whether it is a process problem, a tools problem, or both.</p></li>
-        <li class="rv"><span>03</span><p>You leave with a clear next step, whether or not it involves me.</p></li>
+        <li class="rv"><span>03</span><p>You leave with a clear next step, whether or not it involves us.</p></li>
       </ol>
     </div>
     <form class="cform rv" id="cform" action="${esc(SITE.formEndpoint)}" method="post" data-endpoint="${esc(SITE.formEndpoint)}" novalidate>
@@ -908,13 +908,13 @@ ${hero(L, {
         <p class="cf-err" id="cf-name-err" hidden>Please add your name.</p>
         <label for="cf-email">Your email</label>
         <input type="email" id="cf-email" name="email" autocomplete="email" placeholder="you@yourbusiness.com" required maxlength="200" aria-describedby="cf-email-err" />
-        <p class="cf-err" id="cf-email-err" hidden>Please add an email address I can reply to.</p>
+        <p class="cf-err" id="cf-email-err" hidden>Please add an email address we can reply to.</p>
         <label for="cf-need">What do you need help with?</label>
         <textarea id="cf-need" name="message" rows="5" placeholder="The problem, in your own words. A few lines is plenty." required minlength="10" maxlength="5000" aria-describedby="cf-need-err"></textarea>
         <p class="cf-err" id="cf-need-err" hidden>A sentence or two about the problem, please.</p>
         <div class="cf-hp" aria-hidden="true"><label for="cf-hp">Leave this empty</label><input type="text" id="cf-hp" name="_honey" tabindex="-1" autocomplete="off" /></div>
         <button class="btn btn-gold" type="submit">Send message</button>
-        <p class="fine">Your note comes straight to me by email, delivered by FormSubmit. It is not added to any list.</p>
+        <p class="fine">Your note comes straight to our inbox by email, delivered by FormSubmit. It is not added to any list.</p>
       </div>
       <div class="cf-status" role="status" aria-live="polite" tabindex="-1"></div>
       <noscript><p class="fine">Or email <a href="mailto:${SITE.email}">${SITE.email}</a> directly.</p></noscript>
