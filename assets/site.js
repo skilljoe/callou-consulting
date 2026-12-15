@@ -27,13 +27,13 @@
     window.matchMedia('(min-width: 961px)').addEventListener('change', function (m) { if (m.matches && !menu.hidden) setMenu(false); });
   }
 
-  // Reveal on scroll, and light up the thread's nodes as they pass.
+  // Reveal on scroll.
   // Everything is visible by default. Only blocks that start below the first screen are hidden
   // (.rv-wait), so content on screen at load never fades in and never depends on this script.
   // Hidden blocks reveal a little before they reach the viewport (positive bottom margin). A scroll
   // check also catches anything a fast scroll, an anchor jump or a restored scroll position carried
   // past without ever intersecting.
-  var rv = $$('.rv'), ks = $$('.kicker');
+  var rv = $$('.rv');
   var show = function (el) { el.classList.remove('rv-wait'); el.classList.add('in'); };
   if ('IntersectionObserver' in window && !reduce) {
     var fold = innerHeight;
@@ -64,26 +64,147 @@
   } else {
     rv.forEach(show);
   }
-  if ('IntersectionObserver' in window) {
-    var ko = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('lit'); });
-    }, { rootMargin: '0px 0px -40% 0px' });
-    ks.forEach(function (k) { ko.observe(k); });
+
+  // Scroll progress hairline where CSS scroll timelines are not supported
+  var bar = document.querySelector('.progress');
+  var scrollTL = window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()');
+  // Header: transparent over the hero, glass once you scroll, tucked away while you read downwards.
+  var head = document.querySelector('header.site');
+  var lastY = scrollY, ticking = false;
+  var onScroll = function () {
+    var y = scrollY;
+    if (bar && !scrollTL) {
+      var h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.setProperty('--p', h > 0 ? Math.min(1, y / h) : 0);
+    }
+    if (head && !document.body.classList.contains('menu-open')) {
+      head.classList.toggle('is-scrolled', y > 24);
+      var down = y > lastY + 4, up = y < lastY - 4;
+      if (down && y > 420) head.classList.add('is-hidden');
+      else if (up || y < 120) head.classList.remove('is-hidden');
+      if (head.contains(document.activeElement)) head.classList.remove('is-hidden');
+    }
+    lastY = y;
+    ticking = false;
+  };
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
+  if (head) head.addEventListener('focusin', function () { head.classList.remove('is-hidden'); });
+  onScroll();
+
+  // Motion that only runs when people have not asked for less of it.
+  if (!reduce) {
+    // The changing word in the home headline. The last option is the one in the markup's reading
+    // order, so screen readers and no-script visitors get the full sentence; the loop starts on it.
+    $$('[data-swap]').forEach(function (sw) {
+      var opts = $$('span', sw), i = opts.length - 1;
+      setInterval(function () {
+        if (document.hidden) return;
+        var cur = opts[i];
+        i = (i + 1) % opts.length;
+        cur.classList.remove('on'); cur.classList.add('out');
+        setTimeout(function () { cur.classList.remove('out'); }, 800);
+        opts[i].classList.add('on');
+      }, 2600);
+    });
+
+    // Numbers count up the first time they scroll into view. The real number is in the markup.
+    if ('IntersectionObserver' in window) {
+      var co = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          co.unobserve(e.target);
+          var el = e.target, end = parseInt(el.dataset.count, 10), t0 = null, dur = 1600;
+          var step = function (t) {
+            if (t0 === null) t0 = t;
+            var k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 4);
+            el.textContent = Math.round(end * ease);
+            if (k < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        });
+      }, { threshold: 0.6 });
+      $$('[data-count]').forEach(function (el) {
+        if (el.getBoundingClientRect().top > innerHeight) { el.textContent = '0'; co.observe(el); }
+      });
+    }
+
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (fine) {
+      // Cards: a soft light follows the pointer.
+      $$('[data-spot]').forEach(function (c) {
+        c.addEventListener('pointermove', function (e) {
+          var r = c.getBoundingClientRect();
+          c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+      // Main buttons lean a little towards the pointer.
+      $$('.btn-lg, .f-cta .btn, .nav-cta').forEach(function (b) {
+        b.classList.add('mag');
+        b.addEventListener('pointermove', function (e) {
+          var r = b.getBoundingClientRect();
+          var x = (e.clientX - r.left - r.width / 2) * 0.22, y = (e.clientY - r.top - r.height / 2) * 0.3;
+          b.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+        });
+        b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+      });
+    }
+
+    // Gentle parallax on marked images: they drift a little slower than the page.
+    var par = $$('[data-parallax]');
+    if (par.length && 'IntersectionObserver' in window) {
+      var live = [];
+      var po = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var k = live.indexOf(e.target);
+          if (e.isIntersecting && k < 0) live.push(e.target);
+          if (!e.isIntersecting && k > -1) live.splice(k, 1);
+        });
+      });
+      par.forEach(function (el) { el.style.transform = 'scale(1.12)'; po.observe(el); });
+      var pt = false;
+      var pupd = function () {
+        live.forEach(function (el) {
+          var r = el.parentNode.getBoundingClientRect();
+          var k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+          el.style.transform = 'translateY(' + (k * -6).toFixed(2) + '%) scale(1.12)';
+        });
+        pt = false;
+      };
+      addEventListener('scroll', function () { if (!pt) { pt = true; requestAnimationFrame(pupd); } }, { passive: true });
+    }
   }
 
-  // Thread progress where CSS scroll timelines are not supported
-  var fill = document.querySelector('.thread-fill');
-  if (fill && !(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'))) {
-    var ticking = false;
-    var upd = function () {
-      var h = document.documentElement.scrollHeight - innerHeight;
-      fill.style.setProperty('--p', h > 0 ? Math.max(0.04, Math.min(1, scrollY / h)) : 1);
-      ticking = false;
-    };
-    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
-    addEventListener('resize', upd);
-    upd();
-  }
+  // Showreel: one live build at a time, cycling on its own while it is on screen.
+  $$('[data-reel]').forEach(function (frame) {
+    var slides = $$('.reel-slide', frame), urls = $$('.reel-url > span', frame), dots = $$('.reel-dots button', frame);
+    var i = 0, timer = null, DUR = 5000, visible = false;
+    frame.style.setProperty('--dur', DUR + 'ms');
+    function go(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (s, k) {
+        var on = k === i;
+        s.classList.toggle('on', on);
+        if (on) { s.removeAttribute('aria-hidden'); s.removeAttribute('tabindex'); } else { s.setAttribute('aria-hidden', 'true'); s.tabIndex = -1; }
+        var img = s.querySelector('img'); if (on && img.loading === 'lazy') img.loading = 'eager';
+      });
+      urls.forEach(function (u, k) { u.classList.toggle('on', k === i); });
+      dots.forEach(function (d, k) {
+        if (k === i) { d.setAttribute('aria-current', 'true'); var sp = d.firstChild; sp.style.animation = 'none'; void sp.offsetWidth; sp.style.animation = ''; }
+        else d.removeAttribute('aria-current');
+      });
+    }
+    function play() { stop(); if (reduce || !visible) return; frame.classList.add('playing'); timer = setInterval(function () { if (!document.hidden) go(i + 1); }, DUR); }
+    function stop() { clearInterval(timer); timer = null; frame.classList.remove('playing'); }
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); play(); }); });
+    frame.addEventListener('focusin', stop);
+    frame.addEventListener('focusout', function (e) { if (!frame.contains(e.relatedTarget)) play(); });
+    if (reduce) return;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) play(); else stop(); }, { threshold: 0.3 }).observe(frame);
+    } else { visible = true; play(); }
+  });
 
   // Problem selector (tabs)
   var tabs = $$('.sel-tabs [role="tab"]');

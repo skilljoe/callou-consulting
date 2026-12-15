@@ -20,11 +20,13 @@ Live: https://joelcallou.com/ (GitHub Pages, custom domain set by the `CNAME` fi
 | `/contact/` | Booking, the contact form, FAQ |
 | `404.html` | Catches old one-page links |
 
-## The design idea: the thread
+## The design idea: quiet, with motion that means something
 
-One gold line runs down every page. Each section heading is a node on it, and the line fills in as you scroll. It carries over between pages (page transitions in Chrome, Edge and Safari), and every page ends with a "Next" link to the following page, so the whole site reads as one story: Home, Services, each service, Work, each case study, About, Speaking, Insights, Contact.
+Near black and warm white, generous space, DM Serif Display for headlines and DM Sans for everything else, and gold as the single accent. Motion shows how things arrive and connect: the home headline's changing word, the showreel of real builds, the proof strip, numbers that count up, work cards that stack as you scroll, sections that rise in, and page transitions in Chrome, Edge and Safari. It all runs on transform and opacity, so it stays smooth on phones, and all of it turns off for visitors who set their device to reduce motion. Hero text is never faded in: it is on screen from the first paint.
 
-Everything is cross-linked: services point to the work that used them, case studies point back to their services and to related articles, and the connection map on Home, Services and Work draws those links so a visitor can hover or tap through them.
+Every page ends with a "Next" link to the following page, so the whole site reads as one story: Home, Services, each service, Work, each case study, About, Speaking, Insights, Contact.
+
+Everything is cross-linked: services point to the work that used them, case studies point back to their services and to related articles, and the connection map on Services and Work draws those links so a visitor can hover or tap through them.
 
 ## How to edit
 
