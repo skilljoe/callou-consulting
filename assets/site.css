@@ -1,7 +1,7 @@
 /* Callou Consulting · one stylesheet for every page.
    Design: quiet, high contrast, lots of air. Near black and warm white, one gold accent.
    Motion is there to show how things connect and arrive, never to decorate: it runs on
-   transform and opacity only, and every bit of it switches off with prefers-reduced-motion. */
+   transform and opacity only. With prefers-reduced-motion, movement stops and only fades remain. */
 
 :root{
   --paper:#f7f6f2; --paper-2:#efede6; --card:#ffffff;
@@ -22,14 +22,9 @@
 }
 @media (min-width:700px){ :root{ --gutter:40px; } }
 @media (min-width:1100px){ :root{ --gutter:64px; } }
-@media (prefers-color-scheme:dark){
-  :root{
-    --paper:#0b0b0a; --paper-2:#151513; --card:#141413;
-    --ink:#f3f1ec; --muted:#a6a299; --line:#25241f;
-    --char:#121211; --char-2:#191917; --char-3:#22211e;
-    --gold-ink:#e0b25a;
-  }
-}
+/* One look for everyone: the site keeps its own light and dark sections whatever the phone's
+   appearance setting, so it looks the same in dark mode as in the preview. */
+:root{color-scheme:light}
 
 /* ---------- Base ---------- */
 *,*::before,*::after{box-sizing:border-box}
@@ -559,9 +554,16 @@ dialog.sheet[open]{animation:sheetUp .5s var(--ease)}
 @keyframes vtOut{to{opacity:0;transform:translateY(-14px)}}
 @keyframes vtIn{from{opacity:0;transform:translateY(28px);clip-path:inset(0 0 12% 0)}to{clip-path:inset(0 0 0 0)}}
 
+/* Reduced motion: nothing slides, zooms, drifts or scrolls by itself, but fades stay, so the page
+   still feels alive. Sections fade in, the headline word and showreel crossfade, numbers count. */
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-  .rv.rv-wait{opacity:1;transform:none}
+  .rv{transition:opacity .6s var(--ease)!important;transform:none!important}
+  .rv-clip{clip-path:none!important}
+  .swap>span,.swap>span.out,.swap>span:not(.on){transform:none!important;filter:none!important}
+  .menu.open,.menu.open .menu-list li,.sel-panel:not([hidden]),dialog.sheet[open]{animation:none!important}
+  .svc-card,.svc-card:hover,.stack-card,.stack-card:hover{transform:none!important}
+  .sc-arrow,.svc-name,.wl-name,.nc-arrow,.btn .arrow,.text-link .arrow{transition:none!important}
+  header.site.is-hidden{transform:none}
 }
 @media print{ header.site,.progress,.menu,.next-chapter,.f-mark{display:none} .hero,.sec-dark{background:none;color:#000} }
 
@@ -650,12 +652,10 @@ dialog.sheet[open]{animation:sheetUp .5s var(--ease)}
 /* ---------- Showreel ---------- */
 .reel{background:linear-gradient(var(--char) 55%, var(--paper) 55%);padding-bottom:clamp(24px,4vw,48px)}
 .reel-frame{position:relative;border-radius:var(--radius-lg);overflow:hidden;background:var(--char-2);border:1px solid var(--char-line);box-shadow:0 60px 120px -50px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.02) inset;transform-origin:50% 0}
-@supports (animation-timeline: view()){
-  @media (prefers-reduced-motion:no-preference) and (min-width:700px){
-    .reel-frame{animation:reelIn linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
-  }
-}
-@keyframes reelIn{from{transform:scale(.9) translateY(30px);border-radius:48px}to{transform:none}}
+/* Scroll-linked effects are driven by the script (--sp, 0 to 1), so they run the same in every
+   browser, phones and Safari included. Without the script, or with reduced motion, --sp stays 1. */
+.js .reel-frame{transform:translateY(calc((1 - var(--sp,1)) * 40px)) scale(calc(1 - (1 - var(--sp,1)) * var(--reel-shrink,.1)))}
+@media (max-width:699px){ .reel-frame{--reel-shrink:.06} }
 .reel-bar{display:flex;align-items:center;gap:7px;height:44px;padding:0 18px;border-bottom:1px solid var(--char-line);background:var(--char-3)}
 .reel-bar>span{width:10px;height:10px;border-radius:50%;background:rgba(245,243,238,.16)}
 .reel-url{position:relative;display:grid;margin:0 auto;min-width:min(44%,320px);height:26px;place-items:center;border-radius:999px;background:rgba(245,243,238,.06);font:500 12.5px/1 var(--sans);color:var(--on-char-muted);transform:translateX(-16px)}
@@ -735,15 +735,19 @@ dialog.sheet[open]{animation:sheetUp .5s var(--ease)}
 .stack-card:hover{border-color:color-mix(in srgb, var(--gold) 45%, transparent)}
 @media (min-width:960px){
   .stack-card{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center}
-  .stack-item{position:sticky;top:calc(var(--header-h) + 24px + var(--i) * 14px)}
+  .stack-item{top:calc(var(--header-h) + 24px + var(--i) * 14px)}
   .stack{gap:clamp(40px,6vh,72px)}
-  @supports (animation-timeline: view()){
-    @media (prefers-reduced-motion:no-preference){
-      .stack-item:not(:last-child) .stack-card{animation:recede linear both;animation-timeline:view();animation-range:exit-crossing 0% exit-crossing 100%}
-    }
-  }
 }
-@keyframes recede{to{transform:scale(.92);filter:brightness(.55)}}
+/* Cards stack on every screen size: each one pins under the header and the next slides over it.
+   The one underneath shrinks back and dims (an overlay's opacity, cheaper than a filter on phones). */
+.stack-item{position:sticky;top:calc(var(--header-h) + 12px + var(--i) * 10px)}
+.stack-card{position:relative;transform:scale(calc(1 - var(--rc,0) * .08))}
+.stack-card::after{content:"";position:absolute;inset:0;background:#000;opacity:calc(var(--rc,0) * .5);pointer-events:none;border-radius:inherit}
+@media (max-width:959px){
+  .stack{gap:28px}
+  .stk-body{gap:12px}
+  .stk-sum{font-size:16px}
+}
 .stk-body{display:flex;flex-direction:column;gap:16px;padding:clamp(26px,3.6vw,56px)}
 .stk-meta{display:flex;flex-wrap:wrap;gap:4px 18px;font:600 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 .stk-meta span+span{color:var(--on-char-muted)}
@@ -778,13 +782,8 @@ dialog.sheet[open]{animation:sheetUp .5s var(--ease)}
 
 /* ---------- Footer line lights up word by word ---------- */
 .f-big{font-size:clamp(48px,8.4vw,136px)!important;line-height:.95!important}
-@supports (animation-timeline: view()){
-  @media (prefers-reduced-motion:no-preference){
-    [data-words] .w{animation:wordOn linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
-    [data-words] em .w{animation-range:entry 35% cover 55%}
-  }
-}
-@keyframes wordOn{from{opacity:.16}to{opacity:1}}
+[data-words] .w{transition:opacity .35s var(--ease)}
+[data-words] .w.dim{opacity:.16}
 
 /* ---------- Magnetic buttons (mouse only, set by script) ---------- */
 .btn.mag{transition:color .35s var(--ease),border-color .35s var(--ease),transform .6s var(--ease-out)}
