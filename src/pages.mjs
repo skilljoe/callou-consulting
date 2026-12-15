@@ -61,17 +61,18 @@ function faqList(items, id = 'faq') {
 </div>`;
 }
 
-function servicesIndex(L, { compact = false } = {}) {
-  return `<ol class="svc-index">
-  ${SERVICES.map((s) => `<li class="rv">
-    <a class="svc-row" href="${L(`services/${s.slug}/`)}">
-      <span class="svc-n">${s.n}</span>
-      <span class="svc-name">${esc(s.name)}${s.tag ? ` <span class="pill">${esc(s.tag)}</span>` : ''}</span>
-      ${compact ? '' : `<span class="svc-desc">${esc(s.answer)}</span>`}
-      <span class="svc-go" aria-hidden="true">${ARROW}</span>
-    </a>
-  </li>`).join('\n  ')}
-</ol>`;
+// The four services as cards: number, name, one line answer. Used on home and on /services/.
+function serviceCards(L) {
+  return `<ol class="svc-cards">
+      ${SERVICES.map((s, i) => `<li class="rv" style="--d:${i % 2}">
+        <a class="svc-card" href="${L(`services/${s.slug}/`)}" data-spot>
+          <span class="sc-top"><span class="sc-n">${s.n}</span>${s.tag ? `<span class="pill">${esc(s.tag)}</span>` : ''}</span>
+          <span class="sc-name">${esc(s.name)}</span>
+          <span class="sc-desc">${esc(s.answer)}</span>
+          <span class="sc-go">How it works <span class="sc-arrow" aria-hidden="true">${ARROW}</span></span>
+        </a>
+      </li>`).join('\n      ')}
+    </ol>`;
 }
 
 // The connection map: services, work and ideas, with the threads between them.
@@ -133,16 +134,62 @@ export function home() {
     ['website', 'Our website does not bring work in', 'websites', 'A website that earns its keep', 'A good site has one clear job on every page and loads fast on a phone. I build that, then add the installable app, so your business sits on your customer’s home screen with no App Store in between.', 'cara-burke', 'The Cara Burke site is live at her own domain with booking forms and a working contact path.'],
   ];
 
+  // The showreel: real screenshots of live builds, cycling in one browser frame.
+  const reel = ALL_WORK.filter((w) => w.shot);
+  // Proof strip: names of real clients, stages and programs. Text, not logos, so nothing is borrowed.
+  const names = ['Re-Build Me Inc.', 'Grenade Grade Herb House', 'Jays Care Foundation', 'YRDSB', 'NACCA', 'League of Innovators', 'Osgoode IP Innovation Clinic', 'Obsidi by BPTN', 'Skillhat', 'Touch of Class Soccer', 'Cara Burke'];
+  const stats = [
+    ['4', '', 'Client and product builds shipped in 2026'],
+    ['700', '', 'Youth staff in the room at one Jays Care summit'],
+    ['90', '+', 'Discovery interviews behind OpenPinna'],
+    [String(TALKS.length), '', 'Talks for Jays Care, YRDSB and NACCA'],
+  ];
+
   const body = `
-${hero(L, {
-    cls: 'hero-home',
-    k: '<span>Callou Consulting</span><span>Toronto</span><span>Founded by Joel Callou</span>',
-    title: lines(['I fix how the', 'business runs.', '<em>Then I build</em>', '<em>what it needs.</em>']),
-    lede: 'Your business has outgrown the spreadsheet, the group chat and the one person who remembers everything. I come in, find where the work breaks, fix it, then build the software, AI and website that keep it fixed. One person, start to finish.',
-    actions: `${book('Book a call', 'btn btn-gold btn-lg')}<a class="btn btn-line on-dark" href="${L('work/')}">See the work</a>`,
-    aside: `${rings('hero-rings')}
-      <a class="founder" href="${L('about/')}"><img src="${L('assets/joel-callou-thumb.jpg')}" alt="" width="56" height="56" /><span><strong>Hi, I’m Joel.</strong> Law, sales, growth, systems analysis and an AI startup. Now all of it works for you, from the first call to handover.</span></a>`,
-  })}
+<section class="hero hero-home">
+  <div class="hero-tex" aria-hidden="true"></div>
+  <div class="wrap hh-grid">
+    <p class="hero-k hh-k"><span>Callou Consulting</span><span>Toronto</span><span>Founded by Joel Callou</span></p>
+    <h1 class="hero-h hh-h"><span class="line">I fix how the</span> <span class="line">business runs.</span> <span class="line"><em>Then I build</em></span> <span class="line"><em><span class="swap" data-swap>${['the software.', 'the AI tools.', 'the website.', 'what it needs.'].map((t, i, a) => `<span${i === a.length - 1 ? ' class="on"' : ' aria-hidden="true"'}>${t}</span>`).join('')}</span></em></span></h1>
+    <div class="hh-side">
+      <a class="founder" href="${L('about/')}"><img src="${L('assets/joel-callou-thumb.jpg')}" alt="" width="56" height="56" /><span><strong>Hi, I’m Joel.</strong> Law, sales, growth, systems analysis and an AI startup. Now all of it works for you.</span></a>
+      <p class="hero-lede">Your business has outgrown the spreadsheet, the group chat and the one person who remembers everything. I come in, find where the work breaks, fix it, then build the software, AI and website that keep it fixed. One person, start to finish.</p>
+      <div class="cta-row">${book(`Book a call ${ARROW}`, 'btn btn-gold btn-lg')}<a class="btn btn-line on-dark btn-lg" href="${L('work/')}">See the work</a></div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#start" aria-label="Scroll to start"><span></span></a>
+</section>
+
+<section class="reel" aria-label="Recent builds">
+  <div class="wrap">
+    <div class="reel-frame" data-reel>
+      <div class="reel-bar" aria-hidden="true"><span></span><span></span><span></span><p class="reel-url">${reel.map((w, i) => `<span${i ? '' : ' class="on"'}>${esc(w.urlLabel.includes('.') ? w.urlLabel : `${w.name} · live demo`)}</span>`).join('')}</p></div>
+      <div class="reel-screens">
+        ${reel.map((w, i) => `<a class="reel-slide${i ? '' : ' on'}" href="${L(`work/${w.slug}/`)}"${i ? ' tabindex="-1" aria-hidden="true"' : ''}>
+          <img src="${L(`assets/work/${w.slug}-desktop-1440.webp`)}" srcset="${L(`assets/work/${w.slug}-desktop-800.webp`)} 800w, ${L(`assets/work/${w.slug}-desktop-1440.webp`)} 1440w" sizes="(min-width: 1360px) 1280px, 92vw" width="1440" height="900" alt="Screenshot of ${esc(w.shot)}" loading="${i ? 'lazy' : 'eager'}" decoding="async" />
+          <span class="reel-cap"><span class="reel-cap-k">${esc(w.kind)}</span><strong>${esc(w.name)}</strong></span>
+        </a>`).join('\n        ')}
+      </div>
+      <div class="reel-dots" role="group" aria-label="Choose a build">${reel.map((w, i) => `<button type="button" aria-label="${esc(w.name)}"${i ? '' : ' aria-current="true"'}><span></span></button>`).join('')}</div>
+    </div>
+  </div>
+</section>
+
+<section class="proof" aria-label="Clients, stages and programs">
+  <p class="proof-h wrap">Clients, stages and programs</p>
+  <div class="marquee" data-marquee>
+    <ul class="mq-track">${names.map((n, i) => `<li class="${i % 2 ? 'mq-sans' : 'mq-serif'}">${esc(n)}</li>`).join('')}</ul>
+    <ul class="mq-track" aria-hidden="true">${names.map((n, i) => `<li class="${i % 2 ? 'mq-sans' : 'mq-serif'}">${esc(n)}</li>`).join('')}</ul>
+  </div>
+</section>
+
+<section class="sec stats-sec" aria-label="In numbers">
+  <div class="wrap">
+    <dl class="stats">
+      ${stats.map(([n, suf, label], i) => `<div class="stat rv" style="--d:${i}"><dt>${esc(label)}</dt><dd><span data-count="${n}">${n}</span>${suf}</dd></div>`).join('\n      ')}
+    </dl>
+  </div>
+</section>
 
 <section class="sec" id="start">
   <div class="wrap">
@@ -167,24 +214,28 @@ ${hero(L, {
 <section class="sec" id="services">
   <div class="wrap">
     ${sectionHead('02', 'Services', 'Four ways I help, <em>in the order they usually happen.</em>', 'Consulting first. The technology is how the fix gets delivered, never the other way around.')}
-    ${servicesIndex(L)}
+    ${serviceCards(L)}
   </div>
 </section>
 
-<section class="sec sec-dark" id="connected">
+<section class="sec sec-dark work-sec" id="work">
   <div class="wrap">
-    ${sectionHead('03', 'How it connects', 'Every build starts <em>as a conversation.</em>', 'The services and the work are one practice. Follow a thread from the problem to the build that answered it.')}
-    ${connectionMap(L)}
-  </div>
-</section>
-
-<section class="sec" id="work">
-  <div class="wrap">
-    ${sectionHead('04', 'Selected work', 'Work you <em>can check.</em>', 'Real builds for real teams, live right now. Click through and see for yourself. No invented numbers, no borrowed results.')}
-    <div class="work-grid">
-      ${WORK.map((w, i) => workCard(L, w, i)).join('\n      ')}
-    </div>
-    <div class="ventures rv">
+    ${sectionHead('03', 'Selected work', 'Work you <em>can check.</em>', 'Real builds for real teams. Click through and see for yourself. No invented numbers, no borrowed results.')}
+    <ol class="stack">
+      ${WORK.map((w, i) => `<li class="stack-item" style="--i:${i}">
+        <a class="stack-card" href="${L(`work/${w.slug}/`)}">
+          <span class="stk-body">
+            <span class="stk-meta"><span>${esc(w.client)}</span><span>${esc(w.where)}</span></span>
+            <span class="stk-title">${esc(w.name)}</span>
+            <span class="stk-sum">${esc(w.summary)}</span>
+            <span class="stk-tags">${w.services.map((x) => `<span>${esc(svc(x).short)}</span>`).join('')}</span>
+            <span class="stk-more">Read the case study <span class="sc-arrow" aria-hidden="true">${ARROW}</span></span>
+          </span>
+          <span class="stk-cover${w.shot ? ' has-shot' : ''}">${cover(w, { L, label: false, sizes: '(min-width: 960px) 46vw, 92vw' })}</span>
+        </a>
+      </li>`).join('\n      ')}
+    </ol>
+    <div class="ventures dark rv">
       <p class="ideas-h">Also building</p>
       <ul>${VENTURES.map((v) => `<li><a href="${L(`work/${v.slug}/`)}"><span>${esc(v.kind)} · ${esc(v.when)}</span><strong>${esc(v.name)}</strong> ${esc(v.summary)}</a></li>`).join('')}</ul>
     </div>
@@ -194,7 +245,7 @@ ${hero(L, {
 
 <section class="sec" id="process">
   <div class="wrap">
-    ${sectionHead('05', 'How it runs', 'Simple <em>on purpose.</em>', 'No account managers, no handoffs. The person you talk to on day one is the person who builds it.')}
+    ${sectionHead('04', 'How it runs', 'Simple <em>on purpose.</em>', 'No account managers, no handoffs. The person you talk to on day one is the person who builds it.')}
     ${steps([
       ['Book a call', 'Tell me what is not working, in plain language. We talk through whether it is a process problem, a tools problem, or both.'],
       ['Agree the fix', 'You get a clear read of the problem and a practical plan before anything gets built. No surprises dressed up as scope.'],
@@ -205,11 +256,11 @@ ${hero(L, {
 
 <section class="sec founder-sec">
   <div class="wrap founder-grid">
-    <figure class="portrait rv">
+    <figure class="portrait rv rv-clip">
       <img src="${L('assets/joel-callou-800.webp')}" alt="Portrait of Joel Callou, founder of Callou Consulting" width="800" height="1044" loading="lazy" decoding="async" />
     </figure>
     <div class="founder-copy">
-      ${kicker('06', 'The founder')}
+      ${kicker('05', 'The founder')}
       <blockquote class="pull rv"><p>Technology should <em>amplify people,</em> not replace them.</p></blockquote>
       <p class="rv">I have sat on every side of the table. I led the student council at Kingston College, studied law at the University of the West Indies, sold for four years at Mears Media, grew a community at Obsidi by BPTN, run the business side of Touch of Class Soccer, and came through the Skillhat cohort to become a senior business analyst. Every one of those rooms taught me the same thing from a different angle: how people really work, and what it takes to get them moving.</p>
       <p class="rv">Callou Consulting is where I put all of it to work for you. I also founded <a href="${L('work/openpinna/')}">OpenPinna</a>, an AI startup for public safety, and I speak to young people and educators for <a href="${L('speaking/')}">Jays Care Foundation, YRDSB and NACCA</a> about how a career or a business actually starts.</p>
@@ -220,7 +271,7 @@ ${hero(L, {
 
 <section class="sec" id="faq-sec">
   <div class="wrap faq-grid">
-    ${sectionHead('07', 'Questions', 'Straight answers <em>before you book.</em>')}
+    ${sectionHead('06', 'Questions', 'Straight answers <em>before you book.</em>')}
     ${faqList(FAQ)}
   </div>
 </section>
@@ -250,7 +301,7 @@ ${hero(L, {
 <section class="sec">
   <div class="wrap">
     ${sectionHead('01', 'The four', 'Pick the one that sounds <em>like your week.</em>')}
-    ${servicesIndex(L)}
+    ${serviceCards(L)}
   </div>
 </section>
 <section class="sec sec-dark">

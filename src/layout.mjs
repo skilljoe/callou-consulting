@@ -44,6 +44,9 @@ export { ARROW, ARROW_OUT };
 export const book = (label = 'Book a call', cls = 'btn btn-gold') =>
   `<a class="${cls}" data-book href="${SITE.bookingUrl}" target="_blank" rel="noopener">${label}<span class="sr-only"> (opens Calendly in a new tab)</span></a>`;
 
+// Words wrapped one by one, so the footer line can light up word by word as it scrolls in.
+const words = (t) => t.split(' ').map((w) => `<span class="w">${w}</span>`).join(' ');
+
 export const kicker = (n, label) =>
   `<p class="kicker"><span class="k-n">${n}</span><span class="k-l">${label}</span></p>`;
 
@@ -176,7 +179,7 @@ ${robots}
 <link rel="icon" href="${L('assets/icon.svg')}" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="${L('assets/icon-180.png')}" />
 <link rel="manifest" href="${L('manifest.webmanifest')}" />
-<meta name="theme-color" content="#13110d" />
+<meta name="theme-color" content="#0b0b0a" />
 <meta property="og:type" content="${page.ogType || 'website'}" />
 <meta property="og:site_name" content="Callou Consulting" />
 <meta property="og:locale" content="en_CA" />
@@ -190,7 +193,7 @@ ${robots}
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400..700&family=DM+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" />
 <link rel="stylesheet" href="${L('assets/site.css')}?v=${VER.css}" />
 <script>document.documentElement.classList.replace('no-js','js')</script>
 <script type="application/ld+json">
@@ -200,7 +203,7 @@ ${schema(page)}
 </head>
 <body class="${page.bodyClass || ''}">
 <a class="skip" href="#main">Skip to content</a>
-<div class="thread" aria-hidden="true"><span class="thread-fill"></span></div>
+<div class="progress" aria-hidden="true"></div>
 
 <header class="site">
   <div class="wrap bar">
@@ -276,7 +279,7 @@ function footer(L) {
   return `<footer class="site-foot">
   <div class="wrap">
     <div class="f-cta">
-      <p class="f-big">Tell me what is <em>not working.</em></p>
+      <p class="f-big" data-words>${words('Tell me what is')} <em>${words('not working.')}</em></p>
       <div class="f-cta-row">${book('Book a call')}<a class="btn btn-line on-dark" href="${L('contact/')}">Other ways to reach me</a></div>
     </div>
     <div class="f-cols">
