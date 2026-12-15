@@ -1,5 +1,6 @@
 // Everything the site says lives in this file. Edit here, then run `node build.mjs`.
-// Rules for this content: Joel's own voice ("I"), no invented clients, numbers, prices or quotes.
+// Rules for this content: Callou Consulting speaks as "we" (services, work, FAQ); Joel's own story
+// (About, Speaking, his ventures and articles) stays in his voice ("I"). No invented clients, numbers, prices or quotes.
 
 export const SITE = {
   // The site's home address. Canonical tags, social cards, structured data, sitemap.xml,
@@ -30,8 +31,8 @@ export const SERVICES = [
     description: 'Joel Callou helps GTA small businesses and nonprofits see where the work breaks down, then fix how it runs, before anyone talks about software.',
     tag: 'The core offer',
     headline: ['See the problem clearly.', 'Then fix how it runs.'],
-    answer: 'I help small businesses and nonprofits in the GTA see where the work breaks down, then fix how it runs, before anyone talks about software.',
-    lede: 'Most clients come to me asking for a website or an app. The real problem is usually underneath: a process held together by memory, work done by hand that a system should do, numbers nobody trusts. I sit with how the work really moves through your business, find where it breaks, and agree on a practical path. Sometimes the fix is a process. Sometimes it is a tool. You will know which, and why.',
+    answer: 'We help small businesses and nonprofits in the GTA see where the work breaks down, then fix how it runs, before anyone talks about software.',
+    lede: 'Most clients come to us asking for a website or an app. The real problem is usually underneath: a process held together by memory, work done by hand that a system should do, numbers nobody trusts. We sit with how the work really moves through your business, find where it breaks, and agree on a practical path. Sometimes the fix is a process. Sometimes it is a tool. You will know which, and why.',
     who: 'Owners and directors carrying too much in their heads',
     signs: [
       'Everything runs through one person, and that person is tired.',
@@ -46,14 +47,14 @@ export const SERVICES = [
       ['The build, if you want it', 'Done by the same person who made the plan, so nothing gets lost in a handover.'],
     ],
     steps: [
-      ['Listen', 'You walk me through how the work moves today, including the parts nobody wrote down.'],
-      ['Map', 'I find where it breaks: the handoffs, the bottlenecks, the numbers nobody trusts.'],
+      ['Listen', 'You walk us through how the work moves today, including the parts nobody wrote down.'],
+      ['Map', 'We find where it breaks: the handoffs, the bottlenecks, the numbers nobody trusts.'],
       ['Agree the fix', 'A plan in plain language before anything gets built. No surprises dressed up as scope.'],
     ],
     faq: [
       ['Do I need a consultant, or just software?', 'If you are not sure the software fixes the real problem, start with consulting. Sometimes the fix is a process. Sometimes it is a tool. You will know which, and why, before you spend money on either.'],
       ['Do you only advise, or do you build too?', 'Both. The same person who makes the plan builds what it needs: custom software, AI and data tools, or a website. Nothing gets lost between the advice and the build.'],
-      ['Do you work with nonprofits?', 'Yes. My first client engagement was RebuildMeConnect for Re-Build Me Inc., a nonprofit serving young people in Brampton and Toronto. The consulting came first. The portal is what it turned into.'],
+      ['Do you work with nonprofits?', 'Yes. Our first client engagement was RebuildMeConnect for Re-Build Me Inc., a nonprofit serving young people in Brampton and Toronto. The consulting came first. The portal is what it turned into.'],
     ],
   },
   {
@@ -64,8 +65,8 @@ export const SERVICES = [
     title: 'Custom software and web app development in Toronto',
     description: 'Custom software built around how your team actually works: portals, back office systems, point of sale, booking and review flows. Joel Callou, Toronto.',
     headline: ['A tool shaped around your work,', 'not the other way round.'],
-    answer: 'I build the software a business needs around how its team already works: portals, back office systems, point of sale, booking and review flows.',
-    lede: 'Off the shelf software makes your team bend to fit it. I build the system around the way your people already work, then make it fast, clear, and easy to hand over. It starts with understanding the operation, which is why the software tends to get used.',
+    answer: 'We build the software a business needs around how its team already works: portals, back office systems, point of sale, booking and review flows.',
+    lede: 'Off the shelf software makes your team bend to fit it. We build the system around the way your people already work, then make it fast, clear, and easy to hand over. It starts with understanding the operation, which is why the software tends to get used.',
     who: 'Teams outgrowing spreadsheets, group chats and paper',
     signs: [
       'The real system of record is a spreadsheet that three people edit.',
@@ -85,7 +86,7 @@ export const SERVICES = [
       ['Launch and hand over', 'Documented, owned by you, and supported while your team settles in.'],
     ],
     faq: [
-      ['Why custom software instead of an off the shelf product?', 'Off the shelf is often the right answer, and I will say so. Custom makes sense when your team keeps bending around a product, or when the way you work is the thing that makes you good.'],
+      ['Why custom software instead of an off the shelf product?', 'Off the shelf is often the right answer, and we will say so. Custom makes sense when your team keeps bending around a product, or when the way you work is the thing that makes you good.'],
       ['Who owns what you build?', 'You do. At launch it is documented and built to hand over, not to hold hostage.'],
       ['What kinds of software have you built?', 'A case management portal for a nonprofit, a multi store point of sale for a retailer in Jamaica, and a back office for small trades shops in the GTA. Each one is described on the Work pages.'],
     ],
@@ -98,8 +99,8 @@ export const SERVICES = [
     title: 'AI and data consulting for small businesses and nonprofits in Toronto',
     description: 'Dashboards people read, automation that takes repetitive work off your team, and AI that answers from your own information. AI that amplifies people. Joel Callou, Toronto.',
     headline: ['AI that hands time back', 'to your people.'],
-    answer: 'I build dashboards people actually read, automation that takes repetitive work off a team, and AI assistance that answers from the business’s own information, so people keep the judgment.',
-    lede: 'I start with the hours your team loses to repetitive work and the numbers nobody trusts. Then I put dashboards, automation and AI assistance on top of your own information, so decisions get clearer and the busywork shrinks. AI should hand time back, not take people out.',
+    answer: 'We build dashboards people actually read, automation that takes repetitive work off a team, and AI assistance that answers from the business’s own information, so people keep the judgment.',
+    lede: 'We start with the hours your team loses to repetitive work and the numbers nobody trusts. Then we put dashboards, automation and AI assistance on top of your own information, so decisions get clearer and the busywork shrinks. AI should hand time back, not take people out.',
     who: 'Businesses with data they cannot see and hours they cannot get back',
     signs: [
       'Your team spends hours on summaries, follow ups and copy and paste.',
@@ -119,9 +120,9 @@ export const SERVICES = [
       ['Grow what works', 'Add the next piece once the first one is part of the routine.'],
     ],
     faq: [
-      ['How does AI fit in?', 'AI should hand time back, not take people out. I use it for the busywork, such as summaries, follow ups and finding the right number, so your people keep the judgment.'],
-      ['Is AI a good idea for a small nonprofit?', 'It can be, if it starts with the boring work and keeps people in charge of decisions about people. That is where I start.'],
-      ['Where does your AI and data experience come from?', 'Senior business analysis at Skillhat, where AI and data were part of the work, and building OpenPinna, my own public safety AI startup.'],
+      ['How does AI fit in?', 'AI should hand time back, not take people out. We use it for the busywork, such as summaries, follow ups and finding the right number, so your people keep the judgment.'],
+      ['Is AI a good idea for a small nonprofit?', 'It can be, if it starts with the boring work and keeps people in charge of decisions about people. That is where we start.'],
+      ['Where does your AI and data experience come from?', 'Senior business analysis at Skillhat, where AI and data were part of the work, and building OpenPinna, the public safety AI startup founded by Joel Callou, who leads Callou Consulting.'],
     ],
   },
   {
@@ -132,8 +133,8 @@ export const SERVICES = [
     title: 'Website design and installable web apps for GTA small businesses',
     description: 'A fast website with one clear job on every page, plus an installable app that puts your business on your customer’s home screen. No App Store, no store fees. Toronto.',
     headline: ['A website that', 'earns its keep.'],
-    answer: 'I build fast websites with one clear job on every page, plus an installable app that puts the business on a customer’s home screen, with no App Store and no store fees.',
-    lede: 'A good site has one clear job on every page and loads fast on a phone. I build that, then add the installable app, so your business sits on your customer’s home screen next to their real apps, in three taps, with no App Store in between.',
+    answer: 'We build fast websites with one clear job on every page, plus an installable app that puts the business on a customer’s home screen, with no App Store and no store fees.',
+    lede: 'A good site has one clear job on every page and loads fast on a phone. We build that, then add the installable app, so your business sits on your customer’s home screen next to their real apps, in three taps, with no App Store in between.',
     who: 'Businesses whose customers live on their phones',
     signs: [
       'The website looks fine and brings in nothing.',
@@ -154,9 +155,9 @@ export const SERVICES = [
     ],
     faq: [
       ['What is an installable app?', 'Your website, saved to a phone’s home screen with its own icon, in three taps. It opens like an app, with no App Store and no store fees.'],
-      ['Do you only build websites?', 'No. Most clients come asking for a website, but I start with how the work actually runs. Sometimes the site is the answer. Sometimes the real fix is a booking flow or a back office behind it.'],
+      ['Do you only build websites?', 'No. Most clients come asking for a website, but we start with how the work actually runs. Sometimes the site is the answer. Sometimes the real fix is a booking flow or a back office behind it.'],
       ['Can you set up email on my own domain?', 'Yes. The Cara Burke site launched with her own domain mailbox, so work enquiries land somewhere real.'],
-      ['What is the line in the footer?', 'Every site I build carries one quiet line at the bottom: Website by Callou Consulting. New builds get it by default, existing clients get asked first, and it links to a page that explains it.'],
+      ['What is the line in the footer?', 'Every site we build carries one quiet line at the bottom: Website by Callou Consulting. New builds get it by default, existing clients get asked first, and it links to a page that explains it.'],
     ],
   },
 ];
@@ -178,7 +179,7 @@ export const WORK = [
     summary: 'A case management portal for a nonprofit serving young people in Brampton and Toronto. The consulting came first. The portal is what it turned into.',
     problem: 'A youth serving nonprofit tracking referrals and case files across too many places, with a team that needed one shared view of every young person’s file.',
     built: 'A case management portal for young people aged 15 to 35: referrals, eligibility, case files, facilitator notes, and participant job search, with summaries and matching handled inside the system.',
-    status: 'Live in production since October 2026, and my founding client engagement. Before launch, an independent QA review passed 13 checks and caught 4 issues, including a critical scheduling bug, all fixed before cutover.',
+    status: 'Live in production since October 2026, and our founding client engagement. Before launch, an independent QA review passed 13 checks and caught 4 issues, including a critical scheduling bug, all fixed before cutover.',
     features: ['Referrals', 'Eligibility', 'Case files', 'Facilitator notes', 'Participant job search', 'Summaries and matching'],
     lesson: 'The process was the product. One shared way of handling a referral, agreed by the whole team, made the software the easy part.',
     seed: 3,
@@ -219,7 +220,7 @@ export const WORK = [
     urlLabel: 'spanvo.com',
     title: 'Spanvo: a back office product for small trades shops in the GTA',
     description: 'Spanvo, a back office product built by Callou Consulting for small GTA trades shops: jobs, quotes, dispatch, invoices and automatic review requests.',
-    summary: 'My own product, not a client build: a back office for small GTA trades shops, from booking request to invoice and review request.',
+    summary: 'Our own product, not a client build: a back office for small GTA trades shops, from booking request to invoice and review request.',
     problem: 'Small trades shops losing bookings and reviews because the office work lived in phone calls, texts, and memory.',
     built: 'A back office that takes booking requests, runs a paid job flow from request to done, and sends review requests automatically when the work is finished. It covers the day, jobs, quotes, dispatch, customers, invoices, follow ups, sign offs, reports and timesheets.',
     status: 'A Callou-built product, built October to December 2026. It is live at spanvo.com and looking for its first shops.',
@@ -268,7 +269,7 @@ export const VENTURES = [
     video: 'https://vimeo.com/946742789',
     title: 'OpenPinna: AI for public safety, built for accountability and trust',
     description: 'OpenPinna, Joel Callou\u2019s public safety AI startup: real-time guidance for officers grounded in law, policy and rights, with human oversight.',
-    summary: 'The AI startup I founded: a real-time assistant that gives officers guidance grounded in law, policy and rights, built to support their judgment, not replace it.',
+    summary: 'The AI startup Joel founded: a real-time assistant that gives officers guidance grounded in law, policy and rights, built to support their judgment, not replace it.',
     problem: 'Officers make fast decisions in the field, and communities need confidence that those decisions respect the law and people\u2019s rights. Guidance usually lives in manuals and training, not in the moment.',
     built: 'Pinna, a real-time conversational assistant that gives officers guidance grounded in applicable law, policy, case law, rights and department protocols. It processes on the device, keeps data to a minimum, and keeps a human in charge of every decision.',
     status: 'In development, with more than 90 discovery interviews and surveys with officers and departments behind it, and municipal pilots being explored. OpenPinna graduated from League of Innovators Labs Batch 12 in May 2024, and worked with the Osgoode Hall Law School IP Innovation Clinic at York University on prior art and trademark research.',
@@ -458,10 +459,10 @@ export const ARTICLES = [
 
 export const FAQ = [
   ['Who do you work with?', 'Mostly small businesses and nonprofits across the Greater Toronto Area, plus clients in the Caribbean, and anywhere else a video call reaches. Usually teams that have outgrown spreadsheets, group chats and memory.'],
-  ['Do you only build websites?', 'No. Most clients come asking for a website or an app, but I start with how the work actually runs. Then I build what it needs: custom software and web apps, AI and data tools, or a website.'],
-  ['Do you work with nonprofits?', 'Yes. My first client engagement was RebuildMeConnect, the case management portal Re-Build Me Inc. uses for referrals, eligibility and case files for young people in Brampton and Toronto.'],
-  ['How does AI fit in?', 'AI should hand time back, not take people out. I use it for the busywork, such as summaries, follow ups and finding the right number, so your people keep the judgment.'],
-  ['What happens on the first call?', 'You tell me what is not working, in plain language. We talk through whether it is a process problem, a tools problem, or both. No pitch deck.'],
+  ['Do you only build websites?', 'No. Most clients come asking for a website or an app, but we start with how the work actually runs. Then we build what it needs: custom software and web apps, AI and data tools, or a website.'],
+  ['Do you work with nonprofits?', 'Yes. Our first client engagement was RebuildMeConnect, the case management portal Re-Build Me Inc. uses for referrals, eligibility and case files for young people in Brampton and Toronto.'],
+  ['How does AI fit in?', 'AI should hand time back, not take people out. We use it for the busywork, such as summaries, follow ups and finding the right number, so your people keep the judgment.'],
+  ['What happens on the first call?', 'You tell us what is not working, in plain language. We talk through whether it is a process problem, a tools problem, or both. No pitch deck.'],
   ['Who owns what you build?', 'You do. At launch it is documented and built to hand over, not to hold hostage.'],
 ];
 

@@ -88,7 +88,7 @@ export function businessNode() {
     name: SITE.name,
     url: SITE.url,
     description: SITE.oneLiner,
-    slogan: 'I fix how the business runs, then build what it needs.',
+    slogan: 'We fix how the business runs, then build what it needs.',
     image: abs('assets/og-image.jpg'),
     logo: abs('assets/icon-512.png'),
     email: SITE.email,
@@ -279,8 +279,8 @@ function footer(L) {
   return `<footer class="site-foot">
   <div class="wrap">
     <div class="f-cta">
-      <p class="f-big" data-words>${words('Tell me what is')} <em>${words('not working.')}</em></p>
-      <div class="f-cta-row">${book('Book a call')}<a class="btn btn-line on-dark" href="${L('contact/')}">Other ways to reach me</a></div>
+      <p class="f-big" data-words>${words('Tell us what is')} <em>${words('not working.')}</em></p>
+      <div class="f-cta-row">${book('Book a call')}<a class="btn btn-line on-dark" href="${L('contact/')}">Other ways to reach us</a></div>
     </div>
     <div class="f-cols">
       <div>
