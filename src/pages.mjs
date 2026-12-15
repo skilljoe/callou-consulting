@@ -257,7 +257,7 @@ export function home() {
 <section class="sec founder-sec">
   <div class="wrap founder-grid">
     <figure class="portrait rv rv-clip">
-      <img src="${L('assets/joel-callou-800.webp')}" alt="Portrait of Joel Callou, founder of Callou Consulting" width="800" height="1044" loading="lazy" decoding="async" data-parallax />
+      <img src="${L('assets/joel-callou-800.webp')}" alt="Portrait of Joel Callou, founder of Callou Consulting" width="800" height="1044" loading="lazy" decoding="async" />
     </figure>
     <div class="founder-copy">
       ${kicker('05', 'The founder')}

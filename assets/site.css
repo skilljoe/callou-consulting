@@ -219,8 +219,8 @@ body.menu-open{overflow:hidden}
 .svc-glyph{font:200 clamp(140px,22vw,300px)/.8 var(--serif);color:transparent;-webkit-text-stroke:1px var(--gold);letter-spacing:-.06em;opacity:.9}
 @media (max-width:959px){ .svc-glyph{position:absolute;right:var(--gutter);top:-30px;font-size:150px;opacity:.35} .hero-aside:has(.svc-glyph){position:static} }
 
-.hero-portrait{margin:0;width:min(100%,400px);aspect-ratio:4/5;border-radius:220px 220px 18px 18px;overflow:hidden;border:1px solid var(--char-line)}
-.hero-portrait img{width:100%;height:100%;object-fit:cover}
+.hero-portrait{margin:0;width:min(100%,400px);aspect-ratio:800/1044;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--char-line)}
+.hero-portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
 @media (max-width:959px){ .hero-portrait{width:min(70%,300px)} }
 
 /* ---------- Marquee ---------- */
@@ -303,7 +303,7 @@ body.menu-open{overflow:hidden}
 
 /* ---------- Work ---------- */
 .work-grid{display:grid;gap:clamp(20px,2.4vw,32px)}
-@media (min-width:820px){ .work-grid{grid-template-columns:1fr 1fr} .work-grid .work-card:nth-child(even){margin-top:80px} }
+@media (min-width:820px){ .work-grid{grid-template-columns:1fr 1fr} }
 .work-card{position:relative}
 .wc-link{display:block;text-decoration:none;color:inherit}
 .wc-cover{border-radius:var(--radius);overflow:hidden;aspect-ratio:3/2;background:var(--char);position:relative;transform:translateZ(0)}
@@ -354,8 +354,8 @@ body.menu-open{overflow:hidden}
 /* ---------- Founder + quotes ---------- */
 .founder-grid{display:grid;gap:40px;align-items:center}
 @media (min-width:900px){ .founder-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:80px} }
-.portrait{margin:0;border-radius:240px 240px var(--radius) var(--radius);overflow:hidden;aspect-ratio:4/5;background:var(--char)}
-.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait{margin:0;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:800/1044;background:var(--char)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
 @media (max-width:899px){ .founder-sec .portrait{max-width:420px} }
 .founder-copy p{color:var(--muted);font-size:17.5px;max-width:34em}
 .pull{margin:0 0 28px;padding:0}
@@ -734,7 +734,7 @@ dialog.sheet[open]{animation:sheetUp .5s var(--ease)}
 .stack-card{display:grid;gap:0;border-radius:var(--radius-lg);overflow:hidden;background:var(--char-2);border:1px solid var(--char-line);text-decoration:none;color:var(--on-char);transform-origin:50% 0;transition:border-color .4s}
 .stack-card:hover{border-color:color-mix(in srgb, var(--gold) 45%, transparent)}
 @media (min-width:960px){
-  .stack-card{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:min(78vh,620px)}
+  .stack-card{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center}
   .stack-item{position:sticky;top:calc(var(--header-h) + 24px + var(--i) * 14px)}
   .stack{gap:clamp(40px,6vh,72px)}
   @supports (animation-timeline: view()){
@@ -756,10 +756,11 @@ dialog.sheet[open]{animation:sheetUp .5s var(--ease)}
 .stack-card .sc-arrow{background:var(--on-char);color:var(--char)}
 .stk-cover{position:relative;display:block;overflow:hidden;background:var(--char);min-height:260px}
 .stk-cover .cover-art,.stk-cover .cover-shot{position:absolute;inset:0;width:100%;height:100%}
-.stk-cover .cover-shot{object-fit:cover;object-position:top left;transition:transform 1.2s var(--ease-out)}
+.stk-cover .cover-shot{object-fit:cover;object-position:50% 0;transition:transform 1.2s var(--ease-out)}
 .stack-card:hover .cover-shot{transform:scale(1.04)}
-@media (min-width:960px){ .stk-cover.has-shot{margin:clamp(20px,2.4vw,32px) 0 0 0;border-radius:18px 0 0 0;border:1px solid var(--char-line);border-right:0;border-bottom:0} }
-@media (max-width:959px){ .stk-cover{aspect-ratio:3/2;min-height:0;order:-1} }
+.stk-cover{margin:clamp(12px,1.6vw,22px);border-radius:18px;border:1px solid var(--char-line);transform:translateZ(0)}
+@media (min-width:960px){ .stk-cover{margin-left:0;aspect-ratio:3/2;min-height:0} .stk-body{align-self:stretch} }
+@media (max-width:959px){ .stk-cover{aspect-ratio:3/2;min-height:0;order:-1;margin-bottom:0} }
 .ventures.dark{border-top-color:var(--char-line)}
 .ventures.dark a{background:var(--char-2);border-color:var(--char-line);color:var(--on-char-muted)}
 .ventures.dark a:hover{border-color:var(--gold)}
@@ -769,11 +770,10 @@ dialog.sheet[open]{animation:sheetUp .5s var(--ease)}
 
 /* ---------- Founder portrait ---------- */
 .portrait{position:relative}
-.portrait img{will-change:transform}
 @media (prefers-reduced-motion:no-preference){
   .rv-clip{transition:clip-path 1.4s var(--ease-out),opacity .6s var(--ease)!important}
-  .rv-clip.rv-wait{transform:none;clip-path:inset(18% 10% 18% 10% round 240px 240px var(--radius) var(--radius))}
-  .rv-clip.in{clip-path:inset(0 round 240px 240px var(--radius) var(--radius))}
+  .rv-clip.rv-wait{transform:none;clip-path:inset(12% 8% 12% 8% round var(--radius-lg))}
+  .rv-clip.in{clip-path:inset(0 round var(--radius-lg))}
 }
 
 /* ---------- Footer line lights up word by word ---------- */
