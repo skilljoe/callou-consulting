@@ -820,3 +820,14 @@ dialog.sheet[open]{animation:sheetUp .5s var(--ease)}
   .page-home .hero .cta-row{gap:10px}
   .reel-cap{display:none}
 }
+
+/* ---------- Build and venture logos (from each build's own source) ---------- */
+.brand-logo{display:block;flex:none;height:auto}
+.wl-name,.wc-title,.stk-title,.ventures strong{display:flex;align-items:center;gap:.32em}
+.wl-name .brand-logo,.wc-title .brand-logo,.stk-title .brand-logo,.ventures strong .brand-logo{width:.82em;height:.82em;border-radius:22%}
+.wl-name .brand-logo.is-word,.wc-title .brand-logo.is-word,.stk-title .brand-logo.is-word,.ventures strong .brand-logo.is-word{width:auto;height:.72em;border-radius:0}
+.facts-logo{margin:0 0 22px}
+.facts-logo .brand-logo{width:56px;height:56px;border-radius:22%}
+.facts-logo .brand-logo.is-word{width:auto;height:34px;border-radius:0;max-width:100%}
+.wl-name .brand-logo{width:.6em;height:.6em}
+.ventures strong .brand-logo.is-word{height:.95em}
