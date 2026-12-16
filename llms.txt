@@ -16,6 +16,13 @@
 - [Spanvo](https://joelcallou.com/work/spanvo/): Our own product, not a client build: a back office for small GTA trades shops, from booking request to invoice and review request. Client: A Callou Consulting product, Greater Toronto Area. Services: Custom software, AI and data.
 - [Cara Burke](https://joelcallou.com/work/cara-burke/): A six page site with booking forms and her own domain mailbox for an entertainment consultant. Client: Cara Burke, thecarawburke.com. Services: Websites and apps.
 
+## Free tools
+
+- [Operations health check](https://joelcallou.com/tools/operations-check/): Ten quick questions about how work moves through your business or nonprofit. Get a score and the three fixes we would start with. Free, no sign-up.
+- [Spreadsheet or system?](https://joelcallou.com/tools/spreadsheet-or-system/): Eight questions that tell you whether your team has outgrown spreadsheets and group chats, needs a tidy up, or is fine as it is. Free, no sign-up.
+- [Hours back estimator](https://joelcallou.com/tools/hours-back/): Add up the hours your team spends on repetitive work each week and year, and see which tasks are the best fit for AI and automation. Free, no sign-up.
+- [Website check](https://joelcallou.com/tools/website-check/): Ten questions to find out whether your small business website brings in enquiries, with the fixes to make first. Most are free. No sign-up.
+
 ## Ventures
 
 - [OpenPinna](https://joelcallou.com/work/openpinna/): The AI startup Joel founded: a real-time assistant that gives officers guidance grounded in law, policy and rights, built to support their judgment, not replace it. In development, with more than 90 discovery interviews and surveys with officers and departments behind it, and municipal pilots being explored. OpenPinna graduated from League of Innovators Labs Batch 12 in May 2024, and worked with the Osgoode Hall Law School IP Innovation Clinic at York University on prior art and trademark research.

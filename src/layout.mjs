@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 // Asset version = a hash of the file itself, so browsers and the CDN pick up every change to the
 // stylesheet or script the moment a page that references it is deployed, even on the same day.
 const ver = (file) => createHash('sha256').update(readFileSync(new URL(`../assets/${file}`, import.meta.url))).digest('hex').slice(0, 10);
-const VER = { css: ver('site.css'), js: ver('site.js') };
+const VER = { css: ver('site.css'), js: ver('site.js'), tcss: ver('tools.css'), tjs: ver('tools.js') };
 
 export const esc = (s = '') => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -25,6 +25,7 @@ export const wrk = (slug) => WORK.find((w) => w.slug === slug);
 
 export const NAV = [
   ['Services', 'services/'],
+  ['Free tools', 'tools/'],
   ['Work', 'work/'],
   ['About', 'about/'],
   ['Speaking', 'speaking/'],
@@ -194,7 +195,7 @@ ${robots}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" />
-<link rel="stylesheet" href="${L('assets/site.css')}?v=${VER.css}" />
+<link rel="stylesheet" href="${L('assets/site.css')}?v=${VER.css}" />${page.tools ? `\n<link rel="stylesheet" href="${L('assets/tools.css')}?v=${VER.tcss}" />` : ''}
 <script>document.documentElement.classList.replace('no-js','js')</script>
 <script type="application/ld+json">
 ${schema(page)}
@@ -257,8 +258,8 @@ ${footer(L)}
   </div>
 </dialog>
 
-<script>window.SITE=${JSON.stringify({ bookingUrl: SITE.bookingUrl, email: SITE.email })}</script>
-<script src="${L('assets/site.js')}?v=${VER.js}" defer></script>
+<script>window.SITE=${JSON.stringify({ bookingUrl: SITE.bookingUrl, email: SITE.email, formEndpoint: SITE.formEndpoint })}</script>
+<script src="${L('assets/site.js')}?v=${VER.js}" defer></script>${page.tools ? `\n<script src="${L('assets/tools.js')}?v=${VER.tjs}" defer></script>` : ''}
 </body>
 </html>
 `;
@@ -296,6 +297,7 @@ function footer(L) {
         <ul>
           <li><a href="${L('about/')}">About Joel</a></li>
           <li><a href="${L('speaking/')}">Speaking</a></li>
+          <li><a href="${L('tools/')}">Free tools</a></li>
           <li><a href="${L('insights/')}">Insights</a></li>
           <li><a href="${L('contact/')}">Contact</a></li>
           <li><a href="${L('contact/')}#faq">Questions</a></li>
