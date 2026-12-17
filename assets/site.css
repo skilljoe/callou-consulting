@@ -247,6 +247,8 @@ body.menu-open{overflow:hidden}
 .prose{max-width:40em;font-size:17.5px;color:var(--muted)}
 .prose p.lead,.lead{font:400 clamp(21px,2.1vw,27px)/1.42 var(--serif);color:var(--ink);letter-spacing:-.01em}
 .prose a{color:var(--gold-ink);text-underline-offset:3px}
+.prose ul{margin:0 0 1em;padding-left:1.2em}.prose li{margin:0 0 .6em}.prose li::marker{color:var(--gold)}.prose strong{color:var(--ink);font-weight:600}
+.f-base a{color:inherit;text-underline-offset:3px}
 .for{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink)}
 .for span{display:block;font:500 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:6px}
 
