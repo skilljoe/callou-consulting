@@ -29,6 +29,7 @@ const pages = [
   ...ARTICLES.filter((a) => a.status === 'published').map((a) => P.articlePage(a)),
   P.creditPage(),
   P.contactPage(),
+  P.privacyPage(),
 ];
 
 for (const page of pages) out(page.path + 'index.html', render(page));
