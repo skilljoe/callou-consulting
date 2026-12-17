@@ -1,5 +1,6 @@
 // Page bodies. Each function returns a page object for layout.render().
 import { SITE, SERVICES, WORK, VENTURES, ARTICLES, FAQ, CAREER, TALKS, SPEAKING_INTRO, SPEAKING_TOPICS } from './data.mjs';
+import { TOOLS, ANSWERS, toolFor } from './tools.mjs';
 import { esc, linker, abs, svc, wrk, book, kicker, cover, caseShots, ARROW, ARROW_OUT, faqNode, businessNode, personNode, websiteNode } from './layout.mjs';
 
 // Drafts never reach a page: every list of articles goes through this.
@@ -243,6 +244,7 @@ export function home() {
           <p>${esc(p)}</p>
           <p class="sel-proof"><span>Proof</span> ${esc(proof)} <a href="${L(`work/${w}/`)}">${esc(wrk(w).name)} case study ${ARROW}</a></p>
           <div class="cta-row">${book('Book a call about this', 'btn btn-gold btn-sm')}<a class="btn btn-line on-dark btn-sm" href="${L(`services/${s}/`)}">How we do it</a></div>
+          ${toolFor(s) ? `<p class="sel-tool"><span>Free tool</span> <a href="${L(`tools/${toolFor(s).slug}/`)}">${esc(toolFor(s).name)}</a> <span class="sel-time">${esc(toolFor(s).time)}</span></p>` : ''}
         </div>`).join('\n        ')}
       </div>
     </div>
@@ -292,13 +294,20 @@ export function home() {
   </div>
 </section>
 
+<section class="sec" id="tools">
+  <div class="wrap">
+    ${sectionHead('05', 'Free tools', 'Not ready to talk? <em>Check where you stand.</em>', 'Quick self-checks built from the questions we ask in a first conversation. A result on the page in a few minutes, free, no sign-up.')}
+    ${toolCards(L)}
+  </div>
+</section>
+
 <section class="sec founder-sec">
   <div class="wrap founder-grid">
     <figure class="portrait rv rv-clip">
       <img src="${L('assets/joel-callou-800.webp')}" alt="Portrait of Joel Callou, founder of Callou Consulting" width="800" height="1044" loading="lazy" decoding="async" />
     </figure>
     <div class="founder-copy">
-      ${kicker('05', 'The founder')}
+      ${kicker('06', 'The founder')}
       <blockquote class="pull rv"><p>Technology should <em>amplify people,</em> not replace them.</p></blockquote>
       <p class="rv">I have sat on every side of the table. I led the student council at Kingston College, studied law at the University of the West Indies, sold for four years at Mears Media, grew a community at Obsidi by BPTN, run the business side of Touch of Class Soccer, and came through the Skillhat cohort to become a senior business analyst. Every one of those rooms taught me the same thing from a different angle: how people really work, and what it takes to get them moving.</p>
       <p class="rv">Callou Consulting is where I put all of it to work for you. I also founded <a href="${L('work/openpinna/')}">OpenPinna</a>, an AI startup for public safety, and I speak to young people and educators for <a href="${L('speaking/')}">Jays Care Foundation, YRDSB and NACCA</a> about how a career or a business actually starts.</p>
@@ -309,7 +318,7 @@ export function home() {
 
 <section class="sec" id="faq-sec">
   <div class="wrap faq-grid">
-    ${sectionHead('06', 'Questions', 'Straight answers <em>before you book.</em>')}
+    ${sectionHead('07', 'Questions', 'Straight answers <em>before you book.</em>')}
     ${faqList(FAQ)}
   </div>
 </section>
@@ -377,6 +386,7 @@ export function servicePage(s, i) {
   const ideas = ideasFor((a) => a.services.includes(s.slug));
   const others = SERVICES.filter((o) => o.slug !== s.slug);
   const nxt = SERVICES[i + 1];
+  const tool = toolFor(s.slug);
   const body = `
 ${hero(L, {
     k: `<span>Services</span><span>${esc(s.short)}</span>`,
@@ -395,6 +405,7 @@ ${hero(L, {
   <div class="wrap">
     ${sectionHead('02', 'Sound familiar?', 'Signs it is <em>time.</em>')}
     <ul class="signs">${s.signs.map((t, j) => `<li class="rv" style="--d:${j % 2}"><span class="sign-n">0${j + 1}</span><p>${esc(t)}</p></li>`).join('')}</ul>
+    ${tool ? `<div class="tool-intro rv"><p class="also-h">Not sure? Check where you stand</p></div>${toolBlock(L, tool)}` : ''}
   </div>
 </section>
 <section class="sec sec-dark">
@@ -432,6 +443,7 @@ ${hero(L, {
     path, body,
     title: s.title,
     description: s.description,
+    tools: Boolean(tool),
     crumbs: [['Home', ''], ['Services', 'services/'], [s.short, path]],
     about: abs(path + '#service'),
     schema: [
@@ -980,4 +992,162 @@ ${hero(L, {
 export function notFound() {
   const path = '404.html';
   return { path, title: 'Page not found', description: 'That page has moved or never existed.', noindex: true };
+}
+
+// ---------- Free tools ----------
+// The tool itself: the questions are real form controls in the page, so they read without the script.
+// assets/tools.js turns them into a one-at-a-time check, works out the result, and handles the follow-up form.
+export function toolBlock(L, t, { id = 'tool' } = {}) {
+  const p = `${t.slug}-`;
+  const head = `<div class="tool-head">
+      <p class="tool-k"><span>Free tool</span><span>${esc(t.time)} · ${esc(t.count)}</span></p>
+      <h3 class="tool-h">${esc(t.hook[0])} <em>${esc(t.hook[1])}</em></h3>
+      <p class="tool-blurb">${esc(t.blurb)}</p>
+    </div>`;
+  const body = t.kind === 'hours'
+    ? `<form class="tool-body hours" novalidate>
+      <p class="hours-how">For each task, a rough guess is fine. Leave a row empty if it does not apply.</p>
+      <ol class="hours-rows">
+        ${t.tasks.map(([task], i) => `<li class="hr"><fieldset>
+          <legend><span class="tq-n">0${i + 1}</span>${esc(task)}</legend>
+          <div class="hr-ins">
+            <label><span>Minutes each</span><input type="number" inputmode="numeric" min="0" max="600" step="1" name="m${i}" placeholder="0" /></label>
+            <label><span>Times a week</span><input type="number" inputmode="numeric" min="0" max="500" step="1" name="f${i}" placeholder="0" /></label>
+            <label><span>People</span><input type="number" inputmode="numeric" min="0" max="200" step="1" name="p${i}" placeholder="1" /></label>
+          </div>
+        </fieldset></li>`).join('\n        ')}
+      </ol>
+    </form>`
+    : `<form class="tool-body check" novalidate>
+      <div class="tool-progress" aria-hidden="true"><span class="tp-text">${t.questions.length} questions</span><span class="tp-bar"><span></span></span></div>
+      <ol class="tool-qs">
+        ${t.questions.map(([q], i) => `<li class="tq"><fieldset>
+          <legend><span class="tq-n">${String(i + 1).padStart(2, '0')}<span class="sr-only"> of ${t.questions.length}.</span></span>${esc(q)}</legend>
+          <div class="tq-opts">${ANSWERS.map(([a, v]) => `<label class="tq-opt"><input type="radio" name="${p}q${i}" value="${v}" /><span>${a}</span></label>`).join('')}</div>
+        </fieldset></li>`).join('\n        ')}
+      </ol>
+      <div class="tool-nav"><button type="button" class="btn btn-line on-dark btn-sm" data-back hidden>Back</button><button type="submit" class="btn btn-gold btn-sm" data-done>See my result</button></div>
+    </form>`;
+  const data = t.kind === 'hours'
+    ? { name: t.name, kind: t.kind, tasks: t.tasks }
+    : { name: t.name, kind: t.kind, questions: t.questions, bands: t.bands, answers: ANSWERS };
+  return `<div class="tool rv" id="${id}" data-tool="${t.slug}">
+    ${head}
+    ${body}
+    <div class="tool-result" tabindex="-1"></div>
+    <p class="sr-only tool-live" aria-live="polite"></p>
+    <form class="tool-cap" hidden novalidate>
+      <p class="cap-h">Want a second opinion?</p>
+      <p class="cap-p">Send your result to Joel. He reads every one himself and replies with what he would fix first. Nothing is added to a mailing list.</p>
+      <div class="cap-fields">
+        <label for="${p}name">Your name</label>
+        <input type="text" id="${p}name" name="name" autocomplete="name" placeholder="Full name" required maxlength="120" aria-describedby="${p}name-err" />
+        <p class="cf-err" id="${p}name-err" hidden>Please add your name.</p>
+        <label for="${p}email">Your email</label>
+        <input type="email" id="${p}email" name="email" autocomplete="email" placeholder="you@yourbusiness.com" required maxlength="200" aria-describedby="${p}email-err" />
+        <p class="cf-err" id="${p}email-err" hidden>Please add an email address Joel can reply to.</p>
+        <label for="${p}org">Business or organization <span class="opt">(optional)</span></label>
+        <input type="text" id="${p}org" name="org" autocomplete="organization" placeholder="Name of your business" maxlength="160" />
+        <div class="cf-hp" aria-hidden="true"><label for="${p}hp">Leave this empty</label><input type="text" id="${p}hp" name="_honey" tabindex="-1" autocomplete="off" /></div>
+        <div class="cap-row"><button class="btn btn-gold" type="submit">Send my result to Joel</button><a class="btn btn-line on-dark" data-self href="mailto:">Email a copy to myself</a></div>
+        <p class="fine">Your result comes straight to our inbox by email, delivered by FormSubmit. Prefer to talk? ${book('Book a call', 'inline-link')}.</p>
+      </div>
+      <div class="cf-status" role="status" aria-live="polite" tabindex="-1"></div>
+    </form>
+    <noscript><p class="fine">This tool needs JavaScript to work out your result. You can also <a href="${L('contact/')}">send us a note</a> and we will talk it through.</p></noscript>
+    <script type="application/json" class="tool-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+  </div>`;
+}
+
+function toolCards(L) {
+  return `<ol class="svc-cards tool-cards">
+      ${TOOLS.map((t, i) => `<li class="rv" style="--d:${i % 2}">
+        <a class="svc-card tool-card" href="${L(`tools/${t.slug}/`)}" data-spot>
+          <span class="sc-top"><span class="sc-n">${esc(t.time)}</span><span class="pill">Free</span></span>
+          <span class="sc-name">${esc(t.name)}</span>
+          <span class="sc-desc">${esc(t.blurb)}</span>
+          <span class="sc-go">Start the ${t.kind === 'hours' ? 'estimate' : 'check'} <span class="sc-arrow" aria-hidden="true">${ARROW}</span></span>
+        </a>
+      </li>`).join('\n      ')}
+    </ol>`;
+}
+export { toolCards };
+
+export function toolsPage() {
+  const path = 'tools/';
+  const L = linker(path);
+  const body = `
+${hero(L, {
+    k: '<span>Free tools</span><span>No sign-up</span>',
+    title: lines(['Free tools.', '<em>Straight answers.</em>']),
+    lede: 'The questions we ask in a first conversation, turned into quick checks you can run yourself. Each one gives you a result on the page in a few minutes. If you want a second opinion, send it to us and Joel will reply personally.',
+    actions: `<a class="btn btn-gold btn-lg" href="#tools">Pick a tool</a>${book('Book a call', 'btn btn-line on-dark')}`,
+    aside: rings('hero-rings'),
+  })}
+<section class="sec" id="tools">
+  <div class="wrap">
+    ${sectionHead('01', 'The tools', 'Four checks, <em>one for each kind of problem.</em>', 'Free to use, no account, and your answers stay in your browser unless you choose to send them.')}
+    ${toolCards(L)}
+  </div>
+</section>`;
+  return {
+    path, body, tools: true,
+    title: 'Free tools for small businesses and nonprofits',
+    description: 'Free self-checks from Callou Consulting: an operations health check, a spreadsheet or system test, an hours back estimator for automation and AI, and a website check.',
+    crumbs: [['Home', ''], ['Free tools', path]],
+    pageType: 'CollectionPage',
+    schema: [{
+      '@type': 'ItemList', '@id': abs(path + '#list'), name: 'Free tools',
+      itemListElement: TOOLS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: abs(`tools/${t.slug}/`) })),
+    }],
+    next: [TOOLS[0].name, `tools/${TOOLS[0].slug}/`, 'Free tool 01'],
+  };
+}
+
+export function toolPage(t, i) {
+  const path = `tools/${t.slug}/`;
+  const L = linker(path);
+  const s = svc(t.service);
+  const nxt = TOOLS[i + 1];
+  const body = `
+${hero(L, {
+    k: `<span>Free tool</span><span>${esc(t.time)}</span>`,
+    title: lines([esc(t.hook[0]), `<em>${esc(t.hook[1])}</em>`]),
+    lede: esc(t.blurb),
+    actions: `<a class="btn btn-gold btn-lg" href="#tool">Start the ${t.kind === 'hours' ? 'estimate' : 'check'}</a>`,
+    aside: rings('hero-rings'),
+  })}
+<section class="sec tool-sec">
+  <div class="wrap">
+    ${toolBlock(L, t)}
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap split">
+    <div>${sectionHead('01', 'Where this comes from', `Part of our <em>${esc(s.short.toLowerCase())}</em> work.`)}</div>
+    <div class="prose rv">
+      <p class="lead">${esc(s.answer)}</p>
+      <p>A self-check can show you where to look. It cannot see the details of how your team actually works, and that is where the real fix usually is. That is what a first call is for.</p>
+      <div class="cta-row">${book('Book a call', 'btn btn-gold')}<a class="btn btn-line" href="${L(`services/${s.slug}/`)}">How we do it</a></div>
+    </div>
+  </div>
+</section>
+<section class="sec sec-tight">
+  <div class="wrap">
+    <p class="also-h rv">More free tools</p>
+    <ul class="also">${TOOLS.filter((o) => o !== t).map((o) => `<li class="rv"><a href="${L(`tools/${o.slug}/`)}"><span class="svc-n">Free</span>${esc(o.name)}${ARROW}</a></li>`).join('')}</ul>
+  </div>
+</section>`;
+  return {
+    path, body, tools: true,
+    title: t.title,
+    description: t.description,
+    crumbs: [['Home', ''], ['Free tools', 'tools/'], [t.short, path]],
+    schema: [{
+      '@type': 'WebApplication', '@id': abs(path + '#tool'), name: t.name, url: abs(path), description: t.description,
+      applicationCategory: 'BusinessApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript',
+      isAccessibleForFree: true, provider: { '@id': abs('#business') },
+    }],
+    next: nxt ? [nxt.name, `tools/${nxt.slug}/`, `Free tool 0${i + 2}`] : [s.short, `services/${s.slug}/`, 'The service behind it'],
+  };
 }

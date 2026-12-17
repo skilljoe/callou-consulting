@@ -268,6 +268,10 @@ body.menu-open{overflow:hidden}
 .sel-proof{margin:24px 0 28px;padding-top:20px;border-top:1px solid var(--char-line);font-size:15px!important}
 .sel-proof span{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-right:8px}
 .sel-proof a{display:inline-flex;align-items:center;gap:6px;color:var(--on-char);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)}
+.sel-tool{margin:22px 0 0;font-size:15px!important}
+.sel-tool span{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-right:8px}
+.sel-tool a{display:inline;color:var(--on-char);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)}
+.sel-tool .sel-time{font:400 14px var(--sans);letter-spacing:0;text-transform:none;color:var(--on-char-muted);margin:0 0 0 8px;white-space:nowrap}
 
 /* ---------- Connection map ---------- */
 .cmap{position:relative;display:grid;gap:44px}
@@ -727,6 +731,7 @@ dialog.sheet[open]{animation:sheetUp .5s var(--ease)}
 .svc-card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:radial-gradient(420px circle at var(--mx) var(--my), color-mix(in srgb, var(--gold) 16%, transparent), transparent 60%);transition:opacity .4s}
 .svc-card:hover{transform:translateY(-6px);border-color:color-mix(in srgb, var(--gold) 50%, var(--line));box-shadow:0 40px 80px -48px rgba(17,17,16,.35)}
 .svc-card:hover::before{opacity:1}
+.tool-card{min-height:clamp(260px,24vw,320px)}
 .sc-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .sc-n{font:600 14px var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
 .svc-card .pill{margin:0;transform:none}

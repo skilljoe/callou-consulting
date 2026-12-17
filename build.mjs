@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE, SERVICES, WORK, VENTURES, ARTICLES, TALKS } from './src/data.mjs';
 import { render, abs, esc } from './src/layout.mjs';
 import * as P from './src/pages.mjs';
+import { TOOLS } from './src/tools.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const out = (rel, html) => {
@@ -18,6 +19,8 @@ const pages = [
   P.home(),
   P.servicesPage(),
   ...SERVICES.map((s, i) => P.servicePage(s, i)),
+  P.toolsPage(),
+  ...TOOLS.map((t, i) => P.toolPage(t, i)),
   P.workPage(),
   ...[...WORK, ...VENTURES].map((w) => P.caseStudy(w)),
   P.aboutPage(),
@@ -73,6 +76,10 @@ ${SERVICES.map((s) => `- [${s.name}](${abs(`services/${s.slug}/`)}): ${s.answer}
 ## Work
 
 ${WORK.map((w) => `- [${w.name}](${abs(`work/${w.slug}/`)}): ${w.summary} Client: ${w.client}, ${w.where}. Services: ${w.services.map((s) => S(s).short).join(', ')}.`).join('\n')}
+
+## Free tools
+
+${TOOLS.map((t) => `- [${t.name}](${abs(`tools/${t.slug}/`)}): ${t.description}`).join('\n')}
 
 ## Ventures
 

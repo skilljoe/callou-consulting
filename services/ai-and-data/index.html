@@ -26,7 +26,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" />
-<link rel="stylesheet" href="../../assets/site.css?v=dcf6aefa1e" />
+<link rel="stylesheet" href="../../assets/site.css?v=4b069057b2" />
+<link rel="stylesheet" href="../../assets/tools.css?v=817f139ed0" />
 <script>document.documentElement.classList.replace('no-js','js')</script>
 <script type="application/ld+json">
 {
@@ -265,6 +266,7 @@
 </svg><span class="wm-text"><span class="wm-name">Callou</span><span class="wm-sub">Consulting</span></span><span class="sr-only">, home</span></a>
     <nav class="primary" aria-label="Main">
       <a href="../../services/" aria-current="page">Services</a>
+      <a href="../../tools/">Free tools</a>
       <a href="../../work/">Work</a>
       <a href="../../about/">About</a>
       <a href="../../speaking/">Speaking</a>
@@ -282,11 +284,12 @@
       <ol class="menu-list">
         <li><a href="../../"><span class="m-n">00</span>Home</a></li>
         <li><a href="../../services/" aria-current="page"><span class="m-n">01</span>Services</a></li>
-        <li><a href="../../work/"><span class="m-n">02</span>Work</a></li>
-        <li><a href="../../about/"><span class="m-n">03</span>About</a></li>
-        <li><a href="../../speaking/"><span class="m-n">04</span>Speaking</a></li>
-        <li><a href="../../insights/"><span class="m-n">05</span>Insights</a></li>
-        <li><a href="../../contact/"><span class="m-n">06</span>Contact</a></li>
+        <li><a href="../../tools/"><span class="m-n">02</span>Free tools</a></li>
+        <li><a href="../../work/"><span class="m-n">03</span>Work</a></li>
+        <li><a href="../../about/"><span class="m-n">04</span>About</a></li>
+        <li><a href="../../speaking/"><span class="m-n">05</span>Speaking</a></li>
+        <li><a href="../../insights/"><span class="m-n">06</span>Insights</a></li>
+        <li><a href="../../contact/"><span class="m-n">07</span>Contact</a></li>
       </ol>
     </nav>
     <div class="menu-side">
@@ -324,6 +327,88 @@
   <div class="wrap">
     <div class="sec-head rv"><p class="kicker"><span class="k-n">02</span><span class="k-l">Sound familiar?</span></p><h2 class="h2">Signs it is <em>time.</em></h2></div>
     <ul class="signs"><li class="rv" style="--d:0"><span class="sign-n">01</span><p>Your team spends hours on summaries, follow ups and copy and paste.</p></li><li class="rv" style="--d:1"><span class="sign-n">02</span><p>Every report starts with someone rebuilding the numbers by hand.</p></li><li class="rv" style="--d:0"><span class="sign-n">03</span><p>Nobody fully trusts the figures, so decisions wait.</p></li><li class="rv" style="--d:1"><span class="sign-n">04</span><p>You are curious about AI and wary of the hype.</p></li></ul>
+    <div class="tool-intro rv"><p class="also-h">Not sure? Check where you stand</p></div><div class="tool rv" id="tool" data-tool="hours-back">
+    <div class="tool-head">
+      <p class="tool-k"><span>Free tool</span><span>About 2 minutes · 6 kinds of task</span></p>
+      <h3 class="tool-h">How many hours does <em>busywork take each year?</em></h3>
+      <p class="tool-blurb">Put rough numbers on the repetitive work your team does every week. See the hours it adds up to over a year, and which tasks are the best fit for automation and AI.</p>
+    </div>
+    <form class="tool-body hours" novalidate>
+      <p class="hours-how">For each task, a rough guess is fine. Leave a row empty if it does not apply.</p>
+      <ol class="hours-rows">
+        <li class="hr"><fieldset>
+          <legend><span class="tq-n">01</span>Copying information between tools or spreadsheets</legend>
+          <div class="hr-ins">
+            <label><span>Minutes each</span><input type="number" inputmode="numeric" min="0" max="600" step="1" name="m0" placeholder="0" /></label>
+            <label><span>Times a week</span><input type="number" inputmode="numeric" min="0" max="500" step="1" name="f0" placeholder="0" /></label>
+            <label><span>People</span><input type="number" inputmode="numeric" min="0" max="200" step="1" name="p0" placeholder="1" /></label>
+          </div>
+        </fieldset></li>
+        <li class="hr"><fieldset>
+          <legend><span class="tq-n">02</span>Writing up notes, summaries or reports</legend>
+          <div class="hr-ins">
+            <label><span>Minutes each</span><input type="number" inputmode="numeric" min="0" max="600" step="1" name="m1" placeholder="0" /></label>
+            <label><span>Times a week</span><input type="number" inputmode="numeric" min="0" max="500" step="1" name="f1" placeholder="0" /></label>
+            <label><span>People</span><input type="number" inputmode="numeric" min="0" max="200" step="1" name="p1" placeholder="1" /></label>
+          </div>
+        </fieldset></li>
+        <li class="hr"><fieldset>
+          <legend><span class="tq-n">03</span>Answering the same customer questions</legend>
+          <div class="hr-ins">
+            <label><span>Minutes each</span><input type="number" inputmode="numeric" min="0" max="600" step="1" name="m2" placeholder="0" /></label>
+            <label><span>Times a week</span><input type="number" inputmode="numeric" min="0" max="500" step="1" name="f2" placeholder="0" /></label>
+            <label><span>People</span><input type="number" inputmode="numeric" min="0" max="200" step="1" name="p2" placeholder="1" /></label>
+          </div>
+        </fieldset></li>
+        <li class="hr"><fieldset>
+          <legend><span class="tq-n">04</span>Sending reminders, follow-ups and confirmations</legend>
+          <div class="hr-ins">
+            <label><span>Minutes each</span><input type="number" inputmode="numeric" min="0" max="600" step="1" name="m3" placeholder="0" /></label>
+            <label><span>Times a week</span><input type="number" inputmode="numeric" min="0" max="500" step="1" name="f3" placeholder="0" /></label>
+            <label><span>People</span><input type="number" inputmode="numeric" min="0" max="200" step="1" name="p3" placeholder="1" /></label>
+          </div>
+        </fieldset></li>
+        <li class="hr"><fieldset>
+          <legend><span class="tq-n">05</span>Building the weekly or monthly numbers</legend>
+          <div class="hr-ins">
+            <label><span>Minutes each</span><input type="number" inputmode="numeric" min="0" max="600" step="1" name="m4" placeholder="0" /></label>
+            <label><span>Times a week</span><input type="number" inputmode="numeric" min="0" max="500" step="1" name="f4" placeholder="0" /></label>
+            <label><span>People</span><input type="number" inputmode="numeric" min="0" max="200" step="1" name="p4" placeholder="1" /></label>
+          </div>
+        </fieldset></li>
+        <li class="hr"><fieldset>
+          <legend><span class="tq-n">06</span>Sorting and routing incoming requests or emails</legend>
+          <div class="hr-ins">
+            <label><span>Minutes each</span><input type="number" inputmode="numeric" min="0" max="600" step="1" name="m5" placeholder="0" /></label>
+            <label><span>Times a week</span><input type="number" inputmode="numeric" min="0" max="500" step="1" name="f5" placeholder="0" /></label>
+            <label><span>People</span><input type="number" inputmode="numeric" min="0" max="200" step="1" name="p5" placeholder="1" /></label>
+          </div>
+        </fieldset></li>
+      </ol>
+    </form>
+    <div class="tool-result" tabindex="-1"></div>
+    <p class="sr-only tool-live" aria-live="polite"></p>
+    <form class="tool-cap" hidden novalidate>
+      <p class="cap-h">Want a second opinion?</p>
+      <p class="cap-p">Send your result to Joel. He reads every one himself and replies with what he would fix first. Nothing is added to a mailing list.</p>
+      <div class="cap-fields">
+        <label for="hours-back-name">Your name</label>
+        <input type="text" id="hours-back-name" name="name" autocomplete="name" placeholder="Full name" required maxlength="120" aria-describedby="hours-back-name-err" />
+        <p class="cf-err" id="hours-back-name-err" hidden>Please add your name.</p>
+        <label for="hours-back-email">Your email</label>
+        <input type="email" id="hours-back-email" name="email" autocomplete="email" placeholder="you@yourbusiness.com" required maxlength="200" aria-describedby="hours-back-email-err" />
+        <p class="cf-err" id="hours-back-email-err" hidden>Please add an email address Joel can reply to.</p>
+        <label for="hours-back-org">Business or organization <span class="opt">(optional)</span></label>
+        <input type="text" id="hours-back-org" name="org" autocomplete="organization" placeholder="Name of your business" maxlength="160" />
+        <div class="cf-hp" aria-hidden="true"><label for="hours-back-hp">Leave this empty</label><input type="text" id="hours-back-hp" name="_honey" tabindex="-1" autocomplete="off" /></div>
+        <div class="cap-row"><button class="btn btn-gold" type="submit">Send my result to Joel</button><a class="btn btn-line on-dark" data-self href="mailto:">Email a copy to myself</a></div>
+        <p class="fine">Your result comes straight to our inbox by email, delivered by FormSubmit. Prefer to talk? <a class="inline-link" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call<span class="sr-only"> (opens Calendly in a new tab)</span></a>.</p>
+      </div>
+      <div class="cf-status" role="status" aria-live="polite" tabindex="-1"></div>
+    </form>
+    <noscript><p class="fine">This tool needs JavaScript to work out your result. You can also <a href="../../contact/">send us a note</a> and we will talk it through.</p></noscript>
+    <script type="application/json" class="tool-data">{"name":"Hours back estimator","kind":"hours","tasks":[["Copying information between tools or spreadsheets","Connect the tools so the information moves on its own."],["Writing up notes, summaries or reports","AI drafts from your own records, and a person checks and sends."],["Answering the same customer questions","A clear help page, plus an assistant that answers from your own replies."],["Sending reminders, follow-ups and confirmations","Automatic reminders and follow-ups, sent on schedule."],["Building the weekly or monthly numbers","A live dashboard that updates itself."],["Sorting and routing incoming requests or emails","Forms and simple rules that send each request to the right person."]]}</script>
+  </div>
   </div>
 </section>
 <section class="sec sec-dark">
@@ -431,6 +516,7 @@
         <ul>
           <li><a href="../../about/">About Joel</a></li>
           <li><a href="../../speaking/">Speaking</a></li>
+          <li><a href="../../tools/">Free tools</a></li>
           <li><a href="../../insights/">Insights</a></li>
           <li><a href="../../contact/">Contact</a></li>
           <li><a href="../../contact/#faq">Questions</a></li>
@@ -466,7 +552,8 @@
   </div>
 </dialog>
 
-<script>window.SITE={"bookingUrl":"https://calendly.com/joecallou","email":"joecallou@gmail.com"}</script>
+<script>window.SITE={"bookingUrl":"https://calendly.com/joecallou","email":"joecallou@gmail.com","formEndpoint":"https://formsubmit.co/ajax/joecallou@gmail.com"}</script>
 <script src="../../assets/site.js?v=8eb4b049b2" defer></script>
+<script src="../../assets/tools.js?v=24ca1b7fbf" defer></script>
 </body>
 </html>
