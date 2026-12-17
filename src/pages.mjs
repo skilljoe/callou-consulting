@@ -153,7 +153,8 @@ export function home() {
   // Proof strip: real clients, stages and programs. Each logo is the organization's own file, downloaded
   // from its own site (Dec 2026), never redrawn: YRDSB www2.yrdsb.ca, NACCA nacca.ca, Osgoode www.osgoode.yorku.ca,
   // Obsidi obsidi.com, SkillHat skillhat.ca, Jays Care from its page on mlb.com (jayscare.com redirects there).
-  // Grenade Grade Herb House (cut from the client's own artwork) and Touch of Class Soccer: files Joey supplied. The rest stay as text until an official logo can be fetched.
+  // Grenade Grade Herb House (cut from the client's own artwork) and Touch of Class Soccer and League of Innovators (white-on-dark
+  // image turned into black ink on transparent): files Joey supplied. The rest stay as text until an official logo can be fetched.
   // h is the display height in px, set per logo so the marks read at a similar weight.
   const names = [
     { name: 'Re-Build Me Inc.' },
@@ -161,7 +162,7 @@ export function home() {
     { name: 'Jays Care Foundation', alt: 'Jays Care Foundation', logo: 'orgs/jays-care.jpg', w: 207, h: 83, dh: 62, cls: 'is-flat' },
     { name: 'YRDSB', alt: 'York Region District School Board', logo: 'orgs/yrdsb.svg', w: 170, h: 88, dh: 54 },
     { name: 'NACCA', alt: 'National Aboriginal Capital Corporations Association', logo: 'orgs/nacca.svg', w: 235, h: 50, dh: 38 },
-    { name: 'League of Innovators' },
+    { name: 'League of Innovators', alt: 'League of Innovators', logo: 'orgs/league-of-innovators.webp', w: 690, h: 129, dh: 38 },
     { name: 'Osgoode IP Innovation Clinic', alt: 'Osgoode Hall Law School, IP Innovation Clinic', logo: 'orgs/osgoode.svg', w: 126, h: 34, dh: 40 },
     { name: 'Obsidi by BPTN', alt: 'Obsidi by BPTN', logo: 'orgs/obsidi.png', w: 800, h: 153, dh: 30, cls: 'is-white' },
     { name: 'Skillhat', alt: 'SkillHat', logo: 'orgs/skillhat.png', w: 184, h: 33, dh: 30 },
