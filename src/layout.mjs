@@ -192,9 +192,8 @@ ${robots}
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Callou Consulting, Toronto" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" />
+<link rel="preload" href="${L('assets/fonts/dm-sans-latin-opsz-normal.woff2')}" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="${L('assets/fonts/dm-serif-display-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="${L('assets/site.css')}?v=${VER.css}" />${page.tools ? `\n<link rel="stylesheet" href="${L('assets/tools.css')}?v=${VER.tcss}" />` : ''}
 <script>document.documentElement.classList.replace('no-js','js')</script>
 <script type="application/ld+json">

@@ -3,6 +3,15 @@
    Motion is there to show how things connect and arrive, never to decorate: it runs on
    transform and opacity only. With prefers-reduced-motion, movement stops and only fades remain. */
 
+/* Fonts are self-hosted (SIL Open Font License, see fonts/OFL.txt): no third-party request blocks the first paint. */
+@font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dm-serif-display-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Serif Display';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/dm-serif-display-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url(fonts/dm-sans-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dm-serif-display-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'DM Serif Display';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/dm-serif-display-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url(fonts/dm-sans-latin-ext-opsz-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+
 :root{
   --paper:#f7f6f2; --paper-2:#efede6; --card:#ffffff;
   --ink:#111110; --muted:#5e5b55; --line:#e3e0d8;
@@ -59,7 +68,7 @@ main:focus{outline:none}
 .kicker .k-l{order:-1;display:inline-flex;align-items:center;gap:10px;color:var(--ink)}
 .kicker .k-l::before,.hero-k>span:first-child::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb, var(--gold) 20%, transparent)}
 .hero-k>span:first-child{display:inline-flex;align-items:center;gap:10px}
-.k-n{color:var(--muted);font-variant-numeric:tabular-nums;opacity:.8}
+.k-n{color:var(--muted);font-variant-numeric:tabular-nums}
 .k-n::before{content:"/ "}
 .sec-dark .kicker .k-l,.hero .hero-k{color:var(--on-char)}
 .sec-dark .k-n,.hero .hero-k span+span{color:var(--on-char-muted)}
@@ -67,7 +76,7 @@ main:focus{outline:none}
 
 /* ---------- Header ---------- */
 header.site{position:fixed;left:0;right:0;top:0;z-index:80;height:var(--header-h);color:var(--on-char);background:transparent;border-bottom:1px solid transparent;transition:background .5s var(--ease),border-color .5s var(--ease),transform .55s var(--ease-out),height .4s var(--ease);view-transition-name:site-header}
-header.site.is-scrolled{background:color-mix(in srgb, var(--char) 78%, transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom-color:var(--char-line)}
+header.site.is-scrolled{background:color-mix(in srgb, var(--char) 92%, transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom-color:var(--char-line)}
 header.site.is-hidden{transform:translateY(-100%)}
 body.menu-open header.site{transform:none;background:var(--char)}
 .no-js header.site,.no-js header.site.is-scrolled{background:var(--char)}
