@@ -10,6 +10,20 @@ const isVenture = (w) => VENTURES.includes(w);
 const ideasFor = (pred) => published().filter(pred);
 const ideasBlock = (L, ideas) => ideas.length ? `<div class="ideas rv"><p class="ideas-h">From the notebook</p><ul>${ideas.map((a) => `<li><a href="${L(`insights/${a.slug}/`)}"><span>${esc(a.topic)}</span>${esc(a.title)}</a></li>`).join('')}</ul></div>` : '';
 
+// The build's own logo, taken from its source repo. Marks are square tiles; a wordmark replaces the name.
+const brandLogo = (L, w, cls = '') => {
+  if (!w.logo) return '';
+  const g = w.logo;
+  const src = L(`assets/logos/${g.src}`);
+  const set = g.word ? ` srcset="${L(`assets/logos/${g.src.replace('-640', '-320')}`)} 320w, ${src} 640w" sizes="200px"` : '';
+  return `<img class="brand-logo${g.word ? ' is-word' : ''}${cls ? ` ${cls}` : ''}" src="${src}"${set} width="${g.w}" height="${g.h}" alt="${esc(g.alt)}" loading="lazy" decoding="async" />`;
+};
+
+// A name with its logo: a wordmark stands in for the name, a mark sits beside it.
+const brandTitle = (L, w) => w.logo?.word
+  ? `${brandLogo(L, { ...w, logo: { ...w.logo, alt: '' } })}<span class="sr-only">${esc(w.name)}</span>`
+  : `${brandLogo(L, { ...w, logo: w.logo && { ...w.logo, alt: '' } })}<span>${esc(w.name)}</span>`;
+
 // ---------- Shared components ----------
 function hero(L, { k, title, lede, actions = '', aside = '', cls = '' }) {
   return `<section class="hero ${cls}">
@@ -47,7 +61,7 @@ function workCard(L, w, i = 0) {
     <div class="wc-cover${w.shot ? ' has-shot' : ''}">${cover(w, { L })}</div>
     <div class="wc-body">
       <p class="wc-meta"><span>${esc(w.client)}</span><span>${esc(w.where)}</span></p>
-      <h3 class="wc-title">${esc(w.name)}</h3>
+      <h3 class="wc-title">${brandTitle(L, w)}</h3>
       <p class="wc-sum">${esc(w.summary)}</p>
       <span class="wc-more">${isVenture(w) ? 'Read the story' : 'Read the case study'} ${ARROW}</span>
     </div>
@@ -150,7 +164,7 @@ export function home() {
 <section class="hero hero-home">
   <div class="hero-tex" aria-hidden="true"></div>
   <div class="wrap hh-grid">
-    <p class="hero-k hh-k"><span>Callou Consulting</span><span>Toronto</span><span>Founded by Joel Callou</span></p>
+    <p class="hero-k hh-k"><span>Callou Consulting</span><span>Toronto</span></p>
     <h1 class="hero-h hh-h"><span class="line">We fix how the</span> <span class="line">business runs.</span> <span class="line"><em>Then we build</em></span> <span class="line"><em><span class="swap" data-swap>${['the software.', 'the AI tools.', 'the website.', 'what it needs.'].map((t, i, a) => `<span${i === a.length - 1 ? ' class="on"' : ' aria-hidden="true"'}>${t}</span>`).join('')}</span></em></span></h1>
     <div class="hh-side">
       <a class="founder" href="${L('about/')}"><img src="${L('assets/joel-callou-thumb.jpg')}" alt="" width="56" height="56" /><span><strong>Hi, I’m Joel.</strong> Law, sales, growth, systems analysis and an AI startup. Now all of it works for you.</span></a>
@@ -228,7 +242,7 @@ export function home() {
         <a class="stack-card" href="${L(`work/${w.slug}/`)}">
           <span class="stk-body">
             <span class="stk-meta"><span>${esc(w.client)}</span><span>${esc(w.where)}</span></span>
-            <span class="stk-title">${esc(w.name)}</span>
+            <span class="stk-title">${brandTitle(L, w)}</span>
             <span class="stk-sum">${esc(w.summary)}</span>
             <span class="stk-tags">${w.services.map((x) => `<span>${esc(svc(x).short)}</span>`).join('')}</span>
             <span class="stk-more">Read the case study <span class="sc-arrow" aria-hidden="true">${ARROW}</span></span>
@@ -239,7 +253,7 @@ export function home() {
     </ol>
     <div class="ventures dark rv">
       <p class="ideas-h">Also building</p>
-      <ul>${VENTURES.map((v) => `<li><a href="${L(`work/${v.slug}/`)}"><span>${esc(v.kind)} · ${esc(v.when)}</span><strong>${esc(v.name)}</strong> ${esc(v.summary)}</a></li>`).join('')}</ul>
+      <ul>${VENTURES.map((v) => `<li><a href="${L(`work/${v.slug}/`)}"><span>${esc(v.kind)} · ${esc(v.when)}</span><strong>${brandTitle(L, v)}</strong> ${esc(v.summary)}</a></li>`).join('')}</ul>
     </div>
     <p class="more-link rv"><a href="${L('work/')}">All work, and how each one connects ${ARROW}</a></p>
   </div>
@@ -428,7 +442,7 @@ function workRows(L, list, label) {
         <a class="wl-row" href="${L(`work/${w.slug}/`)}">
           <span class="wl-n">0${i + 1}</span>
           <span class="wl-cover">${cover(w, { label: false, L, sizes: '(min-width: 601px) 280px, 1px' })}</span>
-          <span class="wl-main"><span class="wl-name">${esc(w.name)}</span><span class="wl-sum">${esc(w.summary)}</span></span>
+          <span class="wl-main"><span class="wl-name">${brandTitle(L, w)}</span><span class="wl-sum">${esc(w.summary)}</span></span>
           <span class="wl-meta"><span>${esc(w.kind)}</span><span>${esc(label(w))}</span></span>
           <span class="wl-go" aria-hidden="true">${ARROW}</span>
         </a>
@@ -514,6 +528,7 @@ ${hero(L, {
 <section class="sec">
   <div class="wrap case-grid">
     <aside class="facts rv" aria-label="${venture ? 'Venture' : 'Project'} facts">
+      ${w.logo ? `<p class="facts-logo">${brandLogo(L, w)}</p>` : ''}
       <dl>
         <div><dt>${venture ? 'Role' : 'Client'}</dt><dd>${esc(w.client)}</dd></div>
         <div><dt>When</dt><dd>${esc(w.when)}</dd></div>

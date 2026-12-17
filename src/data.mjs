@@ -122,7 +122,7 @@ export const SERVICES = [
     faq: [
       ['How does AI fit in?', 'AI should hand time back, not take people out. We use it for the busywork, such as summaries, follow ups and finding the right number, so your people keep the judgment.'],
       ['Is AI a good idea for a small nonprofit?', 'It can be, if it starts with the boring work and keeps people in charge of decisions about people. That is where we start.'],
-      ['Where does your AI and data experience come from?', 'Senior business analysis at Skillhat, where AI and data were part of the work, and building OpenPinna, the public safety AI startup founded by Joel Callou, who leads Callou Consulting.'],
+      ['Where does your AI and data experience come from?', 'Senior business analysis at Skillhat, where AI and data were part of the work, and building OpenPinna, our founder\u2019s public safety AI startup.'],
     ],
   },
   {
@@ -186,6 +186,7 @@ export const WORK = [
   },
   {
     slug: 'quickpos',
+  logo: { src: 'quickpos.svg', w: 64, h: 64, alt: 'QuickPOS logo' },
     shot: 'the QuickPOS home page',
     name: 'QuickPOS',
     client: 'Grenade Grade Herb House',
@@ -208,6 +209,7 @@ export const WORK = [
   },
   {
     slug: 'spanvo',
+  logo: { src: 'spanvo.svg', w: 32, h: 32, alt: 'Spanvo logo' },
     shot: 'the Spanvo home page',
     name: 'Spanvo',
     client: 'A Callou Consulting product',
@@ -230,6 +232,7 @@ export const WORK = [
   },
   {
     slug: 'cara-burke',
+  logo: { src: 'cara-burke.svg', w: 128, h: 128, alt: 'Cara Burke brand mark' },
     shot: 'Cara Burke\u2019s home page',
     name: 'Cara Burke',
     client: 'Cara Burke',
@@ -256,6 +259,7 @@ export const WORK = [
 export const VENTURES = [
   {
     slug: 'openpinna',
+  logo: { src: 'openpinna-640.webp', w: 640, h: 97, word: true, alt: 'OpenPinna' },
     shot: 'the OpenPinna home page',
     name: 'OpenPinna',
     client: 'Founder',
