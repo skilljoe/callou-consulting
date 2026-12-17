@@ -59,7 +59,7 @@
 .has-result .tool-result{animation:resIn .7s var(--ease-out) both}
 @keyframes resIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .res-top{padding:clamp(22px,3vw,32px);border:1px solid color-mix(in srgb, var(--gold) 45%, transparent);border-radius:22px;background:rgba(255,255,255,.03)}
-.res-k{margin:0 0 10px;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.res-k{margin:0 0 10px;font:600 13px var(--sans);letter-spacing:.01em;color:var(--gold)}
 .res-score{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 6px}
 .res-num{font:400 clamp(64px,8vw,104px)/.9 var(--serif);letter-spacing:-.04em;color:var(--on-char);font-variant-numeric:tabular-nums}
 .res-of{font:600 15px var(--sans);color:var(--on-char-muted)}
@@ -73,7 +73,7 @@
 .res-fixes li{counter-increment:fx;position:relative;padding:18px 20px 18px 58px;border:1px solid var(--char-line);border-radius:18px}
 .res-fixes li::before{content:counter(fx);position:absolute;left:18px;top:17px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--on-gold);font:700 13px var(--sans)}
 .rf-q{margin:0 0 6px;font-weight:600;color:var(--on-char);font-size:16px}
-.rf-a{display:inline-block;margin-left:6px;font:600 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.rf-a{display:inline-block;margin-left:6px;font:600 13px var(--sans);letter-spacing:.01em;color:var(--gold)}
 .rf-fix{margin:0;color:var(--on-char-muted);font-size:15.5px}
 .res-note{margin:14px 0 0;color:var(--on-char-muted);font-size:14px}
 .res-again{margin:0}
@@ -83,7 +83,7 @@
 .cap-h{font:400 clamp(28px,2.8vw,38px)/1.1 var(--serif);letter-spacing:-.02em;margin:0}
 .cap-p{margin:0 0 4px;color:var(--on-char-muted);font-size:16px;max-width:34em}
 .cap-fields{display:grid;gap:8px}
-.tool-cap label{font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--on-char-muted);margin-top:10px}
+.tool-cap label{font:600 13px var(--sans);letter-spacing:.01em;color:var(--on-char-muted);margin-top:10px}
 .tool-cap .opt{text-transform:none;letter-spacing:0;font-weight:400}
 .tool-cap input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(243,236,223,.25);color:var(--on-char);font:400 18px/1.4 var(--sans);padding:12px 0;border-radius:0;transition:border-color .3s}
 .tool-cap input:focus{outline:none;border-bottom-color:var(--gold)}

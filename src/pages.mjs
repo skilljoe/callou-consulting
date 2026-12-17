@@ -189,11 +189,10 @@ export function home() {
 <section class="hero hero-home">
   <div class="hero-tex" aria-hidden="true"></div>
   <div class="wrap hh-grid">
-    <p class="hero-k hh-k"><span>Callou Consulting</span><span>Toronto</span></p>
+    <p class="hero-k hh-k"><span>Callou Consulting</span><span>Toronto, Canada</span><span>Kingston, Jamaica</span></p>
     <h1 class="hero-h hh-h"><span class="line">We fix how the</span> <span class="line">business runs.</span> <span class="line"><em>Then we build</em></span> <span class="line"><em><span class="swap" data-swap>${['the software.', 'the AI tools.', 'the website.', 'what it needs.'].map((t, i, a) => `<span${i === a.length - 1 ? ' class="on"' : ' aria-hidden="true"'}>${t}</span>`).join('')}</span></em></span></h1>
     <div class="hh-side">
-      <a class="founder" href="${L('about/')}"><img src="${L('assets/joel-callou-thumb.jpg')}" alt="" width="56" height="56" /><span><strong>Hi, I’m Joel.</strong> Law, sales, growth, systems analysis and an AI startup. Now all of it works for you.</span></a>
-      <p class="hero-lede">Your business has outgrown the spreadsheet, the group chat and the one person who remembers everything. We come in, find where the work breaks, fix it, then build the software, AI and website that keep it fixed. One partner, start to finish.</p>
+      <p class="hero-lede">Your business has outgrown the spreadsheet and the group chat. We find where the work breaks, fix it, then build what keeps it fixed. One partner, start to finish.</p>
       <div class="cta-row">${book(`Book a call ${ARROW}`, 'btn btn-gold btn-lg')}<a class="btn btn-line on-dark btn-lg" href="${L('work/')}">See the work</a></div>
     </div>
   </div>
