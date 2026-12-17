@@ -151,8 +151,32 @@ export function home() {
 
   // The showreel: real screenshots of live builds, cycling in one browser frame.
   const reel = ALL_WORK.filter((w) => w.shot);
-  // Proof strip: names of real clients, stages and programs. Text, not logos, so nothing is borrowed.
-  const names = ['Re-Build Me Inc.', 'Grenade Grade Herb House', 'Jays Care Foundation', 'YRDSB', 'NACCA', 'League of Innovators', 'Osgoode IP Innovation Clinic', 'Obsidi by BPTN', 'Skillhat', 'Touch of Class Soccer', 'Cara Burke'];
+  // Proof strip: real clients, stages and programs. Each logo is the organization's own file, downloaded
+  // from its own site (Dec 2026), never redrawn: YRDSB www2.yrdsb.ca, NACCA nacca.ca, Osgoode www.osgoode.yorku.ca,
+  // Obsidi obsidi.com, SkillHat skillhat.ca, Jays Care from its page on mlb.com (jayscare.com redirects there).
+  // Grenade Grade Herb House (cut from the client's own artwork) and Touch of Class Soccer and League of Innovators (white-on-dark
+  // image turned into black ink on transparent): files Joey supplied. The rest stay as text until an official logo can be fetched.
+  // h is the display height in px, set per logo so the marks read at a similar weight.
+  const names = [
+    { name: 'Re-Build Me Inc.' },
+    { name: 'Grenade Grade Herb House', alt: 'Grenade Grade Herb House', logo: 'orgs/grenade-grade.webp', w: 520, h: 175, dh: 50 },
+    { name: 'Jays Care Foundation', alt: 'Jays Care Foundation', logo: 'orgs/jays-care.jpg', w: 207, h: 83, dh: 62, cls: 'is-flat' },
+    { name: 'YRDSB', alt: 'York Region District School Board', logo: 'orgs/yrdsb.svg', w: 170, h: 88, dh: 54 },
+    { name: 'NACCA', alt: 'National Aboriginal Capital Corporations Association', logo: 'orgs/nacca.svg', w: 235, h: 50, dh: 38 },
+    { name: 'League of Innovators', alt: 'League of Innovators', logo: 'orgs/league-of-innovators.webp', w: 690, h: 129, dh: 38 },
+    { name: 'Osgoode IP Innovation Clinic', alt: 'Osgoode Hall Law School, IP Innovation Clinic', logo: 'orgs/osgoode.svg', w: 126, h: 34, dh: 40 },
+    { name: 'Obsidi by BPTN', alt: 'Obsidi by BPTN', logo: 'orgs/obsidi.png', w: 800, h: 153, dh: 30, cls: 'is-white' },
+    { name: 'Skillhat', alt: 'SkillHat', logo: 'orgs/skillhat.png', w: 184, h: 33, dh: 30 },
+    { name: 'Touch of Class Soccer', alt: 'Touch of Class Soccer', logo: 'orgs/touch-of-class.webp', w: 335, h: 400, dh: 76, cls: 'is-flat' },
+    { name: 'Cara Burke', logo: 'cara-burke.svg', w: 128, h: 128, dh: 40, mark: true },
+  ];
+  const proofItem = (n, i) => {
+    if (!n.logo) return `<li class="${i % 2 ? 'mq-sans' : 'mq-serif'}">${esc(n.name)}</li>`;
+    const img = `<img src="${L(`assets/logos/${n.logo}`)}" width="${n.w}" height="${n.h}" style="--h:${n.dh}px" alt="${n.mark ? '' : esc(n.alt)}" loading="lazy" decoding="async"${n.cls ? ` class="${n.cls}"` : ''} />`;
+    return n.mark
+      ? `<li class="mq-logo mq-mark mq-serif">${img}<span>${esc(n.name)}</span></li>`
+      : `<li class="mq-logo" title="${esc(n.alt)}">${img}</li>`;
+  };
   const stats = [
     ['4', '', 'Client and product builds shipped in 2026'],
     ['700', '', 'Youth staff in the room at one Jays Care summit'],
@@ -193,8 +217,8 @@ export function home() {
 <section class="proof" aria-label="Clients, stages and programs">
   <p class="proof-h wrap">Clients, stages and programs</p>
   <div class="marquee" data-marquee>
-    <ul class="mq-track">${names.map((n, i) => `<li class="${i % 2 ? 'mq-sans' : 'mq-serif'}">${esc(n)}</li>`).join('')}</ul>
-    <ul class="mq-track" aria-hidden="true">${names.map((n, i) => `<li class="${i % 2 ? 'mq-sans' : 'mq-serif'}">${esc(n)}</li>`).join('')}</ul>
+    <ul class="mq-track">${names.map(proofItem).join('')}</ul>
+    <ul class="mq-track" aria-hidden="true">${names.map(proofItem).join('')}</ul>
   </div>
 </section>
 
