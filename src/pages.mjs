@@ -1000,7 +1000,7 @@ export function toolBlock(L, t, { id = 'tool' } = {}) {
   const p = `${t.slug}-`;
   const head = `<div class="tool-head">
       <p class="tool-k"><span>Free tool</span><span>${esc(t.time)} · ${esc(t.count)}</span></p>
-      <h3 class="tool-h">${esc(t.hook[0])} <em>${esc(t.hook[1])}</em></h3>
+      <h2 class="tool-h">${esc(t.hook[0])} <em>${esc(t.hook[1])}</em></h2>
       <p class="tool-blurb">${esc(t.blurb)}</p>
     </div>`;
   const body = t.kind === 'hours'
