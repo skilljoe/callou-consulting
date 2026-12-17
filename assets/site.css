@@ -691,6 +691,13 @@ dialog.sheet[open]{animation:sheetUp .5s var(--ease)}
 .mq-track li:hover{color:var(--ink)}
 .mq-serif{font:400 clamp(26px,2.8vw,38px)/1 var(--serif);letter-spacing:-.02em}
 .mq-sans{font:700 clamp(18px,1.8vw,24px)/1 var(--sans);letter-spacing:-.01em;text-transform:uppercase}
+.mq-logo{display:flex;align-items:center;gap:12px}
+.mq-logo img{display:block;width:auto;height:calc(var(--h) * .8);filter:grayscale(1);opacity:.62;transition:filter .3s,opacity .3s}
+.mq-logo img.is-white{filter:brightness(0);opacity:.55}
+.mq-logo:hover img{filter:none;opacity:1}
+.mq-logo:hover img.is-white{filter:brightness(0);opacity:.9}
+.mq-mark img{border-radius:22%}
+@media (min-width:900px){ .mq-logo img{height:var(--h)} }
 @media (prefers-reduced-motion:no-preference){
   .marquee{animation:mq 48s linear infinite}
   .marquee:hover{animation-play-state:paused}
