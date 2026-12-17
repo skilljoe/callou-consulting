@@ -694,6 +694,7 @@ dialog.sheet[open]{animation:sheetUp .5s var(--ease)}
 .mq-logo{display:flex;align-items:center;gap:12px}
 .mq-logo img{display:block;width:auto;height:calc(var(--h) * .8);filter:grayscale(1);opacity:.62;transition:filter .3s,opacity .3s}
 .mq-logo img.is-white{filter:brightness(0);opacity:.55}
+.mq-logo img.is-flat{mix-blend-mode:multiply}
 .mq-logo:hover img{filter:none;opacity:1}
 .mq-logo:hover img.is-white{filter:brightness(0);opacity:.9}
 .mq-mark img{border-radius:22%}

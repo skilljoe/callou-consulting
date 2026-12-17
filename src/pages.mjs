@@ -152,12 +152,12 @@ export function home() {
   const reel = ALL_WORK.filter((w) => w.shot);
   // Proof strip: real clients, stages and programs. Each logo is the organization's own file, downloaded
   // from its own site (Dec 2026), never redrawn: YRDSB www2.yrdsb.ca, NACCA nacca.ca, Osgoode www.osgoode.yorku.ca,
-  // Obsidi obsidi.com, SkillHat skillhat.ca. The rest stay as text until an official logo can be fetched.
+  // Obsidi obsidi.com, SkillHat skillhat.ca, Jays Care from its page on mlb.com (jayscare.com redirects there). The rest stay as text until an official logo can be fetched.
   // h is the display height in px, set per logo so the marks read at a similar weight.
   const names = [
     { name: 'Re-Build Me Inc.' },
     { name: 'Grenade Grade Herb House' },
-    { name: 'Jays Care Foundation' },
+    { name: 'Jays Care Foundation', alt: 'Jays Care Foundation', logo: 'orgs/jays-care.jpg', w: 207, h: 83, dh: 62, cls: 'is-flat' },
     { name: 'YRDSB', alt: 'York Region District School Board', logo: 'orgs/yrdsb.svg', w: 170, h: 88, dh: 54 },
     { name: 'NACCA', alt: 'National Aboriginal Capital Corporations Association', logo: 'orgs/nacca.svg', w: 235, h: 50, dh: 38 },
     { name: 'League of Innovators' },
