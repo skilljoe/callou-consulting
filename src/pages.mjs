@@ -40,6 +40,7 @@ function hero(L, { k, title, lede, actions = '', aside = '', cls = '' }) {
 </section>`;
 }
 
+const PRIVACY_UPDATED = '2026-12-17';
 const lines = (arr) => arr.map((t, i) => `<span class="line"><span style="--i:${i}">${t}</span></span>`).join(' ');
 
 function rings(cls = '') {
@@ -324,7 +325,7 @@ export function home() {
 `;
   return {
     path, body, bodyClass: 'page-home',
-    title: 'Callou Consulting · Joel Callou · Business consulting, software and AI in Toronto',
+    title: 'Callou Consulting · Consulting, software and AI in Toronto',
     ogTitle: 'Callou Consulting · We fix how the business runs, then build what it needs',
     description: 'Joel Callou helps GTA small businesses and nonprofits fix how the work runs, then builds what it needs: custom software, AI and data, and websites.',
     schema: [businessNode(), personNode(true), websiteNode(), faqNode(path, FAQ)],
@@ -366,8 +367,8 @@ ${hero(L, {
 </section>`;
   return {
     path, body,
-    title: 'Services: consulting, custom software, AI and data, websites',
-    description: 'Four ways Joel Callou helps GTA small businesses and nonprofits: business consulting, custom software and web apps, AI and data, and websites with installable apps.',
+    title: 'Consulting, software, AI and websites',
+    description: 'Four ways we help GTA small businesses and nonprofits: business consulting, custom software and web apps, AI and data, and websites with installable apps.',
     crumbs: [['Home', ''], ['Services', path]],
     pageType: 'CollectionPage',
     schema: [{
@@ -511,7 +512,7 @@ ${hero(L, {
 </section>`;
   return {
     path, body,
-    title: 'Work: case studies and ventures by Joel Callou',
+    title: 'Case studies and ventures',
     description: 'Case studies by Joel Callou for a youth nonprofit, a retailer, trades shops and a coach, plus his ventures OpenPinna and Demand Trades.',
     crumbs: [['Home', ''], ['Work', path]],
     pageType: 'CollectionPage',
@@ -673,7 +674,7 @@ ${hero(L, {
 </section>`;
   return {
     path, body, bodyClass: 'page-about',
-    title: 'About Joel Callou, founder of Callou Consulting',
+    title: 'About Joel Callou, founder',
     description: 'Joel Callou studied law at UWI, then became a senior business analyst at Skillhat. Founder of Callou Consulting and the OpenPinna AI startup.',
     crumbs: [['Home', ''], ['About', path]],
     pageType: 'ProfilePage',
@@ -755,8 +756,8 @@ ${hero(L, {
   });
   return {
     path, body,
-    title: 'Speaking: Joel Callou on careers, business and AI',
-    description: 'Joel Callou has spoken twice for Jays Care Foundation, the Toronto Blue Jays\u2019 charity, keynoted for York Region District School Board, and led sessions for NACCA.',
+    title: 'Joel Callou, speaker on careers and AI',
+    description: 'Joel Callou has spoken twice for Jays Care Foundation, the Blue Jays\u2019 charity, keynoted for York Region District School Board and led sessions for NACCA.',
     crumbs: [['Home', ''], ['Speaking', path]],
     about: abs('#joel'),
     schema: TALKS.map(event),
@@ -811,7 +812,7 @@ ${pub.length ? `<section class="sec">
 </section>`;
   return {
     path, body,
-    title: `Insights: ${NL.name}, the newsletter by Joel Callou`,
+    title: `${NL.name}: the newsletter`,
     description: `${NL.name} is the newsletter by Joel Callou, founder of Callou Consulting in Toronto. Read it on Substack or LinkedIn.`,
     crumbs: [['Home', ''], ['Insights', path]],
     pageType: 'CollectionPage',
@@ -921,10 +922,70 @@ ${hero(L, {
 </section>`;
   return {
     path, body,
-    title: 'Website by Callou Consulting: the credit line on every client site',
-    description: 'Every site Joel Callou builds carries one quiet line in the footer: Website by Callou Consulting. Here is what it means, the rules behind it, and where it leads.',
+    title: 'The “Website by Callou” credit line',
+    description: 'Every site we build carries one quiet line in the footer: Website by Callou Consulting. Here is what it means, the rules behind it and where it leads.',
     crumbs: [['Home', ''], ['Website by Callou Consulting', path]],
     next: ['Websites and apps', 'services/websites/', 'How we build them'],
+  };
+}
+
+// ---------- Privacy ----------
+// TODO(Joel): read this over before it goes live. Plain language on purpose; it is not legal advice.
+export function privacyPage() {
+  const path = 'privacy/';
+  const L = linker(path);
+  const block = (n, label, title, html) => `
+<section class="sec">
+  <div class="wrap split">
+    <div>${sectionHead(n, label, title)}</div>
+    <div class="prose rv">${html}</div>
+  </div>
+</section>`;
+  const body = `
+${hero(L, {
+    k: `<span>Privacy</span><span>Updated <time datetime="${PRIVACY_UPDATED}">December 17, 2026</time></span>`,
+    title: lines(['What we collect,', '<em>and what we never do.</em>']),
+    lede: 'Short version: this site sets no cookies and runs no tracking. We only learn about you when you choose to write to us, and we use that only to reply.',
+    actions: `<a class="btn btn-line on-dark" href="mailto:${SITE.email}">${SITE.email}</a>`,
+  })}
+${block('01', 'Who we are', 'One business, <em>one inbox.</em>', `
+      <p class="lead">This site belongs to Callou Consulting, run by Joel Callou in Toronto, Ontario.</p>
+      <p>Joel is responsible for any personal information the site collects. Questions about this policy go to <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>`)}
+${block('02', 'What we collect', 'Only what <em>you send us.</em>', `
+      <p class="lead">We collect personal information in two places, and only when you press send.</p>
+      <ul>
+        <li><strong>The contact form</strong> on the <a href="${L('contact/')}">contact page</a>: your name, your email address and your message.</li>
+        <li><strong>The free tools</strong> on the <a href="${L('tools/')}">tools pages</a>: if you choose to send your result, your name, your email, your organization if you add it, your answers and result, and the page you sent it from. If you only use a tool and do not send the result, your answers stay in your browser and never reach us.</li>
+      </ul>
+      <p>If you book a call, you do it on Calendly, which collects your booking details under <a href="https://calendly.com/privacy" target="_blank" rel="noopener">its own privacy policy</a>.</p>`)}
+${block('03', 'How we use it', 'To reply. <em>That is all.</em>', `
+      <ul>
+        <li>We use what you send to read your note or result and reply to you.</li>
+        <li>We do not add you to a mailing list. The newsletter is separate, and you only get it if you subscribe on Substack or LinkedIn yourself.</li>
+        <li>We do not sell, rent or trade your information, and we do not use it for advertising.</li>
+      </ul>`)}
+${block('04', 'Who handles it', 'The services <em>behind the form.</em>', `
+      <ul>
+        <li><strong>FormSubmit</strong> (formsubmit.co) delivers form and tool messages to our inbox by email.</li>
+        <li><strong>Google</strong> hosts that inbox (Gmail).</li>
+        <li><strong>GitHub Pages</strong> hosts this site. Like any web host, it keeps short-lived server logs, including IP addresses, for security.</li>
+      </ul>
+      <p>These services may store data outside Canada, including in the United States, where it is subject to local law.</p>`)}
+${block('05', 'Cookies and tracking', 'None. <em>Really.</em>', `
+      <p class="lead">This site sets no cookies and uses no analytics, ad pixels or trackers.</p>
+      <p>Fonts and images load from this site itself, not from third parties. The “Get the app” button installs the site on your device; it stores nothing about you on our side.</p>`)}
+${block('06', 'Keeping and deleting', 'Your information, <em>your call.</em>', `
+      <p>We keep messages as long as we need them to work with you and keep ordinary business records, and delete them when they are no longer needed.</p>
+      <p>You can ask to see what we hold about you, correct it, or have it deleted at any time. Email <a href="mailto:${SITE.email}">${SITE.email}</a> and we will reply within 30 days.</p>
+      <p>We follow Canada’s <em>Personal Information Protection and Electronic Documents Act</em> (PIPEDA). If you are not satisfied with our answer, you can contact the <a href="https://www.priv.gc.ca/" target="_blank" rel="noopener">Office of the Privacy Commissioner of Canada</a>, or the privacy regulator where you live.</p>`)}
+${block('07', 'Changes', 'If this <em>ever changes.</em>', `
+      <p>If we change what we collect, we will update this page and the date at the top before the change takes effect.</p>`)}`;
+  return {
+    path, body,
+    title: 'Privacy policy',
+    description: 'What Callou Consulting collects through its contact form and free tools, how it is used, and how to see or delete it. No cookies, no tracking.',
+    crumbs: [['Home', ''], ['Privacy', path]],
+    next: ['Contact', 'contact/', 'Tell us what is not working'],
   };
 }
 
@@ -964,7 +1025,7 @@ ${hero(L, {
         <p class="cf-err" id="cf-need-err" hidden>A sentence or two about the problem, please.</p>
         <div class="cf-hp" aria-hidden="true"><label for="cf-hp">Leave this empty</label><input type="text" id="cf-hp" name="_honey" tabindex="-1" autocomplete="off" /></div>
         <button class="btn btn-gold" type="submit">Send message</button>
-        <p class="fine">Your note comes straight to our inbox by email, delivered by FormSubmit. It is not added to any list.</p>
+        <p class="fine">Your note comes straight to our inbox by email, delivered by FormSubmit. It is not added to any list. <a href="${L('privacy/')}">Privacy</a>.</p>
       </div>
       <div class="cf-status" role="status" aria-live="polite" tabindex="-1"></div>
       <noscript><p class="fine">Or email <a href="mailto:${SITE.email}">${SITE.email}</a> directly.</p></noscript>
@@ -980,7 +1041,7 @@ ${hero(L, {
   return {
     path, body,
     title: 'Contact Joel Callou · Book a call',
-    description: 'Book a call with Joel Callou of Callou Consulting, or send a note and get a personal reply. Toronto based, working with small businesses and nonprofits in Canada, the Caribbean and beyond.',
+    description: 'Book a call with Joel Callou or send a note for a personal reply. Toronto based, working with small businesses and nonprofits in Canada and the Caribbean.',
     crumbs: [['Home', ''], ['Contact', path]],
     pageType: 'ContactPage',
     next: ['Back to the start', '', 'Home'],
@@ -1049,7 +1110,7 @@ export function toolBlock(L, t, { id = 'tool' } = {}) {
         <input type="text" id="${p}org" name="org" autocomplete="organization" placeholder="Name of your business" maxlength="160" />
         <div class="cf-hp" aria-hidden="true"><label for="${p}hp">Leave this empty</label><input type="text" id="${p}hp" name="_honey" tabindex="-1" autocomplete="off" /></div>
         <div class="cap-row"><button class="btn btn-gold" type="submit">Send my result to Joel</button><a class="btn btn-line on-dark" data-self href="mailto:">Email a copy to myself</a></div>
-        <p class="fine">Your result comes straight to our inbox by email, delivered by FormSubmit. Prefer to talk? ${book('Book a call', 'inline-link')}.</p>
+        <p class="fine">Your result comes straight to our inbox by email, delivered by FormSubmit. <a href="${L('privacy/')}">Privacy</a>. Prefer to talk? ${book('Book a call', 'inline-link')}.</p>
       </div>
       <div class="cf-status" role="status" aria-live="polite" tabindex="-1"></div>
     </form>
@@ -1091,8 +1152,8 @@ ${hero(L, {
 </section>`;
   return {
     path, body, tools: true,
-    title: 'Free tools for small businesses and nonprofits',
-    description: 'Free self-checks from Callou Consulting: an operations health check, a spreadsheet or system test, an hours back estimator for automation and AI, and a website check.',
+    title: 'Free tools for small businesses',
+    description: 'Free self-checks for small businesses and nonprofits: an operations health check, a spreadsheet or system test, an hours back estimator and a website check.',
     crumbs: [['Home', ''], ['Free tools', path]],
     pageType: 'CollectionPage',
     schema: [{
