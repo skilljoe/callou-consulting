@@ -152,11 +152,12 @@ export function home() {
   const reel = ALL_WORK.filter((w) => w.shot);
   // Proof strip: real clients, stages and programs. Each logo is the organization's own file, downloaded
   // from its own site (Dec 2026), never redrawn: YRDSB www2.yrdsb.ca, NACCA nacca.ca, Osgoode www.osgoode.yorku.ca,
-  // Obsidi obsidi.com, SkillHat skillhat.ca, Jays Care from its page on mlb.com (jayscare.com redirects there). The rest stay as text until an official logo can be fetched.
+  // Obsidi obsidi.com, SkillHat skillhat.ca, Jays Care from its page on mlb.com (jayscare.com redirects there).
+  // Grenade Grade Herb House (cut from the client's own artwork) and Touch of Class Soccer: files Joey supplied. The rest stay as text until an official logo can be fetched.
   // h is the display height in px, set per logo so the marks read at a similar weight.
   const names = [
     { name: 'Re-Build Me Inc.' },
-    { name: 'Grenade Grade Herb House' },
+    { name: 'Grenade Grade Herb House', alt: 'Grenade Grade Herb House', logo: 'orgs/grenade-grade.webp', w: 520, h: 175, dh: 50 },
     { name: 'Jays Care Foundation', alt: 'Jays Care Foundation', logo: 'orgs/jays-care.jpg', w: 207, h: 83, dh: 62, cls: 'is-flat' },
     { name: 'YRDSB', alt: 'York Region District School Board', logo: 'orgs/yrdsb.svg', w: 170, h: 88, dh: 54 },
     { name: 'NACCA', alt: 'National Aboriginal Capital Corporations Association', logo: 'orgs/nacca.svg', w: 235, h: 50, dh: 38 },
@@ -164,7 +165,7 @@ export function home() {
     { name: 'Osgoode IP Innovation Clinic', alt: 'Osgoode Hall Law School, IP Innovation Clinic', logo: 'orgs/osgoode.svg', w: 126, h: 34, dh: 40 },
     { name: 'Obsidi by BPTN', alt: 'Obsidi by BPTN', logo: 'orgs/obsidi.png', w: 800, h: 153, dh: 30, cls: 'is-white' },
     { name: 'Skillhat', alt: 'SkillHat', logo: 'orgs/skillhat.png', w: 184, h: 33, dh: 30 },
-    { name: 'Touch of Class Soccer' },
+    { name: 'Touch of Class Soccer', alt: 'Touch of Class Soccer', logo: 'orgs/touch-of-class.webp', w: 335, h: 400, dh: 76, cls: 'is-flat' },
     { name: 'Cara Burke', logo: 'cara-burke.svg', w: 128, h: 128, dh: 40, mark: true },
   ];
   const proofItem = (n, i) => {
