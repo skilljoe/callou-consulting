@@ -13,7 +13,7 @@ Live: https://joelcallou.com/ (GitHub Pages, custom domain set by the `CNAME` fi
 | `/services/business-consulting/` and three more | One page per service: approach, signs, outcomes, steps, the work that used it, FAQ |
 | `/work/` | Client work, ventures, the connection map, and talks |
 | `/work/rebuildmeconnect/` and three more | One page per case study: problem, build, status, services behind it |
-| `/work/openpinna/`, `/work/demand-trades/` | Ventures: Joel's startup and a Callou Consulting division, with milestones |
+| `/work/openpinna/`, `/work/demand-trades/`, `/work/clearance-club/` | Ventures: Joel's startup, a Callou Consulting division and his e-commerce store, with milestones |
 | `/about/` | Joel's story, career path, talks, how he works |
 | `/speaking/` | Jays Care Foundation, YRDSB and NACCA talks, topics, formats |
 | `/insights/` | The Count on Callou newsletter, plus articles once they are published. Drafts never appear on any page |

@@ -165,6 +165,7 @@ export const SERVICES = [
 export const WORK = [
   {
     slug: 'rebuildmeconnect',
+    shot: 'the RebuildMeConnect sign-in page',
     name: 'RebuildMeConnect',
     client: 'Re-Build Me Inc.',
     sector: 'Nonprofit',
@@ -289,6 +290,7 @@ export const VENTURES = [
   },
   {
     slug: 'demand-trades',
+    shot: 'the Demand Trades home page',
     name: 'Demand Trades',
     client: 'A Callou Consulting division',
     sector: 'Skilled trades recruitment',
@@ -296,8 +298,8 @@ export const VENTURES = [
     when: 'Since September 2026',
     kind: 'Callou division',
     services: ['business-consulting'],
-    url: '',
-    urlLabel: '',
+    url: 'https://demandtrades.ca',
+    urlLabel: 'demandtrades.ca',
     title: 'Demand Trades: GTA data centre trades',
     description: 'Demand Trades, a Callou Consulting division connecting licensed electrical, mechanical and controls trades with GTA data centre teams.',
     summary: 'A Callou Consulting division connecting licensed mechanical, electrical and controls trades with GTA data centre operators, contractors and facility teams.',
@@ -311,6 +313,31 @@ export const VENTURES = [
     ],
     lesson: 'In-demand trades, on demand.',
     seed: 17,
+  },
+  {
+    slug: 'clearance-club',
+    shot: 'The Clearance Club members store',
+    name: 'The Clearance Club',
+    client: 'Founder',
+    sector: 'E-commerce',
+    where: 'Brampton and the GTA',
+    when: 'Since December 2026',
+    kind: 'Founder venture',
+    services: ['custom-software', 'websites'],
+    url: 'https://theclearanceclub.ca',
+    urlLabel: 'theclearanceclub.ca',
+    title: 'The Clearance Club: members-only overstock store',
+    description: 'The Clearance Club, Joel Callou\u2019s members-only e-commerce store for brand-name winter overstock, with Brampton pickup and GTA delivery.',
+    summary: 'A members-only online store Joel runs for brand-name winter overstock at 40 to 70 percent off retail, with Brampton pickup and GTA delivery.',
+    problem: 'Brand-name overstock moves fast and sells best to people who come back. Listing every piece one by one on marketplaces is slow, and it builds no list of repeat buyers.',
+    built: 'A members-only store behind a password gate: live inventory, a shopping bag and checkout, payment by card, Apple Pay or Google Pay through Square or by PayPal once an order is confirmed, and a choice of Brampton pickup or GTA delivery at a flat $20, free over $200. Members ask for the password on WhatsApp, so every buyer is a real contact.',
+    status: 'Live since December 2026, alongside in-person pop-up shops.',
+    features: ['Members-only access', 'Live inventory', 'Shopping bag and checkout', 'Square and PayPal payments', 'Pickup or GTA delivery'],
+    milestones: [
+      ['December 2026', 'Launched the members store and the first pop-up shop'],
+    ],
+    lesson: 'A password turns a sale into a relationship.',
+    seed: 21,
   },
 ];
 
