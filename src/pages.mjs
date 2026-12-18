@@ -27,7 +27,6 @@ const brandTitle = (L, w) => w.logo?.word
 // ---------- Shared components ----------
 function hero(L, { k, title, lede, actions = '', aside = '', cls = '' }) {
   return `<section class="hero ${cls}">
-  <div class="hero-tex" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-main">
       ${k ? `<p class="hero-k">${k}</p>` : ''}
@@ -81,7 +80,7 @@ function faqList(items, id = 'faq') {
 function serviceCards(L) {
   return `<ol class="svc-cards">
       ${SERVICES.map((s, i) => `<li class="rv" style="--d:${i % 2}">
-        <a class="svc-card" href="${L(`services/${s.slug}/`)}" data-spot>
+        <a class="svc-card" href="${L(`services/${s.slug}/`)}">
           <span class="sc-top"><span class="sc-n">${s.n}</span>${s.tag ? `<span class="pill">${esc(s.tag)}</span>` : ''}</span>
           <span class="sc-name">${esc(s.name)}</span>
           <span class="sc-desc">${esc(s.answer)}</span>
@@ -151,11 +150,19 @@ export function home() {
   ];
 
   // The showreel: real screenshots of live builds, cycling in one browser frame.
+  // The question box in the hero: four common answers, each one routed to the free check that fits.
+  // The third item is the example that writes itself into the empty box.
+  const ASK = [
+    ['Everything runs through one person', 'operations-check', 'Operations are messy and everything runs through one person.'],
+    ['Our spreadsheet is breaking', 'spreadsheet-or-system', 'Our spreadsheet has turned into the whole business.'],
+    ['We repeat the same tasks every week', 'hours-back', 'We lose hours every week to the same manual work.'],
+    ['Our website brings in nothing', 'website-check', 'Our website looks fine but brings in no work.'],
+  ];
   const reel = ALL_WORK.filter((w) => w.shot);
   // Proof strip: real clients, stages and programs. Each logo is the organization's own file, downloaded
   // from its own site (Dec 2026), never redrawn: YRDSB www2.yrdsb.ca, NACCA nacca.ca, Osgoode www.osgoode.yorku.ca,
   // Obsidi obsidi.com, SkillHat skillhat.ca, Jays Care from its page on mlb.com (jayscare.com redirects there).
-  // Grenade Grade Herb House (cut from the client's own artwork) and Touch of Class Soccer and League of Innovators (white-on-dark
+  // Grenade Grade Herb House (cut from the client's own artwork) and Touch of Class Soccer and League of Innovators (white-on-panel
   // image turned into black ink on transparent): files Joey supplied. The rest stay as text until an official logo can be fetched.
   // h is the display height in px, set per logo so the marks read at a similar weight.
   const names = [
@@ -187,16 +194,17 @@ export function home() {
 
   const body = `
 <section class="hero hero-home">
-  <div class="hero-tex" aria-hidden="true"></div>
-  <div class="wrap hh-grid">
-    <p class="hero-k hh-k"><span>Callou Consulting</span><span>Toronto, Canada</span><span>Kingston, Jamaica</span></p>
-    <h1 class="hero-h hh-h"><span class="line">We fix how the</span> <span class="line">business runs.</span> <span class="line"><em>Then we build</em></span> <span class="line"><em><span class="swap" data-swap>${['the software.', 'the AI tools.', 'the website.', 'what it needs.'].map((t, i, a) => `<span${i === a.length - 1 ? ' class="on"' : ' aria-hidden="true"'}>${t}</span>`).join('')}</span></em></span></h1>
-    <div class="hh-side">
-      <p class="hero-lede">Your business has outgrown the spreadsheet and the group chat. We find where the work breaks, fix it, then build what keeps it fixed. One partner, start to finish.</p>
-      <div class="cta-row">${book(`Book a call ${ARROW}`, 'btn btn-gold btn-lg')}<a class="btn btn-line on-dark btn-lg" href="${L('work/')}">See the work</a></div>
-    </div>
+  <div class="wrap hh">
+    <p class="hero-k"><span>Callou Consulting</span><span>Toronto, Canada</span><span>Kingston, Jamaica</span></p>
+    <h1 class="hero-h"><span class="line">We fix how the business runs.</span> <span class="line"><em>Then we build <span class="swap" data-swap>${['the software.', 'the AI tools.', 'the website.', 'what it needs.'].map((t, i, a) => `<span${i === a.length - 1 ? ' class="on"' : ' aria-hidden="true"'}>${t}</span>`).join('')}</span></em></span></h1>
+    <p class="hero-lede">Your business has outgrown the spreadsheet and the group chat. We find where the work breaks, fix it, then build what keeps it fixed. One partner, start to finish.</p>
+    <form class="ask" action="${L('contact/')}" method="get" data-ask data-examples="${esc(ASK.map((a) => a[2]).join('|'))}">
+      <label for="ask-t">What is slowing your business down?</label>
+      <div class="ask-row"><textarea id="ask-t" name="message" rows="1" maxlength="5000" placeholder="${esc(ASK[0][2])}"></textarea><button class="ask-go" type="submit" aria-label="Send this to us on the contact page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    </form>
+    <ul class="ask-chips" aria-label="Or start from a common answer">${ASK.map(([label, slug]) => `<li><a href="${L(`tools/${slug}/`)}">${esc(label)}</a></li>`).join('')}</ul>
+    <p class="ask-foot">Rather talk it through? ${book('Book a call', '')}</p>
   </div>
-  <a class="scroll-cue" href="#start" aria-label="Scroll to start"><span></span></a>
 </section>
 
 <section class="reel" aria-label="Recent builds">
@@ -216,10 +224,7 @@ export function home() {
 
 <section class="proof" aria-label="Clients, stages and programs">
   <p class="proof-h wrap">Clients, stages and programs</p>
-  <div class="marquee" data-marquee>
-    <ul class="mq-track">${names.map(proofItem).join('')}</ul>
-    <ul class="mq-track" aria-hidden="true">${names.map(proofItem).join('')}</ul>
-  </div>
+  <ul class="proof-row wrap">${names.map(proofItem).join('')}</ul>
 </section>
 
 <section class="sec stats-sec" aria-label="In numbers">
@@ -243,7 +248,7 @@ export function home() {
           <h3>${esc(h)}</h3>
           <p>${esc(p)}</p>
           <p class="sel-proof"><span>Proof</span> ${esc(proof)} <a href="${L(`work/${w}/`)}">${esc(wrk(w).name)} case study ${ARROW}</a></p>
-          <div class="cta-row">${book('Book a call about this', 'btn btn-gold btn-sm')}<a class="btn btn-line on-dark btn-sm" href="${L(`services/${s}/`)}">How we do it</a></div>
+          <div class="cta-row">${book('Book a call about this', 'btn btn-primary btn-sm')}<a class="btn btn-line on-panel btn-sm" href="${L(`services/${s}/`)}">How we do it</a></div>
           ${toolFor(s) ? `<p class="sel-tool"><span>Free tool</span> <a href="${L(`tools/${toolFor(s).slug}/`)}">${esc(toolFor(s).name)}</a> <span class="sel-time">${esc(toolFor(s).time)}</span></p>` : ''}
         </div>`).join('\n        ')}
       </div>
@@ -258,12 +263,12 @@ export function home() {
   </div>
 </section>
 
-<section class="sec sec-dark work-sec" id="work">
+<section class="sec sec-panel work-sec" id="work">
   <div class="wrap">
     ${sectionHead('03', 'Selected work', 'Work you <em>can check.</em>', 'Real builds for real teams. Click through and see for yourself. No invented numbers, no borrowed results.')}
-    <ol class="stack">
-      ${WORK.map((w, i) => `<li class="stack-item" style="--i:${i}">
-        <a class="stack-card" href="${L(`work/${w.slug}/`)}">
+    <ol class="work-cards">
+      ${WORK.map((w, i) => `<li class="rv" style="--d:${i % 2}">
+        <a class="work-card-h" href="${L(`work/${w.slug}/`)}">
           <span class="stk-body">
             <span class="stk-meta"><span>${esc(w.client)}</span><span>${esc(w.where)}</span></span>
             <span class="stk-title">${brandTitle(L, w)}</span>
@@ -275,7 +280,7 @@ export function home() {
         </a>
       </li>`).join('\n      ')}
     </ol>
-    <div class="ventures dark rv">
+    <div class="ventures panel rv">
       <p class="ideas-h">Also building</p>
       <ul>${VENTURES.map((v) => `<li><a href="${L(`work/${v.slug}/`)}"><span>${esc(v.kind)} · ${esc(v.when)}</span><strong>${brandTitle(L, v)}</strong> ${esc(v.summary)}</a></li>`).join('')}</ul>
     </div>
@@ -342,7 +347,7 @@ ${hero(L, {
     k: '<span>Services</span><span>How we can help</span>',
     title: lines(['Consulting first.', '<em>Then the build.</em>']),
     lede: 'Most businesses do not need more software. They need someone to figure out what is actually broken, fix it, and then build exactly what keeps it fixed. That is the whole job, and we do all of it.',
-    actions: book('Book a call', 'btn btn-gold btn-lg'),
+    actions: book('Book a call', 'btn btn-primary btn-lg'),
     aside: rings('hero-rings'),
   })}
 <section class="sec">
@@ -351,7 +356,7 @@ ${hero(L, {
     ${serviceCards(L)}
   </div>
 </section>
-<section class="sec sec-dark">
+<section class="sec sec-panel">
   <div class="wrap">
     ${sectionHead('02', 'How it connects', 'One practice, <em>four doors in.</em>', 'Every service below has been used on real work. Follow the threads.')}
     ${connectionMap(L)}
@@ -392,7 +397,7 @@ ${hero(L, {
     k: `<span>Services</span><span>${esc(s.short)}</span>`,
     title: lines([esc(s.headline[0]), `<em>${esc(s.headline[1])}</em>`]),
     lede: esc(s.answer),
-    actions: `${book('Book a call', 'btn btn-gold btn-lg')}<a class="btn btn-line on-dark" href="#proof">See it in practice</a>`,
+    actions: `${book('Book a call', 'btn btn-primary btn-lg')}<a class="btn btn-line on-panel" href="#proof">See it in practice</a>`,
     aside: `<div class="svc-glyph" aria-hidden="true"><span>${s.n}</span></div>`,
   })}
 <section class="sec">
@@ -408,7 +413,7 @@ ${hero(L, {
     ${tool ? `<div class="tool-intro rv"><p class="also-h">Not sure? Check where you stand</p></div>${toolBlock(L, tool)}` : ''}
   </div>
 </section>
-<section class="sec sec-dark">
+<section class="sec sec-panel">
   <div class="wrap">
     ${sectionHead('03', 'What you get', 'What changes <em>for you.</em>')}
     <dl class="gets">${s.gets.map(([h, p], j) => `<div class="rv" style="--d:${j % 2}"><dt>${esc(h)}</dt><dd>${esc(p)}</dd></div>`).join('')}</dl>
@@ -482,7 +487,7 @@ ${hero(L, {
     k: '<span>Work</span><span>Things we have built</span>',
     title: lines(['Work you', '<em>can check.</em>']),
     lede: 'A youth nonprofit running on a portal we built. A retailer in Jamaica selling through a point of sale we built. An entertainment consultant’s site. Our own product for trades shops, and our founder’s AI startup. Every one is real, and most you can open right now.',
-    actions: book('Book a call', 'btn btn-gold btn-lg'),
+    actions: book('Book a call', 'btn btn-primary btn-lg'),
     aside: rings('hero-rings'),
   })}
 <section class="sec">
@@ -497,7 +502,7 @@ ${hero(L, {
     ${workRows(L, VENTURES, (w) => `${w.sector} · ${w.when}`)}
   </div>
 </section>
-<section class="sec sec-dark">
+<section class="sec sec-panel">
   <div class="wrap">
     ${sectionHead('03', 'How it connects', 'Each build, <em>and what it took.</em>', 'Which services went into each piece of work.')}
     ${connectionMap(L)}
@@ -544,8 +549,8 @@ ${hero(L, {
     title: lines([esc(w.name)]),
     lede: esc(w.summary),
     actions: [
-      w.url ? `<a class="btn btn-line on-dark" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.urlLabel)} ${ARROW_OUT}</a>` : '',
-      w.video ? `<a class="btn btn-line on-dark" href="${esc(w.video)}" target="_blank" rel="noopener">Watch the walkthrough ${ARROW_OUT}</a>` : '',
+      w.url ? `<a class="btn btn-line on-panel" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.urlLabel)} ${ARROW_OUT}</a>` : '',
+      w.video ? `<a class="btn btn-line on-panel" href="${esc(w.video)}" target="_blank" rel="noopener">Watch the walkthrough ${ARROW_OUT}</a>` : '',
     ].join(''),
   })}
 <div class="case-cover"><div class="wrap">${w.shot ? caseShots(L, w) : cover(w, { label: false })}</div></div>
@@ -585,7 +590,7 @@ ${hero(L, {
 <section class="sec sec-tight">
   <div class="wrap case-cta rv">
     <p class="h3">${venture ? 'Want to talk about it?' : 'Something like this in your week?'}</p>
-    ${book('Book a call', 'btn btn-gold')}
+    ${book('Book a call', 'btn btn-primary')}
   </div>
 </section>`;
   const schema = venture
@@ -624,7 +629,7 @@ ${hero(L, {
     k: '<span>About</span><span>Joel Callou, founder</span>',
     title: lines(['I have sat on', 'every side', '<em>of the table.</em>']),
     lede: 'Student leader. Law student. Salesman. Community builder. Operator. Analyst. Founder. I have been the one selling, the one buying, the one running the books and the one building the product. So when I sit down with your business, I already know how it feels from your chair.',
-    actions: `${book('Book a call', 'btn btn-gold btn-lg')}${SITE.linkedinUrl ? `<a class="btn btn-line on-dark" href="${SITE.linkedinUrl}" target="_blank" rel="noopener me">LinkedIn ${ARROW_OUT}</a>` : ''}`,
+    actions: `${book('Book a call', 'btn btn-primary btn-lg')}${SITE.linkedinUrl ? `<a class="btn btn-line on-panel" href="${SITE.linkedinUrl}" target="_blank" rel="noopener me">LinkedIn ${ARROW_OUT}</a>` : ''}`,
     aside: `<figure class="portrait hero-portrait"><img src="${L('assets/joel-callou-800.webp')}" alt="Portrait of Joel Callou, founder of Callou Consulting" width="800" height="1044" fetchpriority="high" /></figure>`,
   })}
 <section class="sec">
@@ -640,7 +645,7 @@ ${hero(L, {
     </div>
   </div>
 </section>
-<section class="sec sec-dark">
+<section class="sec sec-panel">
   <div class="wrap">
     <blockquote class="manifesto rv"><p>Technology should <em>amplify people,</em> not replace them.</p></blockquote>
   </div>
@@ -694,7 +699,7 @@ ${hero(L, {
     k: '<span>Speaking</span><span>Careers, business, AI</span>',
     title: lines(['How a career', '<em>actually starts.</em>']),
     lede: 'Keynotes, panels and workshops for young people, schools, community organizations and teams. Straight answers about skills, mistakes, money and the network, from someone who went from law to innovation to running a business.',
-    actions: `<a class="btn btn-gold btn-lg" href="mailto:${SITE.email}?subject=${encodeURIComponent('Speaking request for Joel Callou')}">Ask about a talk</a>${book('Book a call', 'btn btn-line on-dark')}`,
+    actions: `<a class="btn btn-primary btn-lg" href="mailto:${SITE.email}?subject=${encodeURIComponent('Speaking request for Joel Callou')}">Ask about a talk</a>${book('Book a call', 'btn btn-line on-panel')}`,
     aside: `<figure class="portrait hero-portrait"><img src="${L('assets/joel-callou-800.webp')}" alt="Portrait of Joel Callou, guest speaker" width="800" height="1044" fetchpriority="high" /></figure>`,
   })}
 <section class="sec">
@@ -720,7 +725,7 @@ ${hero(L, {
     </ol>
   </div>
 </section>
-<section class="sec sec-dark">
+<section class="sec sec-panel">
   <div class="wrap">
     ${sectionHead('03', 'Topics', 'What I <em>talk about.</em>')}
     <dl class="gets">${SPEAKING_TOPICS.map(([h, p], j) => `<div class="rv" style="--d:${j % 2}"><dt>${esc(h)}</dt><dd>${esc(p)}</dd></div>`).join('')}</dl>
@@ -739,7 +744,7 @@ ${hero(L, {
 <section class="sec sec-tight">
   <div class="wrap case-cta rv">
     <p class="h3">Planning a summit, a cohort or a team day?</p>
-    <a class="btn btn-gold" href="mailto:${SITE.email}?subject=${encodeURIComponent('Speaking request for Joel Callou')}">Ask about a talk</a>
+    <a class="btn btn-primary" href="mailto:${SITE.email}?subject=${encodeURIComponent('Speaking request for Joel Callou')}">Ask about a talk</a>
   </div>
 </section>`;
   const event = (t) => ({
@@ -776,7 +781,7 @@ ${hero(L, {
     k: '<span>Insights</span><span>Notes from the work</span>',
     title: lines(['Notes from', '<em>the work.</em>']),
     lede: `Where I write in public. ${NL.name} is my newsletter, published on Substack and on LinkedIn.`,
-    actions: `<a class="btn btn-gold btn-lg" href="${NL.substack}" target="_blank" rel="noopener">Read ${NL.name} ${ARROW_OUT}</a>`,
+    actions: `<a class="btn btn-primary btn-lg" href="${NL.substack}" target="_blank" rel="noopener">Read ${NL.name} ${ARROW_OUT}</a>`,
     aside: rings('hero-rings'),
   })}
 <section class="sec">
@@ -807,7 +812,7 @@ ${pub.length ? `<section class="sec">
 <section class="sec sec-tight">
   <div class="wrap case-cta rv">
     <p class="h3">Have a question you want answered?</p>
-    <a class="btn btn-gold" href="${L('contact/')}">Ask us</a>
+    <a class="btn btn-primary" href="${L('contact/')}">Ask us</a>
   </div>
 </section>`;
   return {
@@ -869,7 +874,7 @@ ${hero(L, {
     k: '<span>Website by Callou Consulting</span><span>The line in the footer</span>',
     title: lines(['The line at the bottom', '<em>of every site we ship.</em>']),
     lede: 'Every client site we build carries one quiet line in the footer. If you clicked it on a site you liked, welcome. This is where it lands.',
-    actions: `${book('Book a call', 'btn btn-gold btn-lg')}<a class="btn btn-line on-dark" href="${L('services/websites/')}">How we build websites</a>`,
+    actions: `${book('Book a call', 'btn btn-primary btn-lg')}<a class="btn btn-line on-panel" href="${L('services/websites/')}">How we build websites</a>`,
     aside: `<p class="credit-big" aria-hidden="true">Website by <span>Callou Consulting</span></p>`,
   })}
 <section class="sec">
@@ -892,7 +897,7 @@ ${hero(L, {
     </dl>
   </div>
 </section>
-<section class="sec sec-dark">
+<section class="sec sec-panel">
   <div class="wrap credit-demo">
     <div>
       ${sectionHead('03', 'See it', 'How it looks <em>on a client site.</em>', 'Switch between a dark and a light footer. The client’s own line always comes first.')}
@@ -908,7 +913,7 @@ ${hero(L, {
         <p class="fp-credit">Website by <a href="${L('website-by-callou/')}">Callou Consulting</a></p>
       </div>
       <div class="cta-row credit-actions">
-        <button class="btn btn-gold btn-sm" type="button" data-copy="Website by Callou Consulting">Copy the credit line</button>
+        <button class="btn btn-primary btn-sm" type="button" data-copy="Website by Callou Consulting">Copy the credit line</button>
         <span class="copied" role="status" aria-live="polite"></span>
       </div>
     </div>
@@ -946,7 +951,7 @@ ${hero(L, {
     k: `<span>Privacy</span><span>Updated <time datetime="${PRIVACY_UPDATED}">December 17, 2026</time></span>`,
     title: lines(['What we collect,', '<em>and what we never do.</em>']),
     lede: 'Short version: this site sets no cookies and runs no tracking. We only learn about you when you choose to write to us, and we use that only to reply.',
-    actions: `<a class="btn btn-line on-dark" href="mailto:${SITE.email}">${SITE.email}</a>`,
+    actions: `<a class="btn btn-line on-panel" href="mailto:${SITE.email}">${SITE.email}</a>`,
   })}
 ${block('01', 'Who we are', 'One business, <em>one inbox.</em>', `
       <p class="lead">This site belongs to Callou Consulting, run by Joel Callou in Toronto, Ontario.</p>
@@ -998,7 +1003,7 @@ ${hero(L, {
     k: '<span>Contact</span><span>Let’s talk</span>',
     title: lines(['Tell us what', '<em>is not working.</em>']),
     lede: 'Book a short intro call, or send a note and Joel will reply personally. One conversation first, no pitch deck.',
-    actions: `${book('Book a call', 'btn btn-gold btn-lg')}<a class="btn btn-line on-dark" href="mailto:${SITE.email}">${SITE.email}</a>`,
+    actions: `${book('Book a call', 'btn btn-primary btn-lg')}<a class="btn btn-line on-panel" href="mailto:${SITE.email}">${SITE.email}</a>`,
     aside: rings('hero-rings'),
   })}
 <section class="sec">
@@ -1024,7 +1029,7 @@ ${hero(L, {
         <textarea id="cf-need" name="message" rows="5" placeholder="The problem, in your own words. A few lines is plenty." required minlength="10" maxlength="5000" aria-describedby="cf-need-err"></textarea>
         <p class="cf-err" id="cf-need-err" hidden>A sentence or two about the problem, please.</p>
         <div class="cf-hp" aria-hidden="true"><label for="cf-hp">Leave this empty</label><input type="text" id="cf-hp" name="_honey" tabindex="-1" autocomplete="off" /></div>
-        <button class="btn btn-gold" type="submit">Send message</button>
+        <button class="btn btn-primary" type="submit">Send message</button>
         <p class="fine">Your note comes straight to our inbox by email, delivered by FormSubmit. It is not added to any list. <a href="${L('privacy/')}">Privacy</a>.</p>
       </div>
       <div class="cf-status" role="status" aria-live="polite" tabindex="-1"></div>
@@ -1086,7 +1091,7 @@ export function toolBlock(L, t, { id = 'tool' } = {}) {
           <div class="tq-opts">${ANSWERS.map(([a, v]) => `<label class="tq-opt"><input type="radio" name="${p}q${i}" value="${v}" /><span>${a}</span></label>`).join('')}</div>
         </fieldset></li>`).join('\n        ')}
       </ol>
-      <div class="tool-nav"><button type="button" class="btn btn-line on-dark btn-sm" data-back hidden>Back</button><button type="submit" class="btn btn-gold btn-sm" data-done>See my result</button></div>
+      <div class="tool-nav"><button type="button" class="btn btn-line on-panel btn-sm" data-back hidden>Back</button><button type="submit" class="btn btn-primary btn-sm" data-done>See my result</button></div>
     </form>`;
   const data = t.kind === 'hours'
     ? { name: t.name, kind: t.kind, tasks: t.tasks }
@@ -1109,7 +1114,7 @@ export function toolBlock(L, t, { id = 'tool' } = {}) {
         <label for="${p}org">Business or organization <span class="opt">(optional)</span></label>
         <input type="text" id="${p}org" name="org" autocomplete="organization" placeholder="Name of your business" maxlength="160" />
         <div class="cf-hp" aria-hidden="true"><label for="${p}hp">Leave this empty</label><input type="text" id="${p}hp" name="_honey" tabindex="-1" autocomplete="off" /></div>
-        <div class="cap-row"><button class="btn btn-gold" type="submit">Send my result to Joel</button><a class="btn btn-line on-dark" data-self href="mailto:">Email a copy to myself</a></div>
+        <div class="cap-row"><button class="btn btn-primary" type="submit">Send my result to Joel</button><a class="btn btn-line on-panel" data-self href="mailto:">Email a copy to myself</a></div>
         <p class="fine">Your result comes straight to our inbox by email, delivered by FormSubmit. <a href="${L('privacy/')}">Privacy</a>. Prefer to talk? ${book('Book a call', 'inline-link')}.</p>
       </div>
       <div class="cf-status" role="status" aria-live="polite" tabindex="-1"></div>
@@ -1122,7 +1127,7 @@ export function toolBlock(L, t, { id = 'tool' } = {}) {
 function toolCards(L) {
   return `<ol class="svc-cards tool-cards">
       ${TOOLS.map((t, i) => `<li class="rv" style="--d:${i % 2}">
-        <a class="svc-card tool-card" href="${L(`tools/${t.slug}/`)}" data-spot>
+        <a class="svc-card tool-card" href="${L(`tools/${t.slug}/`)}">
           <span class="sc-top"><span class="sc-n">${esc(t.time)}</span><span class="pill">Free</span></span>
           <span class="sc-name">${esc(t.name)}</span>
           <span class="sc-desc">${esc(t.blurb)}</span>
@@ -1141,7 +1146,7 @@ ${hero(L, {
     k: '<span>Free tools</span><span>No sign-up</span>',
     title: lines(['Free tools.', '<em>Straight answers.</em>']),
     lede: 'The questions we ask in a first conversation, turned into quick checks you can run yourself. Each one gives you a result on the page in a few minutes. If you want a second opinion, send it to us and Joel will reply personally.',
-    actions: `<a class="btn btn-gold btn-lg" href="#tools">Pick a tool</a>${book('Book a call', 'btn btn-line on-dark')}`,
+    actions: `<a class="btn btn-primary btn-lg" href="#tools">Pick a tool</a>${book('Book a call', 'btn btn-line on-panel')}`,
     aside: rings('hero-rings'),
   })}
 <section class="sec" id="tools">
@@ -1174,7 +1179,7 @@ ${hero(L, {
     k: `<span>Free tool</span><span>${esc(t.time)}</span>`,
     title: lines([esc(t.hook[0]), `<em>${esc(t.hook[1])}</em>`]),
     lede: esc(t.blurb),
-    actions: `<a class="btn btn-gold btn-lg" href="#tool">Start the ${t.kind === 'hours' ? 'estimate' : 'check'}</a>`,
+    actions: `<a class="btn btn-primary btn-lg" href="#tool">Start the ${t.kind === 'hours' ? 'estimate' : 'check'}</a>`,
     aside: rings('hero-rings'),
   })}
 <section class="sec tool-sec">
@@ -1188,7 +1193,7 @@ ${hero(L, {
     <div class="prose rv">
       <p class="lead">${esc(s.answer)}</p>
       <p>A self-check can show you where to look. It cannot see the details of how your team actually works, and that is where the real fix usually is. That is what a first call is for.</p>
-      <div class="cta-row">${book('Book a call', 'btn btn-gold')}<a class="btn btn-line" href="${L(`services/${s.slug}/`)}">How we do it</a></div>
+      <div class="cta-row">${book('Book a call', 'btn btn-primary')}<a class="btn btn-line" href="${L(`services/${s.slug}/`)}">How we do it</a></div>
     </div>
   </div>
 </section>

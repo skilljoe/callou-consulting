@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="assets/icon-180.png" />
 <link rel="manifest" href="manifest.webmanifest" />
-<meta name="theme-color" content="#0b0b0a" />
+<meta name="theme-color" content="#faf8f3" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Callou Consulting" />
 <meta property="og:locale" content="en_CA" />
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preload" href="assets/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="assets/site.css?v=9ab7f31983" />
+<link rel="stylesheet" href="assets/site.css?v=e7ddf971ea" />
 <script>document.documentElement.classList.replace('no-js','js')</script>
 <script type="application/ld+json">
 {
@@ -242,7 +242,6 @@
 </head>
 <body class="page-home">
 <a class="skip" href="#main">Skip to content</a>
-<div class="progress" aria-hidden="true"></div>
 
 <header class="site">
   <div class="wrap bar">
@@ -259,7 +258,7 @@
       <a href="insights/">Insights</a>
       <a href="contact/">Contact</a>
     </nav>
-    <a class="btn btn-gold btn-sm nav-cta" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call<span class="sr-only"> (opens Calendly in a new tab)</span></a>
+    <a class="btn btn-primary btn-sm nav-cta" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call<span class="sr-only"> (opens Calendly in a new tab)</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="mb-lines" aria-hidden="true"></span><span class="mb-label">Menu</span></button>
   </div>
 </header>
@@ -283,7 +282,7 @@
       <ul><li><a href="services/business-consulting/">Business consulting</a></li><li><a href="services/custom-software/">Custom software</a></li><li><a href="services/ai-and-data/">AI and data</a></li><li><a href="services/websites/">Websites and apps</a></li></ul>
       <p class="menu-h">Work</p>
       <ul><li><a href="work/rebuildmeconnect/">RebuildMeConnect</a></li><li><a href="work/quickpos/">QuickPOS</a></li><li><a href="work/spanvo/">Spanvo</a></li><li><a href="work/cara-burke/">Cara Burke</a></li></ul>
-      <a class="btn btn-gold" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call<span class="sr-only"> (opens Calendly in a new tab)</span></a>
+      <a class="btn btn-primary" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call<span class="sr-only"> (opens Calendly in a new tab)</span></a>
     </div>
   </div>
 </div>
@@ -292,16 +291,17 @@
 
 
 <section class="hero hero-home">
-  <div class="hero-tex" aria-hidden="true"></div>
-  <div class="wrap hh-grid">
-    <p class="hero-k hh-k"><span>Callou Consulting</span><span>Toronto, Canada</span><span>Kingston, Jamaica</span></p>
-    <h1 class="hero-h hh-h"><span class="line">We fix how the</span> <span class="line">business runs.</span> <span class="line"><em>Then we build</em></span> <span class="line"><em><span class="swap" data-swap><span aria-hidden="true">the software.</span><span aria-hidden="true">the AI tools.</span><span aria-hidden="true">the website.</span><span class="on">what it needs.</span></span></em></span></h1>
-    <div class="hh-side">
-      <p class="hero-lede">Your business has outgrown the spreadsheet and the group chat. We find where the work breaks, fix it, then build what keeps it fixed. One partner, start to finish.</p>
-      <div class="cta-row"><a class="btn btn-gold btn-lg" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (opens Calendly in a new tab)</span></a><a class="btn btn-line on-dark btn-lg" href="work/">See the work</a></div>
-    </div>
+  <div class="wrap hh">
+    <p class="hero-k"><span>Callou Consulting</span><span>Toronto, Canada</span><span>Kingston, Jamaica</span></p>
+    <h1 class="hero-h"><span class="line">We fix how the business runs.</span> <span class="line"><em>Then we build <span class="swap" data-swap><span aria-hidden="true">the software.</span><span aria-hidden="true">the AI tools.</span><span aria-hidden="true">the website.</span><span class="on">what it needs.</span></span></em></span></h1>
+    <p class="hero-lede">Your business has outgrown the spreadsheet and the group chat. We find where the work breaks, fix it, then build what keeps it fixed. One partner, start to finish.</p>
+    <form class="ask" action="contact/" method="get" data-ask data-examples="Operations are messy and everything runs through one person.|Our spreadsheet has turned into the whole business.|We lose hours every week to the same manual work.|Our website looks fine but brings in no work.">
+      <label for="ask-t">What is slowing your business down?</label>
+      <div class="ask-row"><textarea id="ask-t" name="message" rows="1" maxlength="5000" placeholder="Operations are messy and everything runs through one person."></textarea><button class="ask-go" type="submit" aria-label="Send this to us on the contact page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    </form>
+    <ul class="ask-chips" aria-label="Or start from a common answer"><li><a href="tools/operations-check/">Everything runs through one person</a></li><li><a href="tools/spreadsheet-or-system/">Our spreadsheet is breaking</a></li><li><a href="tools/hours-back/">We repeat the same tasks every week</a></li><li><a href="tools/website-check/">Our website brings in nothing</a></li></ul>
+    <p class="ask-foot">Rather talk it through? <a class="" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call<span class="sr-only"> (opens Calendly in a new tab)</span></a></p>
   </div>
-  <a class="scroll-cue" href="#start" aria-label="Scroll to start"><span></span></a>
 </section>
 
 <section class="reel" aria-label="Recent builds">
@@ -333,10 +333,7 @@
 
 <section class="proof" aria-label="Clients, stages and programs">
   <p class="proof-h wrap">Clients, stages and programs</p>
-  <div class="marquee" data-marquee>
-    <ul class="mq-track"><li class="mq-serif">Re-Build Me Inc.</li><li class="mq-logo" title="Grenade Grade Herb House"><img src="assets/logos/orgs/grenade-grade.webp" width="520" height="175" style="--h:50px" alt="Grenade Grade Herb House" loading="lazy" decoding="async" /></li><li class="mq-logo" title="Jays Care Foundation"><img src="assets/logos/orgs/jays-care.jpg" width="207" height="83" style="--h:62px" alt="Jays Care Foundation" loading="lazy" decoding="async" class="is-flat" /></li><li class="mq-logo" title="York Region District School Board"><img src="assets/logos/orgs/yrdsb.svg" width="170" height="88" style="--h:54px" alt="York Region District School Board" loading="lazy" decoding="async" /></li><li class="mq-logo" title="National Aboriginal Capital Corporations Association"><img src="assets/logos/orgs/nacca.svg" width="235" height="50" style="--h:38px" alt="National Aboriginal Capital Corporations Association" loading="lazy" decoding="async" /></li><li class="mq-logo" title="League of Innovators"><img src="assets/logos/orgs/league-of-innovators.webp" width="690" height="129" style="--h:38px" alt="League of Innovators" loading="lazy" decoding="async" /></li><li class="mq-logo" title="Osgoode Hall Law School, IP Innovation Clinic"><img src="assets/logos/orgs/osgoode.svg" width="126" height="34" style="--h:40px" alt="Osgoode Hall Law School, IP Innovation Clinic" loading="lazy" decoding="async" /></li><li class="mq-logo" title="Obsidi by BPTN"><img src="assets/logos/orgs/obsidi.png" width="800" height="153" style="--h:30px" alt="Obsidi by BPTN" loading="lazy" decoding="async" class="is-white" /></li><li class="mq-logo" title="SkillHat"><img src="assets/logos/orgs/skillhat.png" width="184" height="33" style="--h:30px" alt="SkillHat" loading="lazy" decoding="async" /></li><li class="mq-logo" title="Touch of Class Soccer"><img src="assets/logos/orgs/touch-of-class.webp" width="335" height="400" style="--h:76px" alt="Touch of Class Soccer" loading="lazy" decoding="async" class="is-flat" /></li><li class="mq-logo mq-mark mq-serif"><img src="assets/logos/cara-burke.svg" width="128" height="128" style="--h:40px" alt="" loading="lazy" decoding="async" /><span>Cara Burke</span></li></ul>
-    <ul class="mq-track" aria-hidden="true"><li class="mq-serif">Re-Build Me Inc.</li><li class="mq-logo" title="Grenade Grade Herb House"><img src="assets/logos/orgs/grenade-grade.webp" width="520" height="175" style="--h:50px" alt="Grenade Grade Herb House" loading="lazy" decoding="async" /></li><li class="mq-logo" title="Jays Care Foundation"><img src="assets/logos/orgs/jays-care.jpg" width="207" height="83" style="--h:62px" alt="Jays Care Foundation" loading="lazy" decoding="async" class="is-flat" /></li><li class="mq-logo" title="York Region District School Board"><img src="assets/logos/orgs/yrdsb.svg" width="170" height="88" style="--h:54px" alt="York Region District School Board" loading="lazy" decoding="async" /></li><li class="mq-logo" title="National Aboriginal Capital Corporations Association"><img src="assets/logos/orgs/nacca.svg" width="235" height="50" style="--h:38px" alt="National Aboriginal Capital Corporations Association" loading="lazy" decoding="async" /></li><li class="mq-logo" title="League of Innovators"><img src="assets/logos/orgs/league-of-innovators.webp" width="690" height="129" style="--h:38px" alt="League of Innovators" loading="lazy" decoding="async" /></li><li class="mq-logo" title="Osgoode Hall Law School, IP Innovation Clinic"><img src="assets/logos/orgs/osgoode.svg" width="126" height="34" style="--h:40px" alt="Osgoode Hall Law School, IP Innovation Clinic" loading="lazy" decoding="async" /></li><li class="mq-logo" title="Obsidi by BPTN"><img src="assets/logos/orgs/obsidi.png" width="800" height="153" style="--h:30px" alt="Obsidi by BPTN" loading="lazy" decoding="async" class="is-white" /></li><li class="mq-logo" title="SkillHat"><img src="assets/logos/orgs/skillhat.png" width="184" height="33" style="--h:30px" alt="SkillHat" loading="lazy" decoding="async" /></li><li class="mq-logo" title="Touch of Class Soccer"><img src="assets/logos/orgs/touch-of-class.webp" width="335" height="400" style="--h:76px" alt="Touch of Class Soccer" loading="lazy" decoding="async" class="is-flat" /></li><li class="mq-logo mq-mark mq-serif"><img src="assets/logos/cara-burke.svg" width="128" height="128" style="--h:40px" alt="" loading="lazy" decoding="async" /><span>Cara Burke</span></li></ul>
-  </div>
+  <ul class="proof-row wrap"><li class="mq-serif">Re-Build Me Inc.</li><li class="mq-logo" title="Grenade Grade Herb House"><img src="assets/logos/orgs/grenade-grade.webp" width="520" height="175" style="--h:50px" alt="Grenade Grade Herb House" loading="lazy" decoding="async" /></li><li class="mq-logo" title="Jays Care Foundation"><img src="assets/logos/orgs/jays-care.jpg" width="207" height="83" style="--h:62px" alt="Jays Care Foundation" loading="lazy" decoding="async" class="is-flat" /></li><li class="mq-logo" title="York Region District School Board"><img src="assets/logos/orgs/yrdsb.svg" width="170" height="88" style="--h:54px" alt="York Region District School Board" loading="lazy" decoding="async" /></li><li class="mq-logo" title="National Aboriginal Capital Corporations Association"><img src="assets/logos/orgs/nacca.svg" width="235" height="50" style="--h:38px" alt="National Aboriginal Capital Corporations Association" loading="lazy" decoding="async" /></li><li class="mq-logo" title="League of Innovators"><img src="assets/logos/orgs/league-of-innovators.webp" width="690" height="129" style="--h:38px" alt="League of Innovators" loading="lazy" decoding="async" /></li><li class="mq-logo" title="Osgoode Hall Law School, IP Innovation Clinic"><img src="assets/logos/orgs/osgoode.svg" width="126" height="34" style="--h:40px" alt="Osgoode Hall Law School, IP Innovation Clinic" loading="lazy" decoding="async" /></li><li class="mq-logo" title="Obsidi by BPTN"><img src="assets/logos/orgs/obsidi.png" width="800" height="153" style="--h:30px" alt="Obsidi by BPTN" loading="lazy" decoding="async" class="is-white" /></li><li class="mq-logo" title="SkillHat"><img src="assets/logos/orgs/skillhat.png" width="184" height="33" style="--h:30px" alt="SkillHat" loading="lazy" decoding="async" /></li><li class="mq-logo" title="Touch of Class Soccer"><img src="assets/logos/orgs/touch-of-class.webp" width="335" height="400" style="--h:76px" alt="Touch of Class Soccer" loading="lazy" decoding="async" class="is-flat" /></li><li class="mq-logo mq-mark mq-serif"><img src="assets/logos/cara-burke.svg" width="128" height="128" style="--h:40px" alt="" loading="lazy" decoding="async" /><span>Cara Burke</span></li></ul>
 </section>
 
 <section class="sec stats-sec" aria-label="In numbers">
@@ -366,7 +363,7 @@
           <h3>See the problem clearly, then fix how it runs</h3>
           <p>We sit with how the work really moves through your business, find where it breaks, and agree on a practical path before anyone talks about software. Sometimes the fix is a process. Sometimes it is a tool. You will know which, and why.</p>
           <p class="sel-proof"><span>Proof</span> RebuildMeConnect started as a consulting engagement. The portal came after the process made sense. <a href="work/rebuildmeconnect/">RebuildMeConnect case study <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-          <div class="cta-row"><a class="btn btn-gold btn-sm" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call about this<span class="sr-only"> (opens Calendly in a new tab)</span></a><a class="btn btn-line on-dark btn-sm" href="services/business-consulting/">How we do it</a></div>
+          <div class="cta-row"><a class="btn btn-primary btn-sm" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call about this<span class="sr-only"> (opens Calendly in a new tab)</span></a><a class="btn btn-line on-panel btn-sm" href="services/business-consulting/">How we do it</a></div>
           <p class="sel-tool"><span>Free tool</span> <a href="tools/operations-check/">Operations health check</a> <span class="sel-time">About 3 minutes</span></p>
         </div>
         <div class="sel-panel" role="tabpanel" id="panel-software" aria-labelledby="tab-software" hidden>
@@ -374,7 +371,7 @@
           <h3>A tool shaped around your work, not the other way round</h3>
           <p>Off the shelf software makes your team bend to fit it. We build the system around the way your people already work, then make it fast, clear, and easy to hand over.</p>
           <p class="sel-proof"><span>Proof</span> QuickPOS was built around how a multi store retailer in Jamaica sells, and Spanvo, our own product, covers the back office for small GTA trades shops. <a href="work/quickpos/">QuickPOS case study <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-          <div class="cta-row"><a class="btn btn-gold btn-sm" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call about this<span class="sr-only"> (opens Calendly in a new tab)</span></a><a class="btn btn-line on-dark btn-sm" href="services/custom-software/">How we do it</a></div>
+          <div class="cta-row"><a class="btn btn-primary btn-sm" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call about this<span class="sr-only"> (opens Calendly in a new tab)</span></a><a class="btn btn-line on-panel btn-sm" href="services/custom-software/">How we do it</a></div>
           <p class="sel-tool"><span>Free tool</span> <a href="tools/spreadsheet-or-system/">Spreadsheet or system?</a> <span class="sel-time">About 2 minutes</span></p>
         </div>
         <div class="sel-panel" role="tabpanel" id="panel-ai" aria-labelledby="tab-ai" hidden>
@@ -382,7 +379,7 @@
           <h3>AI that hands time back to your people</h3>
           <p>We start with the hours your team loses to repetitive work and the numbers nobody trusts. Then we put dashboards and AI assistance on top of your own information, so decisions get clearer and the busywork shrinks.</p>
           <p class="sel-proof"><span>Proof</span> RebuildMeConnect handles summaries and matching inside the system, so facilitators spend their time with people. <a href="work/rebuildmeconnect/">RebuildMeConnect case study <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-          <div class="cta-row"><a class="btn btn-gold btn-sm" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call about this<span class="sr-only"> (opens Calendly in a new tab)</span></a><a class="btn btn-line on-dark btn-sm" href="services/ai-and-data/">How we do it</a></div>
+          <div class="cta-row"><a class="btn btn-primary btn-sm" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call about this<span class="sr-only"> (opens Calendly in a new tab)</span></a><a class="btn btn-line on-panel btn-sm" href="services/ai-and-data/">How we do it</a></div>
           <p class="sel-tool"><span>Free tool</span> <a href="tools/hours-back/">Hours back estimator</a> <span class="sel-time">About 2 minutes</span></p>
         </div>
         <div class="sel-panel" role="tabpanel" id="panel-website" aria-labelledby="tab-website" hidden>
@@ -390,7 +387,7 @@
           <h3>A website that earns its keep</h3>
           <p>A good site has one clear job on every page and loads fast on a phone. We build that, then add the installable app, so your business sits on your customer’s home screen with no App Store in between.</p>
           <p class="sel-proof"><span>Proof</span> The Cara Burke site is live at her own domain with booking forms and a working contact path. <a href="work/cara-burke/">Cara Burke case study <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-          <div class="cta-row"><a class="btn btn-gold btn-sm" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call about this<span class="sr-only"> (opens Calendly in a new tab)</span></a><a class="btn btn-line on-dark btn-sm" href="services/websites/">How we do it</a></div>
+          <div class="cta-row"><a class="btn btn-primary btn-sm" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call about this<span class="sr-only"> (opens Calendly in a new tab)</span></a><a class="btn btn-line on-panel btn-sm" href="services/websites/">How we do it</a></div>
           <p class="sel-tool"><span>Free tool</span> <a href="tools/website-check/">Website check</a> <span class="sel-time">About 3 minutes</span></p>
         </div>
       </div>
@@ -403,7 +400,7 @@
     <div class="sec-head rv"><p class="kicker"><span class="k-n">02</span><span class="k-l">Services</span></p><h2 class="h2">Four ways we help, <em>in the order they usually happen.</em></h2><p class="sec-sub">Consulting first. The technology is how the fix gets delivered, never the other way around.</p></div>
     <ol class="svc-cards">
       <li class="rv" style="--d:0">
-        <a class="svc-card" href="services/business-consulting/" data-spot>
+        <a class="svc-card" href="services/business-consulting/">
           <span class="sc-top"><span class="sc-n">01</span><span class="pill">The core offer</span></span>
           <span class="sc-name">Business consulting, strategy and operations</span>
           <span class="sc-desc">We help small businesses and nonprofits in the GTA see where the work breaks down, then fix how it runs, before anyone talks about software.</span>
@@ -411,7 +408,7 @@
         </a>
       </li>
       <li class="rv" style="--d:1">
-        <a class="svc-card" href="services/custom-software/" data-spot>
+        <a class="svc-card" href="services/custom-software/">
           <span class="sc-top"><span class="sc-n">02</span></span>
           <span class="sc-name">Custom software and web applications</span>
           <span class="sc-desc">We build the software a business needs around how its team already works: portals, back office systems, point of sale, booking and review flows.</span>
@@ -419,7 +416,7 @@
         </a>
       </li>
       <li class="rv" style="--d:0">
-        <a class="svc-card" href="services/ai-and-data/" data-spot>
+        <a class="svc-card" href="services/ai-and-data/">
           <span class="sc-top"><span class="sc-n">03</span></span>
           <span class="sc-name">AI and data</span>
           <span class="sc-desc">We build dashboards people actually read, automation that takes repetitive work off a team, and AI assistance that answers from the business’s own information, so people keep the judgment.</span>
@@ -427,7 +424,7 @@
         </a>
       </li>
       <li class="rv" style="--d:1">
-        <a class="svc-card" href="services/websites/" data-spot>
+        <a class="svc-card" href="services/websites/">
           <span class="sc-top"><span class="sc-n">04</span></span>
           <span class="sc-name">Websites and installable apps</span>
           <span class="sc-desc">We build fast websites with one clear job on every page, plus an installable app that puts the business on a customer’s home screen, with no App Store and no store fees.</span>
@@ -438,12 +435,12 @@
   </div>
 </section>
 
-<section class="sec sec-dark work-sec" id="work">
+<section class="sec sec-panel work-sec" id="work">
   <div class="wrap">
     <div class="sec-head rv"><p class="kicker"><span class="k-n">03</span><span class="k-l">Selected work</span></p><h2 class="h2">Work you <em>can check.</em></h2><p class="sec-sub">Real builds for real teams. Click through and see for yourself. No invented numbers, no borrowed results.</p></div>
-    <ol class="stack">
-      <li class="stack-item" style="--i:0">
-        <a class="stack-card" href="work/rebuildmeconnect/">
+    <ol class="work-cards">
+      <li class="rv" style="--d:0">
+        <a class="work-card-h" href="work/rebuildmeconnect/">
           <span class="stk-body">
             <span class="stk-meta"><span>Re-Build Me Inc.</span><span>Brampton and Toronto</span></span>
             <span class="stk-title"><span>RebuildMeConnect</span></span>
@@ -452,7 +449,7 @@
             <span class="stk-more">Read the case study <span class="sc-arrow" aria-hidden="true"><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
           </span>
           <span class="stk-cover"><svg class="cover-art" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs><pattern id="g-rebuildmeconnect" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(243,236,223,.06)" stroke-width="1"/></pattern>
+  <defs><pattern id="g-rebuildmeconnect" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(31,30,28,.06)" stroke-width="1"/></pattern>
   <radialGradient id="glow-rebuildmeconnect" cx="46%" cy="57%" r="45%"><stop offset="0" stop-color="#d9a94a" stop-opacity=".28"/><stop offset="1" stop-color="#d9a94a" stop-opacity="0"/></radialGradient></defs>
   <rect width="600" height="400" fill="#16130f"/><rect width="600" height="400" fill="url(#g-rebuildmeconnect)"/><rect width="600" height="400" fill="url(#glow-rebuildmeconnect)"/>
   <g fill="none" stroke="#d9a94a" class="cover-rings"><ellipse cx="342.1" cy="223.1" rx="136.1" ry="119.2" transform="rotate(46 342.1 223.1)" stroke-width="2.4" opacity="1" pathLength="1" /><ellipse cx="308.1" cy="218.4" rx="135.2" ry="103.5" transform="rotate(171 308.1 218.4)" stroke-width="1.2" opacity="0.55" pathLength="1" /><ellipse cx="333.3" cy="244.2" rx="166.1" ry="122.9" transform="rotate(3 333.3 244.2)" stroke-width="1.2" opacity="0.55" pathLength="1" /><ellipse cx="252.1" cy="251.8" rx="193.7" ry="74.6" transform="rotate(42 252.1 251.8)" stroke-width="1.2" opacity="0.55" pathLength="1" /></g><circle cx="345" cy="272" r="2.2" fill="var(--gold)" /><circle cx="234" cy="254" r="1.7" fill="var(--gold)" /><circle cx="383" cy="201" r="2.5" fill="var(--gold)" /><circle cx="220" cy="215" r="1.5" fill="var(--gold)" /><circle cx="257" cy="155" r="1.5" fill="var(--gold)" />
@@ -460,8 +457,8 @@
 </svg></span>
         </a>
       </li>
-      <li class="stack-item" style="--i:1">
-        <a class="stack-card" href="work/quickpos/">
+      <li class="rv" style="--d:1">
+        <a class="work-card-h" href="work/quickpos/">
           <span class="stk-body">
             <span class="stk-meta"><span>Grenade Grade Herb House</span><span>Jamaica</span></span>
             <span class="stk-title"><img class="brand-logo" src="assets/logos/quickpos.svg" width="64" height="64" alt="" loading="lazy" decoding="async" /><span>QuickPOS</span></span>
@@ -472,8 +469,8 @@
           <span class="stk-cover has-shot"><img class="cover-shot" src="assets/work/quickpos-card-640.webp" srcset="assets/work/quickpos-card-640.webp 640w, assets/work/quickpos-card-1280.webp 1280w" sizes="(min-width: 960px) 46vw, 92vw" width="1280" height="853" alt="Screenshot of the QuickPOS home page" loading="lazy" decoding="async" /></span>
         </a>
       </li>
-      <li class="stack-item" style="--i:2">
-        <a class="stack-card" href="work/spanvo/">
+      <li class="rv" style="--d:0">
+        <a class="work-card-h" href="work/spanvo/">
           <span class="stk-body">
             <span class="stk-meta"><span>A Callou Consulting product</span><span>Greater Toronto Area</span></span>
             <span class="stk-title"><img class="brand-logo" src="assets/logos/spanvo.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span>Spanvo</span></span>
@@ -484,8 +481,8 @@
           <span class="stk-cover has-shot"><img class="cover-shot" src="assets/work/spanvo-card-640.webp" srcset="assets/work/spanvo-card-640.webp 640w, assets/work/spanvo-card-1280.webp 1280w" sizes="(min-width: 960px) 46vw, 92vw" width="1280" height="853" alt="Screenshot of the Spanvo home page" loading="lazy" decoding="async" /></span>
         </a>
       </li>
-      <li class="stack-item" style="--i:3">
-        <a class="stack-card" href="work/cara-burke/">
+      <li class="rv" style="--d:1">
+        <a class="work-card-h" href="work/cara-burke/">
           <span class="stk-body">
             <span class="stk-meta"><span>Cara Burke</span><span>thecarawburke.com</span></span>
             <span class="stk-title"><img class="brand-logo" src="assets/logos/cara-burke.svg" width="128" height="128" alt="" loading="lazy" decoding="async" /><span>Cara Burke</span></span>
@@ -497,7 +494,7 @@
         </a>
       </li>
     </ol>
-    <div class="ventures dark rv">
+    <div class="ventures panel rv">
       <p class="ideas-h">Also building</p>
       <ul><li><a href="work/openpinna/"><span>Founder venture · Since January 2024</span><strong><img class="brand-logo is-word" src="assets/logos/openpinna-640.webp" srcset="assets/logos/openpinna-320.webp 320w, assets/logos/openpinna-640.webp 640w" sizes="200px" width="640" height="97" alt="" loading="lazy" decoding="async" /><span class="sr-only">OpenPinna</span></strong> The AI startup Joel founded: a real-time assistant that gives officers guidance grounded in law, policy and rights, built to support their judgment, not replace it.</a></li><li><a href="work/demand-trades/"><span>Callou division · Since September 2026</span><strong><span>Demand Trades</span></strong> A Callou Consulting division connecting licensed mechanical, electrical and controls trades with GTA data centre operators, contractors and facility teams.</a></li></ul>
     </div>
@@ -517,7 +514,7 @@
     <div class="sec-head rv"><p class="kicker"><span class="k-n">05</span><span class="k-l">Free tools</span></p><h2 class="h2">Not ready to talk? <em>Check where you stand.</em></h2><p class="sec-sub">Quick self-checks built from the questions we ask in a first conversation. A result on the page in a few minutes, free, no sign-up.</p></div>
     <ol class="svc-cards tool-cards">
       <li class="rv" style="--d:0">
-        <a class="svc-card tool-card" href="tools/operations-check/" data-spot>
+        <a class="svc-card tool-card" href="tools/operations-check/">
           <span class="sc-top"><span class="sc-n">About 3 minutes</span><span class="pill">Free</span></span>
           <span class="sc-name">Operations health check</span>
           <span class="sc-desc">Ten quick questions about how the work really moves through your business. You get a score and the three fixes we would start with, right on the page.</span>
@@ -525,7 +522,7 @@
         </a>
       </li>
       <li class="rv" style="--d:1">
-        <a class="svc-card tool-card" href="tools/spreadsheet-or-system/" data-spot>
+        <a class="svc-card tool-card" href="tools/spreadsheet-or-system/">
           <span class="sc-top"><span class="sc-n">About 2 minutes</span><span class="pill">Free</span></span>
           <span class="sc-name">Spreadsheet or system?</span>
           <span class="sc-desc">Eight questions that tell you whether your team has outgrown its spreadsheets and group chats. Sometimes the honest answer is that you have not, and we will say so.</span>
@@ -533,7 +530,7 @@
         </a>
       </li>
       <li class="rv" style="--d:0">
-        <a class="svc-card tool-card" href="tools/hours-back/" data-spot>
+        <a class="svc-card tool-card" href="tools/hours-back/">
           <span class="sc-top"><span class="sc-n">About 2 minutes</span><span class="pill">Free</span></span>
           <span class="sc-name">Hours back estimator</span>
           <span class="sc-desc">Put rough numbers on the repetitive work your team does every week. See the hours it adds up to over a year, and which tasks are the best fit for automation and AI.</span>
@@ -541,7 +538,7 @@
         </a>
       </li>
       <li class="rv" style="--d:1">
-        <a class="svc-card tool-card" href="tools/website-check/" data-spot>
+        <a class="svc-card tool-card" href="tools/website-check/">
           <span class="sc-top"><span class="sc-n">About 3 minutes</span><span class="pill">Free</span></span>
           <span class="sc-name">Website check</span>
           <span class="sc-desc">Ten questions about what your website does for your business. You get a score and the fixes we would make first. Most of them cost nothing but an afternoon.</span>
@@ -595,8 +592,8 @@
 <footer class="site-foot">
   <div class="wrap">
     <div class="f-cta">
-      <p class="f-big" data-words><span class="w">Tell</span> <span class="w">us</span> <span class="w">what</span> <span class="w">is</span> <em><span class="w">not</span> <span class="w">working.</span></em></p>
-      <div class="f-cta-row"><a class="btn btn-gold" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call<span class="sr-only"> (opens Calendly in a new tab)</span></a><a class="btn btn-line on-dark" href="contact/">Other ways to reach us</a></div>
+      <p class="f-big">Tell us what is <em>not working.</em></p>
+      <div class="f-cta-row"><a class="btn btn-primary" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call<span class="sr-only"> (opens Calendly in a new tab)</span></a><a class="btn btn-line on-panel" href="contact/">Other ways to reach us</a></div>
     </div>
     <div class="f-cols">
       <div>
@@ -623,7 +620,7 @@
         <p class="f-h">Toronto</p>
         <p class="f-small">Small businesses and nonprofits across the GTA and the Caribbean, and anywhere a call can reach. Speaker for <a href="speaking/">Jays Care Foundation, YRDSB and NACCA</a>. Writes <a href="https://countoncallou.substack.com/" target="_blank" rel="noopener">Count on Callou</a>.</p>
         <p class="f-small"><a href="mailto:joecallou@gmail.com">joecallou@gmail.com</a></p>
-        <button class="btn btn-line on-dark btn-sm" type="button" data-open-app>Get the app</button>
+        <button class="btn btn-line on-panel btn-sm" type="button" data-open-app>Get the app</button>
       </div>
     </div>
     <div class="f-base">
@@ -644,11 +641,11 @@
       <li><span class="n">2</span><span>Scroll down and tap <strong>Add to Home Screen</strong>. If you don't see it, tap <strong>View More</strong>.</span></li>
       <li><span class="n">3</span><span>Tap <strong>Add</strong>. The Callou Consulting icon appears on your home screen.</span></li>
     </ol>
-    <button class="btn btn-gold" type="button" data-close-sheet>Got it</button>
+    <button class="btn btn-primary" type="button" data-close-sheet>Got it</button>
   </div>
 </dialog>
 
 <script>window.SITE={"bookingUrl":"https://calendly.com/joecallou","email":"joecallou@gmail.com","formEndpoint":"https://formsubmit.co/ajax/joecallou@gmail.com"}</script>
-<script src="assets/site.js?v=8eb4b049b2" defer></script>
+<script src="assets/site.js?v=427770f925" defer></script>
 </body>
 </html>

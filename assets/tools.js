@@ -103,7 +103,7 @@
               return '<li><p class="rf-q">' + esc(data.questions[q.i][0]) + ' <span class="rf-a">You said ' + esc(label(q.v).toLowerCase()) + '</span></p><p class="rf-fix">' + esc(data.questions[q.i][1]) + '</p></li>';
             }).join('') + '</ol></div>'
             : '<div class="res-fixes-wrap"><p class="res-k">Where we would start</p><p class="res-text">You answered yes across the board. The next step is checking the details with someone outside the business, because the gaps that are hardest to see are the ones you live with every day.</p></div>') +
-          '<p class="res-again"><button type="button" class="btn btn-line on-dark btn-sm" data-again>Start over</button></p>';
+          '<p class="res-again"><button type="button" class="btn btn-line on-panel btn-sm" data-again>Start over</button></p>';
         body.hidden = true;
         root.classList.add('has-result');
         countUp(out.querySelector('.res-num'), score);

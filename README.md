@@ -20,9 +20,9 @@ Live: https://joelcallou.com/ (GitHub Pages, custom domain set by the `CNAME` fi
 | `/contact/` | Booking, the contact form, FAQ |
 | `404.html` | Catches old one-page links |
 
-## The design idea: quiet, with motion that means something
+## The design idea: paper, soft on the eyes
 
-Near black and warm white, generous space, DM Serif Display for headlines and DM Sans for everything else, and gold as the single accent. Motion shows how things arrive and connect: the home headline's changing word, the showreel of real builds, the proof strip, numbers that count up, work cards that stack as you scroll, sections that rise in, and page transitions in Chrome, Edge and Safari. It all runs on transform and opacity, so it stays smooth on phones, and all of it turns off for visitors who set their device to reduce motion. Hero text is never faded in: it is on screen from the first paint.
+Warm paper instead of white and warm ink instead of black, generous space, DM Serif Display for headlines and DM Sans for everything else. Buttons are ink, and honey is the single accent, used sparingly. The blocks that used to be dark are now soft cream panels. The home page opens with a question box ("What is slowing your business down?"): typing in it carries the words to the contact form, and four common answers go straight to the matching free check. Motion is short and settles. Hovers change colour in about 0.2 seconds, sections rise 12px as they arrive, the headline word and the showreel crossfade, and numbers count up. Nothing loops, spins, drifts or moves the page on its own, and the header stays put. With Reduce Motion on, only the fades remain. Hero text is never faded in: it is on screen from the first paint.
 
 Every page ends with a "Next" link to the following page, so the whole site reads as one story: Home, Services, each service, Work, each case study, About, Speaking, Insights, Contact.
 
