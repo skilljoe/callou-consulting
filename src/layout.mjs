@@ -86,7 +86,7 @@ export function businessNode() {
     name: SITE.name,
     url: SITE.url,
     description: SITE.oneLiner,
-    slogan: 'We fix how the business runs, then build what it needs.',
+    slogan: 'Your partner for what comes next.',
     image: abs('assets/og-image.jpg'),
     logo: abs('assets/icon-512.png'),
     email: SITE.email,
