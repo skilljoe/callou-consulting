@@ -65,35 +65,17 @@
     rv.forEach(show);
   }
 
-  // Scroll progress hairline where CSS scroll timelines are not supported
-  var bar = document.querySelector('.progress');
-  var scrollTL = window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()');
-  // Header: transparent over the hero, glass once you scroll, tucked away while you read downwards.
-  var head = document.querySelector('header.site');
-  var lastY = scrollY, ticking = false;
+  // Header: it stays where it is. Once the page has scrolled it gets a hairline under it.
+  var head = document.querySelector('header.site'), ticking = false;
   var onScroll = function () {
-    var y = scrollY;
-    if (bar && !scrollTL) {
-      var h = document.documentElement.scrollHeight - innerHeight;
-      bar.style.setProperty('--p', h > 0 ? Math.min(1, y / h) : 0);
-    }
-    if (head && !document.body.classList.contains('menu-open')) {
-      head.classList.toggle('is-scrolled', y > 24);
-      var down = y > lastY + 4, up = y < lastY - 4;
-      if (down && y > 420) head.classList.add('is-hidden');
-      else if (up || y < 120) head.classList.remove('is-hidden');
-      if (head.contains(document.activeElement)) head.classList.remove('is-hidden');
-    }
-    lastY = y;
+    if (head) head.classList.toggle('is-scrolled', scrollY > 24);
     ticking = false;
   };
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  addEventListener('resize', onScroll);
-  if (head) head.addEventListener('focusin', function () { head.classList.remove('is-hidden'); });
   onScroll();
 
   // Gentle motion: the changing word and the counting numbers. With reduced motion they still run,
-  // but the CSS turns the word's slide into a plain fade. Pointer effects and parallax stay off.
+  // but the CSS turns the word's small rise into a plain fade.
   {
     // The changing word in the home headline. The last option is the one in the markup's reading
     // order, so screen readers and no-script visitors get the full sentence; the loop starts on it.
@@ -104,9 +86,9 @@
         var cur = opts[i];
         i = (i + 1) % opts.length;
         cur.classList.remove('on'); cur.classList.add('out');
-        setTimeout(function () { cur.classList.remove('out'); }, 800);
+        setTimeout(function () { cur.classList.remove('out'); }, 900);
         opts[i].classList.add('on');
-      }, 2600);
+      }, 3400);
     });
 
     // Numbers count up the first time they scroll into view. The real number is in the markup.
@@ -130,87 +112,30 @@
       });
     }
 
-    var fine = !reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (fine) {
-      // Cards: a soft light follows the pointer.
-      $$('[data-spot]').forEach(function (c) {
-        c.addEventListener('pointermove', function (e) {
-          var r = c.getBoundingClientRect();
-          c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-          c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-        });
-      });
-      // Main buttons lean a little towards the pointer.
-      $$('.btn-lg, .f-cta .btn, .nav-cta').forEach(function (b) {
-        b.classList.add('mag');
-        b.addEventListener('pointermove', function (e) {
-          var r = b.getBoundingClientRect();
-          var x = (e.clientX - r.left - r.width / 2) * 0.22, y = (e.clientY - r.top - r.height / 2) * 0.3;
-          b.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
-        });
-        b.addEventListener('pointerleave', function () { b.style.transform = ''; });
-      });
-    }
-
-    // Gentle parallax on marked images: they drift a little slower than the page.
-    var par = reduce ? [] : $$('[data-parallax]');
-    if (par.length && 'IntersectionObserver' in window) {
-      var live = [];
-      var po = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          var k = live.indexOf(e.target);
-          if (e.isIntersecting && k < 0) live.push(e.target);
-          if (!e.isIntersecting && k > -1) live.splice(k, 1);
-        });
-      });
-      par.forEach(function (el) { el.style.transform = 'scale(1.12)'; po.observe(el); });
-      var pt = false;
-      var pupd = function () {
-        live.forEach(function (el) {
-          var r = el.parentNode.getBoundingClientRect();
-          var k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-          el.style.transform = 'translateY(' + (k * -6).toFixed(2) + '%) scale(1.12)';
-        });
-        pt = false;
-      };
-      addEventListener('scroll', function () { if (!pt) { pt = true; requestAnimationFrame(pupd); } }, { passive: true });
-    }
   }
 
-  // Scroll-linked effects, driven here so they run in every browser (Safari and phones included):
-  // the showreel grows into place, work cards recede as the next one slides over, and the footer
-  // line lights up word by word. Only elements near the screen are measured on each frame.
-  // With reduced motion only the word lighting runs: it is a change of opacity, not movement.
-  {
-    var reelEl = reduce ? null : document.querySelector('.reel-frame');
-    var stackItems = reduce ? [] : $$('.stack-item');
-    var wordLines = $$('[data-words]').map(function (el) { var w = $$('.w', el); w.forEach(function (x) { x.classList.add('dim'); }); return { el: el, w: w }; });
-    var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
-    var drive = function () {
-      var vh = innerHeight;
-      if (reelEl) {
-        var r = reelEl.getBoundingClientRect();
-        if (r.top < vh && r.bottom > 0) reelEl.style.setProperty('--sp', clamp((vh - r.top) / (vh * 0.55)).toFixed(3));
-      }
-      for (var k = 0; k < stackItems.length - 1; k++) {
-        var card = stackItems[k].firstElementChild, a = stackItems[k].getBoundingClientRect();
-        if (a.bottom < -200 || a.top > vh) continue;
-        var next = stackItems[k + 1].getBoundingClientRect();
-        card.style.setProperty('--rc', clamp((a.bottom - next.top) / a.height).toFixed(3));
-      }
-      wordLines.forEach(function (l) {
-        var r = l.el.getBoundingClientRect();
-        if (r.top > vh || r.bottom < 0) return;
-        var p = clamp((vh * 0.92 - r.top) / (vh * 0.45)), n = l.w.length;
-        l.w.forEach(function (x, i) { x.classList.toggle('dim', p < (i + 1) / (n + 1)); });
-      });
-      dTick = false;
-    };
-    var dTick = false;
-    addEventListener('scroll', function () { if (!dTick) { dTick = true; requestAnimationFrame(drive); } }, { passive: true });
-    addEventListener('resize', drive);
-    drive();
-  }
+  // The home question box. An example answer writes itself into the empty box, slowly, one at a
+  // time, the way a person would type. Sending goes to the contact page with the words carried over.
+  // With reduced motion the first example simply sits there.
+  $$('[data-ask]').forEach(function (form) {
+    var t = form.querySelector('textarea'), examples = (form.dataset.examples || '').split('|').filter(Boolean);
+    var empty = function () { form.classList.toggle('is-empty', !t.value.trim()); };
+    t.addEventListener('input', function () { empty(); t.style.height = 'auto'; t.style.height = Math.max(56, t.scrollHeight) + 'px'; });
+    t.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.submit(); } });
+    form.addEventListener('submit', function (e) { if (!t.value.trim()) { e.preventDefault(); t.focus(); } });
+    empty();
+    if (!examples.length) return;
+    if (reduce) { t.placeholder = examples[0]; return; }
+    var i = 0, busy = function () { return document.activeElement === t || t.value || document.hidden; };
+    (function next() {
+      var text = examples[i % examples.length], n = 0;
+      (function type() {
+        if (busy()) { t.placeholder = text; return setTimeout(next, 4000); }
+        t.placeholder = text.slice(0, ++n);
+        if (n < text.length) setTimeout(type, 38); else { i++; setTimeout(next, 2800); }
+      })();
+    })();
+  });
 
   // Showreel: one live build at a time, cycling on its own while it is on screen.
   $$('[data-reel]').forEach(function (frame) {
@@ -352,6 +277,12 @@
 
   // Contact form: posts to the form endpoint (FormSubmit) and shows the result in place.
   var form = document.getElementById('cform');
+  // Words typed into the home question box arrive here, already in the message field.
+  var need = document.getElementById('cf-need');
+  if (need && !need.value && window.URLSearchParams) {
+    var said = new URLSearchParams(location.search).get('message');
+    if (said) need.value = said.slice(0, 5000);
+  }
   if (form && window.fetch) {
     var status = form.querySelector('.cf-status');
     var submit = form.querySelector('button[type="submit"]');

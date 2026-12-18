@@ -42,11 +42,8 @@ const ARROW = '<svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fil
 const ARROW_OUT = '<svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 export { ARROW, ARROW_OUT };
 
-export const book = (label = 'Book a call', cls = 'btn btn-gold') =>
+export const book = (label = 'Book a call', cls = 'btn btn-primary') =>
   `<a class="${cls}" data-book href="${SITE.bookingUrl}" target="_blank" rel="noopener">${label}<span class="sr-only"> (opens Calendly in a new tab)</span></a>`;
-
-// Words wrapped one by one, so the footer line can light up word by word as it scrolls in.
-const words = (t) => t.split(' ').map((w) => `<span class="w">${w}</span>`).join(' ');
 
 export const kicker = (n, label) =>
   `<p class="kicker"><span class="k-n">${n}</span><span class="k-l">${label}</span></p>`;
@@ -180,7 +177,7 @@ ${robots}
 <link rel="icon" href="${L('assets/icon.svg')}" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="${L('assets/icon-180.png')}" />
 <link rel="manifest" href="${L('manifest.webmanifest')}" />
-<meta name="theme-color" content="#0b0b0a" />
+<meta name="theme-color" content="#faf8f3" />
 <meta property="og:type" content="${page.ogType || 'website'}" />
 <meta property="og:site_name" content="Callou Consulting" />
 <meta property="og:locale" content="en_CA" />
@@ -203,7 +200,6 @@ ${schema(page)}
 </head>
 <body class="${page.bodyClass || ''}">
 <a class="skip" href="#main">Skip to content</a>
-<div class="progress" aria-hidden="true"></div>
 
 <header class="site">
   <div class="wrap bar">
@@ -211,7 +207,7 @@ ${schema(page)}
     <nav class="primary" aria-label="Main">
       ${NAV.map(([n, p]) => `<a href="${L(p)}"${cur(p)}>${n}</a>`).join('\n      ')}
     </nav>
-    ${book('Book a call', 'btn btn-gold btn-sm nav-cta')}
+    ${book('Book a call', 'btn btn-primary btn-sm nav-cta')}
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="mb-lines" aria-hidden="true"></span><span class="mb-label">Menu</span></button>
   </div>
 </header>
@@ -229,7 +225,7 @@ ${schema(page)}
       <ul>${SERVICES.map((s) => `<li><a href="${L(`services/${s.slug}/`)}">${esc(s.short)}</a></li>`).join('')}</ul>
       <p class="menu-h">Work</p>
       <ul>${WORK.map((w) => `<li><a href="${L(`work/${w.slug}/`)}">${esc(w.name)}</a></li>`).join('')}</ul>
-      ${book('Book a call', 'btn btn-gold')}
+      ${book('Book a call', 'btn btn-primary')}
     </div>
   </div>
 </div>
@@ -253,7 +249,7 @@ ${footer(L)}
       <li><span class="n">2</span><span>Scroll down and tap <strong>Add to Home Screen</strong>. If you don't see it, tap <strong>View More</strong>.</span></li>
       <li><span class="n">3</span><span>Tap <strong>Add</strong>. The Callou Consulting icon appears on your home screen.</span></li>
     </ol>
-    <button class="btn btn-gold" type="button" data-close-sheet>Got it</button>
+    <button class="btn btn-primary" type="button" data-close-sheet>Got it</button>
   </div>
 </dialog>
 
@@ -279,8 +275,8 @@ function footer(L) {
   return `<footer class="site-foot">
   <div class="wrap">
     <div class="f-cta">
-      <p class="f-big" data-words>${words('Tell us what is')} <em>${words('not working.')}</em></p>
-      <div class="f-cta-row">${book('Book a call')}<a class="btn btn-line on-dark" href="${L('contact/')}">Other ways to reach us</a></div>
+      <p class="f-big">Tell us what is <em>not working.</em></p>
+      <div class="f-cta-row">${book('Book a call')}<a class="btn btn-line on-panel" href="${L('contact/')}">Other ways to reach us</a></div>
     </div>
     <div class="f-cols">
       <div>
@@ -307,7 +303,7 @@ function footer(L) {
         <p class="f-h">Toronto</p>
         <p class="f-small">Small businesses and nonprofits across the GTA and the Caribbean, and anywhere a call can reach. Speaker for <a href="${L('speaking/')}">Jays Care Foundation, YRDSB and NACCA</a>. Writes <a href="${SITE.newsletter.substack}" target="_blank" rel="noopener">${SITE.newsletter.name}</a>.</p>
         <p class="f-small"><a href="mailto:${SITE.email}">${SITE.email}</a></p>
-        <button class="btn btn-line on-dark btn-sm" type="button" data-open-app>Get the app</button>
+        <button class="btn btn-line on-panel btn-sm" type="button" data-open-app>Get the app</button>
       </div>
     </div>
     <div class="f-base">
@@ -354,7 +350,7 @@ function art(w, { label = true } = {}) {
   }
   const dots = Array.from({ length: 5 }, () => `<circle cx="${(120 + r() * 360).toFixed(0)}" cy="${(80 + r() * 240).toFixed(0)}" r="${(1.5 + r() * 2).toFixed(1)}" fill="var(--gold)" />`).join('');
   return `<svg class="cover-art" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs><pattern id="g-${w.slug}" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(243,236,223,.06)" stroke-width="1"/></pattern>
+  <defs><pattern id="g-${w.slug}" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(31,30,28,.06)" stroke-width="1"/></pattern>
   <radialGradient id="glow-${w.slug}" cx="${(cx / 6).toFixed(0)}%" cy="${(cy / 4).toFixed(0)}%" r="45%"><stop offset="0" stop-color="#d9a94a" stop-opacity=".28"/><stop offset="1" stop-color="#d9a94a" stop-opacity="0"/></radialGradient></defs>
   <rect width="600" height="400" fill="#16130f"/><rect width="600" height="400" fill="url(#g-${w.slug})"/><rect width="600" height="400" fill="url(#glow-${w.slug})"/>
   <g fill="none" stroke="#d9a94a" class="cover-rings">${rings.join('')}</g>${dots}
