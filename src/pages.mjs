@@ -163,10 +163,12 @@ export function home() {
   // from its own site (Dec 2026), never redrawn: YRDSB www2.yrdsb.ca, NACCA nacca.ca, Osgoode www.osgoode.yorku.ca,
   // Obsidi obsidi.com, SkillHat skillhat.ca, Jays Care from its page on mlb.com (jayscare.com redirects there).
   // Grenade Grade Herb House (cut from the client's own artwork) and Touch of Class Soccer and League of Innovators (white-on-panel
-  // image turned into black ink on transparent): files Joey supplied. The rest stay as text until an official logo can be fetched.
+  // image turned into black ink on transparent): files Joey supplied.
+  // Re-Build Me Inc.: the RebuildMeConnect header logo, rendered from rebuildmeconnect.org's own markup.
+  // Showtime Services (events): file Joey supplied. The rest stay as text until an official logo can be fetched.
   // h is the display height in px, set per logo so the marks read at a similar weight.
   const names = [
-    { name: 'Re-Build Me Inc.' },
+    { name: 'Re-Build Me Inc.', alt: 'RebuildMeConnect, for Re-Build Me Inc.', logo: 'orgs/rebuildmeconnect.webp', w: 718, h: 62, dh: 26 },
     { name: 'Grenade Grade Herb House', alt: 'Grenade Grade Herb House', logo: 'orgs/grenade-grade.webp', w: 520, h: 175, dh: 50 },
     { name: 'Jays Care Foundation', alt: 'Jays Care Foundation', logo: 'orgs/jays-care.jpg', w: 207, h: 83, dh: 62, cls: 'is-flat' },
     { name: 'YRDSB', alt: 'York Region District School Board', logo: 'orgs/yrdsb.svg', w: 170, h: 88, dh: 54 },
@@ -176,6 +178,7 @@ export function home() {
     { name: 'Obsidi by BPTN', alt: 'Obsidi by BPTN', logo: 'orgs/obsidi.png', w: 800, h: 153, dh: 30, cls: 'is-white' },
     { name: 'Skillhat', alt: 'SkillHat', logo: 'orgs/skillhat.png', w: 184, h: 33, dh: 30 },
     { name: 'Touch of Class Soccer', alt: 'Touch of Class Soccer', logo: 'orgs/touch-of-class.webp', w: 335, h: 400, dh: 76, cls: 'is-flat' },
+    { name: 'Showtime Services', alt: 'Showtime Services', logo: 'orgs/showtime-services.webp', w: 377, h: 95, dh: 40, cls: 'is-flat' },
     { name: 'Cara Burke', logo: 'cara-burke.svg', w: 128, h: 128, dh: 40, mark: true },
   ];
   const proofItem = (n, i) => {
