@@ -489,7 +489,7 @@ export function workPage() {
 ${hero(L, {
     k: '<span>Work</span><span>Things we have built</span>',
     title: lines(['Work you', '<em>can check.</em>']),
-    lede: 'A youth nonprofit running on a portal we built. A retailer in Jamaica selling through a point of sale we built. An entertainment consultant’s site. Our own product for trades shops, and our founder’s AI startup. Every one is real, and most you can open right now.',
+    lede: 'A youth nonprofit running on a portal we built. A retailer in Jamaica selling through a point of sale we built. An entertainment consultant’s site. Our own product for trades shops, our founder’s AI startup, and his members-only online store. Every one is real, and most you can open right now.',
     actions: book('Book a call', 'btn btn-primary btn-lg'),
     aside: rings('hero-rings'),
   })}
@@ -501,7 +501,7 @@ ${hero(L, {
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('02', 'Ventures', 'What we are <em>building next.</em>', 'Our founder’s AI startup, and a division of Callou Consulting. Where each one stands, plainly.')}
+    ${sectionHead('02', 'Ventures', 'What we are <em>building next.</em>', 'Our founder’s AI startup, a division of Callou Consulting, and his online store. Where each one stands, plainly.')}
     ${workRows(L, VENTURES, (w) => `${w.sector} · ${w.when}`)}
   </div>
 </section>
@@ -521,7 +521,7 @@ ${hero(L, {
   return {
     path, body,
     title: 'Case studies and ventures',
-    description: 'Case studies by Joel Callou for a youth nonprofit, a retailer, trades shops and a coach, plus his ventures OpenPinna and Demand Trades.',
+    description: 'Case studies by Joel Callou for a youth nonprofit, a retailer, trades shops and a coach, plus his ventures OpenPinna, Demand Trades and The Clearance Club.',
     crumbs: [['Home', ''], ['Work', path]],
     pageType: 'CollectionPage',
     schema: [{
