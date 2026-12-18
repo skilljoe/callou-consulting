@@ -195,9 +195,9 @@ export function home() {
   const body = `
 <section class="hero hero-home">
   <div class="wrap hh">
-    <p class="hero-k"><span>Callou Consulting</span><span>Toronto, Canada</span><span>Kingston, Jamaica</span></p>
-    <h1 class="hero-h"><span class="line">We fix how the business runs.</span> <span class="line"><em>Then we build <span class="swap" data-swap>${['the software.', 'the AI tools.', 'the website.', 'what it needs.'].map((t, i, a) => `<span${i === a.length - 1 ? ' class="on"' : ' aria-hidden="true"'}>${t}</span>`).join('')}</span></em></span></h1>
-    <p class="hero-lede">Your business has outgrown the spreadsheet and the group chat. We find where the work breaks, fix it, then build what keeps it fixed. One partner, start to finish.</p>
+    <p class="hero-k"><span>Toronto, Canada</span><span>Kingston, Jamaica</span></p>
+    <h1 class="hero-h"><span class="line">Your partner for</span> <span class="line"><em><span class="swap" data-swap>${['the plan.', 'the systems.', 'the software.', 'what comes next.'].map((t, i, a) => `<span${i === a.length - 1 ? ' class="on"' : ' aria-hidden="true"'}>${t}</span>`).join('')}</span></em></span></h1>
+    <p class="hero-lede">Ready for more customers, a bigger team or a second location? We sort out how the business runs, then build the software and AI tools that get it there.</p>
     <form class="ask" action="${L('contact/')}" method="get" data-ask data-examples="${esc(ASK.map((a) => a[2]).join('|'))}">
       <label for="ask-t">What is slowing your business down?</label>
       <div class="ask-row"><textarea id="ask-t" name="message" rows="1" maxlength="5000" placeholder="${esc(ASK[0][2])}"></textarea><button class="ask-go" type="submit" aria-label="Send this to us on the contact page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
@@ -331,7 +331,7 @@ export function home() {
   return {
     path, body, bodyClass: 'page-home',
     title: 'Callou Consulting · Consulting, software and AI in Toronto',
-    ogTitle: 'Callou Consulting · We fix how the business runs, then build what it needs',
+    ogTitle: 'Callou Consulting · Your partner for what comes next',
     description: 'Joel Callou helps GTA small businesses and nonprofits fix how the work runs, then builds what it needs: custom software, AI and data, and websites.',
     schema: [businessNode(), personNode(true), websiteNode(), faqNode(path, FAQ)],
     next: ['Services', 'services/', 'Four ways we help'],
