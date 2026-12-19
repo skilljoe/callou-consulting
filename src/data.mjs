@@ -11,6 +11,10 @@ export const SITE = {
   bookingUrl: 'https://calendly.com/joecallou',
   email: 'joecallou@gmail.com', // TODO(Joel): switch to joel@ your domain once it exists.
   linkedinUrl: 'https://www.linkedin.com/in/callou876/',
+  // Callou Consulting's own profiles elsewhere. They go into the business's structured data (sameAs), which
+  // tells AI engines these pages are the same firm. Add each one once it is live: the LinkedIn company page,
+  // Google Business Profile, Clutch, hellodarwin, GoodFirms. Only real, public profile addresses.
+  profiles: ['https://www.linkedin.com/in/callou876/'],
   city: 'Toronto',
   // The contact form posts here. FormSubmit forwards each message to the email above.
   // The first message triggers a one-time activation email from FormSubmit; click its link once.
@@ -277,7 +281,7 @@ export const VENTURES = [
     summary: 'The AI startup Joel founded: a real-time assistant that gives officers guidance grounded in law, policy and rights, built to support their judgment, not replace it.',
     problem: 'Officers make fast decisions in the field, and communities need confidence that those decisions respect the law and people\u2019s rights. Guidance usually lives in manuals and training, not in the moment.',
     built: 'Pinna, a real-time conversational assistant that gives officers guidance grounded in applicable law, policy, case law, rights and department protocols. It processes on the device, keeps data to a minimum, and keeps a human in charge of every decision.',
-    status: 'In development, with more than 90 discovery interviews and surveys with officers and departments behind it, and municipal pilots being explored. OpenPinna graduated from League of Innovators Labs Batch 12 in May 2024, and worked with the Osgoode Hall Law School IP Innovation Clinic at York University on prior art and trademark research.',
+    status: 'Still operating, run directly by Joel Callou rather than as a separate incorporated company. The product is in development, with more than 90 discovery interviews and surveys with officers and departments behind it, and municipal pilots being explored. OpenPinna graduated from League of Innovators Labs Batch 12 in May 2024, and worked with the Osgoode Hall Law School IP Innovation Clinic at York University on prior art and trademark research.',
     features: ['Real-time guidance', 'Grounded in law and policy', 'On-device processing', 'Data minimization', 'Human oversight'],
     milestones: [
       ['January 2024', 'Founded OpenPinna'],
@@ -508,3 +512,39 @@ export const CAREER = [
   ['Skillhat', 'From the cohort to senior business analyst, 2023 to 2025', 'Turned messy processes into systems that work.', 'I came in through the cohort and became a senior business analyst, with AI and data part of the daily work. Mapping how work really flows, then designing what it should become, became my craft.'],
   ['OpenPinna', 'Founder, since January 2024', 'Took on one of the hardest problems in AI.', 'An AI startup that helps officers make in-the-moment decisions grounded in law and people\u2019s rights. League of Innovators Labs Batch 12, the Osgoode Hall Law School IP Innovation Clinic, and more than 90 discovery interviews with officers and departments.'],
 ];
+
+// The nonprofit page (services/nonprofits/). Not a fifth service: it shows how the four come together for
+// nonprofits, built on RebuildMeConnect. Same rules as the rest of this file: no invented numbers, prices or quotes.
+export const NONPROFITS = {
+  title: 'Technology and operations for nonprofits in Toronto',
+  description: 'Callou Consulting helps nonprofits in Toronto and the GTA fix how their programs run, then builds what they need: case management portals, intake and referrals, reporting and careful AI.',
+  headline: ['Less paperwork.', 'More time for people.'],
+  answer: 'We help nonprofits in Toronto and the GTA fix how their work runs, then build what it needs: case management portals, referral and intake systems, reporting you can trust, and AI that keeps people in charge of decisions about people.',
+  lede: 'Our first client engagement was a nonprofit. Re-Build Me Inc. asked for a portal. What they needed first was one shared way of handling a referral, agreed by the whole team. We built RebuildMeConnect around that, and it has been live in production since October 2026.',
+  who: 'Executive directors, program managers and small nonprofit teams',
+  signs: [
+    'Client files live in spreadsheets, inboxes and someone’s memory.',
+    'Referrals arrive from too many places, and some of them slip through.',
+    'Funder reports take days of copying and checking to pull together.',
+    'You have been told to use AI, and you want to do it without putting the people you serve at risk.',
+  ],
+  gets: [
+    ['One place for every file', 'Referrals, eligibility, case files and notes together, so the whole team sees the same picture.'],
+    ['Reporting from the work itself', 'Numbers that come out of the system your team already uses, instead of a week of copying.'],
+    ['AI with people in charge', 'Help with the busywork, such as summaries and matching, while people make every decision about people.'],
+    ['Yours to keep', 'Documented and built to hand over, not to hold hostage. You own what we build.'],
+  ],
+  steps: [
+    ['Listen', 'Your team walks us through how a referral or a file moves today, including the parts nobody wrote down.'],
+    ['Agree one way of working', 'One shared process, agreed by the people who do the work, before anything gets built.'],
+    ['Build and hand over', 'The tool that process needs, tested before launch and documented for your team.'],
+  ],
+  faq: [
+    ['Have you worked with nonprofits before?', 'Yes. Our first client engagement was RebuildMeConnect, the case management portal Re-Build Me Inc. uses for referrals, eligibility and case files for young people in Brampton and Toronto. It has been live since October 2026.'],
+    ['Do we need custom software, or will an existing tool do?', 'We start with how your team works. If an existing tool fits, we will tell you. If it does not, we build around your process instead of bending your process around a product.'],
+    ['Is AI a good idea for a small nonprofit?', 'It can be, if it starts with the boring work and keeps people in charge of decisions about people. That is where we start.'],
+    ['How much does it cost?', 'It depends on what the work needs. We agree the scope and the cost in plain language before anything gets built, sized to the team and budget you have.'],
+    ['Who owns what you build?', 'You do. At launch it is documented and built to hand over, not to hold hostage.'],
+    ['Do you only work in Toronto?', 'Most of our clients are in the Greater Toronto Area. We also work with clients in the Caribbean, and anywhere else a video call reaches.'],
+  ],
+};

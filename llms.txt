@@ -8,6 +8,7 @@
 - [Custom software and web applications](https://joelcallou.com/services/custom-software/): We build the software a business needs around how its team already works: portals, back office systems, point of sale, booking and review flows.
 - [AI and data](https://joelcallou.com/services/ai-and-data/): We build dashboards people actually read, automation that takes repetitive work off a team, and AI assistance that answers from the business’s own information, so people keep the judgment.
 - [Websites and installable apps](https://joelcallou.com/services/websites/): We build fast websites with one clear job on every page, plus an installable app that puts the business on a customer’s home screen, with no App Store and no store fees.
+- [Nonprofits](https://joelcallou.com/services/nonprofits/): We help nonprofits in Toronto and the GTA fix how their work runs, then build what it needs: case management portals, referral and intake systems, reporting you can trust, and AI that keeps people in charge of decisions about people.
 
 ## Work
 
@@ -25,7 +26,7 @@
 
 ## Ventures
 
-- [OpenPinna](https://joelcallou.com/work/openpinna/): The AI startup Joel founded: a real-time assistant that gives officers guidance grounded in law, policy and rights, built to support their judgment, not replace it. In development, with more than 90 discovery interviews and surveys with officers and departments behind it, and municipal pilots being explored. OpenPinna graduated from League of Innovators Labs Batch 12 in May 2024, and worked with the Osgoode Hall Law School IP Innovation Clinic at York University on prior art and trademark research.
+- [OpenPinna](https://joelcallou.com/work/openpinna/): The AI startup Joel founded: a real-time assistant that gives officers guidance grounded in law, policy and rights, built to support their judgment, not replace it. Still operating, run directly by Joel Callou rather than as a separate incorporated company. The product is in development, with more than 90 discovery interviews and surveys with officers and departments behind it, and municipal pilots being explored. OpenPinna graduated from League of Innovators Labs Batch 12 in May 2024, and worked with the Osgoode Hall Law School IP Innovation Clinic at York University on prior art and trademark research.
 - [Demand Trades](https://joelcallou.com/work/demand-trades/): A Callou Consulting division connecting licensed mechanical, electrical and controls trades with GTA data centre operators, contractors and facility teams. Launched September 2026. A roster of licence-verified journeymen is built and employer outreach is running.
 - [The Clearance Club](https://joelcallou.com/work/clearance-club/): A members-only online store Joel runs for brand-name winter overstock at 40 to 70 percent off retail, with Brampton pickup and GTA delivery. Live since December 2026, alongside in-person pop-up shops.
 

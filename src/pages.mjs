@@ -1,5 +1,5 @@
 // Page bodies. Each function returns a page object for layout.render().
-import { SITE, SERVICES, WORK, VENTURES, ARTICLES, FAQ, CAREER, TALKS, SPEAKING_INTRO, SPEAKING_TOPICS } from './data.mjs';
+import { SITE, SERVICES, WORK, VENTURES, ARTICLES, FAQ, CAREER, TALKS, SPEAKING_INTRO, SPEAKING_TOPICS, NONPROFITS } from './data.mjs';
 import { TOOLS, ANSWERS, toolFor } from './tools.mjs';
 import { esc, linker, abs, svc, wrk, book, kicker, cover, caseShots, ARROW, ARROW_OUT, faqNode, businessNode, personNode, websiteNode } from './layout.mjs';
 
@@ -160,19 +160,21 @@ export function home() {
   ];
   const reel = ALL_WORK.filter((w) => w.shot);
   // Proof strip: real clients, stages and programs. Each logo is the organization's own file, downloaded
-  // from its own site (Dec 2026), never redrawn: YRDSB www2.yrdsb.ca, NACCA nacca.ca, Osgoode www.osgoode.yorku.ca,
+  // from its own site (Dec 2026), never redrawn: YRDSB www2.yrdsb.ca, Osgoode www.osgoode.yorku.ca,
   // Obsidi obsidi.com, SkillHat skillhat.ca, Jays Care from its page on mlb.com (jayscare.com redirects there).
   // Grenade Grade Herb House (cut from the client's own artwork) and Touch of Class Soccer and League of Innovators (white-on-panel
   // image turned into black ink on transparent): files Joey supplied.
   // Re-Build Me Inc.: the RebuildMeConnect header logo, rendered from rebuildmeconnect.org's own markup.
   // Showtime Services (events): file Joey supplied. The rest stay as text until an official logo can be fetched.
+  // NACCA is the Newmarket African Caribbean Canadian Association (naccacommunity.ca). Its old logo file came from
+  // nacca.ca, a different organization, so it stays as text until NACCA's own logo is supplied.
   // h is the display height in px, set per logo so the marks read at a similar weight.
   const names = [
     { name: 'Re-Build Me Inc.', alt: 'RebuildMeConnect, for Re-Build Me Inc.', logo: 'orgs/rebuildmeconnect.webp', w: 718, h: 62, dh: 26 },
     { name: 'Grenade Grade Herb House', alt: 'Grenade Grade Herb House', logo: 'orgs/grenade-grade.webp', w: 520, h: 175, dh: 50 },
     { name: 'Jays Care Foundation', alt: 'Jays Care Foundation', logo: 'orgs/jays-care.jpg', w: 207, h: 83, dh: 62, cls: 'is-flat' },
     { name: 'YRDSB', alt: 'York Region District School Board', logo: 'orgs/yrdsb.svg', w: 170, h: 88, dh: 54 },
-    { name: 'NACCA', alt: 'National Aboriginal Capital Corporations Association', logo: 'orgs/nacca.svg', w: 235, h: 50, dh: 38 },
+    { name: 'NACCA', alt: 'Newmarket African Caribbean Canadian Association' },
     { name: 'League of Innovators', alt: 'League of Innovators', logo: 'orgs/league-of-innovators.webp', w: 690, h: 129, dh: 38 },
     { name: 'Osgoode IP Innovation Clinic', alt: 'Osgoode Hall Law School, IP Innovation Clinic', logo: 'orgs/osgoode.svg', w: 126, h: 34, dh: 40 },
     { name: 'Obsidi by BPTN', alt: 'Obsidi by BPTN', logo: 'orgs/obsidi.png', w: 800, h: 153, dh: 30, cls: 'is-white' },
@@ -182,7 +184,7 @@ export function home() {
     { name: 'Cara Burke', logo: 'cara-burke.svg', w: 128, h: 128, dh: 40, mark: true },
   ];
   const proofItem = (n, i) => {
-    if (!n.logo) return `<li class="${i % 2 ? 'mq-sans' : 'mq-serif'}">${esc(n.name)}</li>`;
+    if (!n.logo) return `<li class="${i % 2 ? 'mq-sans' : 'mq-serif'}"${n.alt ? ` title="${esc(n.alt)}"` : ''}>${esc(n.name)}</li>`;
     const img = `<img src="${L(`assets/logos/${n.logo}`)}" width="${n.w}" height="${n.h}" style="--h:${n.dh}px" alt="${n.mark ? '' : esc(n.alt)}" loading="lazy" decoding="async"${n.cls ? ` class="${n.cls}"` : ''} />`;
     return n.mark
       ? `<li class="mq-logo mq-mark mq-serif">${img}<span>${esc(n.name)}</span></li>`
@@ -357,6 +359,7 @@ ${hero(L, {
   <div class="wrap">
     ${sectionHead('01', 'The four', 'Pick the one that sounds <em>like your week.</em>')}
     ${serviceCards(L)}
+    <p class="also-h rv">Run a nonprofit? <a href="${L('services/nonprofits/')}">See how we work with nonprofits</a></p>
   </div>
 </section>
 <section class="sec sec-panel">
@@ -464,6 +467,80 @@ ${hero(L, {
       faqNode(path, s.faq),
     ],
     next: nxt ? [nxt.short, `services/${nxt.slug}/`, `Service ${nxt.n}`] : ['Work', 'work/', 'Where it has been done'],
+  };
+}
+
+// ---------- Nonprofits ----------
+export function nonprofitPage() {
+  const path = 'services/nonprofits/';
+  const L = linker(path);
+  const n = NONPROFITS;
+  const work = ALL_WORK.filter((w) => w.sector === 'Nonprofit');
+  const body = `
+${hero(L, {
+    k: '<span>Services</span><span>Nonprofits</span>',
+    title: lines([esc(n.headline[0]), `<em>${esc(n.headline[1])}</em>`]),
+    lede: esc(n.answer),
+    actions: `${book('Book a call', 'btn btn-primary btn-lg')}<a class="btn btn-line on-panel" href="#proof">See RebuildMeConnect</a>`,
+  })}
+<section class="sec">
+  <div class="wrap split">
+    <div>${sectionHead('01', 'Where we started', 'Our first client <em>was a nonprofit.</em>')}</div>
+    <div class="prose rv"><p class="lead">${esc(n.lede)}</p><p class="for"><span>Who it is for</span> ${esc(n.who)}</p></div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    ${sectionHead('02', 'Sound familiar?', 'Signs it is <em>time.</em>')}
+    <ul class="signs">${n.signs.map((t, j) => `<li class="rv" style="--d:${j % 2}"><span class="sign-n">0${j + 1}</span><p>${esc(t)}</p></li>`).join('')}</ul>
+  </div>
+</section>
+<section class="sec sec-panel">
+  <div class="wrap">
+    ${sectionHead('03', 'What you get', 'What changes <em>for your team.</em>')}
+    <dl class="gets">${n.gets.map(([h, p], j) => `<div class="rv" style="--d:${j % 2}"><dt>${esc(h)}</dt><dd>${esc(p)}</dd></div>`).join('')}</dl>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    ${sectionHead('04', 'How it runs', 'Three steps, <em>one person.</em>')}
+    ${steps(n.steps)}
+  </div>
+</section>
+<section class="sec" id="proof">
+  <div class="wrap">
+    ${sectionHead('05', 'In practice', 'Where we have <em>done this.</em>')}
+    <div class="work-grid">${work.map((w, j) => workCard(L, w, j)).join('')}</div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap faq-grid">
+    ${sectionHead('06', 'Questions', 'What nonprofits <em>ask us.</em>')}
+    ${faqList(n.faq)}
+  </div>
+</section>
+<section class="sec sec-tight">
+  <div class="wrap">
+    <p class="also-h rv">The services behind it</p>
+    <ul class="also">${SERVICES.map((o) => `<li class="rv"><a href="${L(`services/${o.slug}/`)}"><span class="svc-n">${o.n}</span>${esc(o.short)}${ARROW}</a></li>`).join('')}</ul>
+  </div>
+</section>`;
+  return {
+    path, body,
+    title: n.title,
+    description: n.description,
+    crumbs: [['Home', ''], ['Services', 'services/'], ['Nonprofits', path]],
+    about: abs(path + '#service'),
+    schema: [
+      {
+        '@type': 'Service', '@id': abs(path + '#service'), name: n.title, serviceType: 'Nonprofit technology and operations consulting', description: n.answer, url: abs(path),
+        provider: { '@id': abs('#business') },
+        areaServed: [{ '@type': 'City', name: 'Toronto' }, { '@type': 'Place', name: 'Greater Toronto Area' }, { '@type': 'Country', name: 'Canada' }],
+        audience: { '@type': 'Audience', audienceType: 'Nonprofit organizations' },
+      },
+      faqNode(path, n.faq),
+    ],
+    next: [SERVICES[0].short, `services/${SERVICES[0].slug}/`, 'Service 01'],
   };
 }
 

@@ -40,8 +40,11 @@ node build.mjs
 
 That rewrites every page, `404.html`, `sitemap.xml`, `robots.txt` and `llms.txt`. Commit the result; GitHub Pages serves it as is. No packages to install.
 
+`src/lastmod.json` keeps a fingerprint of each page. A page's date in `sitemap.xml` moves to today only when its HTML changes, so commit that file with the pages.
+
 ## Things to fill in (search `src/data.mjs` for `TODO(Joel)`)
 
+- **Profiles**: add each new Callou Consulting profile (LinkedIn company page, Google Business Profile, Clutch) to `SITE.profiles` and rebuild. It feeds the business's `sameAs`, which tells AI engines those pages are the same firm.
 - **Domain**: change `SITE.url` and rebuild. Canonical tags, social cards, structured data, sitemap, robots and llms.txt all follow it. Switch `SITE.email` to the domain address at the same time.
 - **LinkedIn**: `SITE.linkedinUrl` drives the LinkedIn links and structured data.
 - **Client quotes**: each case study has a commented-out quote block in `src/pages.mjs`.

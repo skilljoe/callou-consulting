@@ -93,6 +93,8 @@ export function businessNode() {
     founder: { '@id': ID.person() },
     address: { '@type': 'PostalAddress', addressLocality: 'Toronto', addressRegion: 'ON', addressCountry: 'CA' },
     areaServed: [
+      { '@type': 'City', name: 'Toronto', containedInPlace: { '@type': 'AdministrativeArea', name: 'Ontario, Canada' } },
+      { '@type': 'City', name: 'Kingston', containedInPlace: { '@type': 'Country', name: 'Jamaica' } },
       { '@type': 'Place', name: 'Greater Toronto Area' },
       { '@type': 'Country', name: 'Canada' },
       { '@type': 'Country', name: 'Jamaica' },
@@ -105,7 +107,7 @@ export function businessNode() {
       itemListElement: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: abs(`services/${s.slug}/`) } })),
     },
     potentialAction: { '@type': 'ReserveAction', target: SITE.bookingUrl, name: 'Book a call' },
-    sameAs: SITE.linkedinUrl ? [SITE.linkedinUrl] : undefined,
+    sameAs: SITE.profiles.length ? SITE.profiles : undefined,
   };
 }
 
