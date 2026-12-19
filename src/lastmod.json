@@ -12,7 +12,19 @@
     "date": "2026-12-19"
   },
   "insights/": {
-    "hash": "6735ff1b3515a8f5",
+    "hash": "f704c0f0f445473b",
+    "date": "2026-12-19"
+  },
+  "insights/ai-for-toronto-nonprofits/": {
+    "hash": "aafce758d1405f33",
+    "date": "2026-12-19"
+  },
+  "insights/outgrown-spreadsheets/": {
+    "hash": "8ab410dfe8eac4cf",
+    "date": "2026-12-19"
+  },
+  "insights/the-process-was-the-product/": {
+    "hash": "c460a06ad359a59c",
     "date": "2026-12-19"
   },
   "privacy/": {
@@ -20,19 +32,19 @@
     "date": "2026-12-19"
   },
   "services/": {
-    "hash": "07f348a51ee628af",
+    "hash": "8177ed35c25ace0d",
     "date": "2026-12-19"
   },
   "services/ai-and-data/": {
-    "hash": "7d96787226690986",
+    "hash": "e1c62bb67c29bab2",
     "date": "2026-12-19"
   },
   "services/business-consulting/": {
-    "hash": "bf6a9344ae88fc2a",
+    "hash": "01766f4ea9c09153",
     "date": "2026-12-19"
   },
   "services/custom-software/": {
-    "hash": "9e7de3eb7269d558",
+    "hash": "20c97b1fe6f91aca",
     "date": "2026-12-19"
   },
   "services/nonprofits/": {
@@ -72,7 +84,7 @@
     "date": "2026-12-19"
   },
   "work/": {
-    "hash": "1c5c4b376d38a373",
+    "hash": "49de235425f8e509",
     "date": "2026-12-19"
   },
   "work/cara-burke/": {
@@ -92,15 +104,15 @@
     "date": "2026-12-19"
   },
   "work/quickpos/": {
-    "hash": "d4cb49639c386834",
+    "hash": "30d6594ca815e814",
     "date": "2026-12-19"
   },
   "work/rebuildmeconnect/": {
-    "hash": "b5d8a3e69fd2e639",
+    "hash": "b16db7377a56b5d0",
     "date": "2026-12-19"
   },
   "work/spanvo/": {
-    "hash": "d10023f904c62921",
+    "hash": "4bb728fbc07ef8bb",
     "date": "2026-12-19"
   }
 }
