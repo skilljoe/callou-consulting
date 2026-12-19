@@ -40,6 +40,8 @@ node build.mjs
 
 That rewrites every page, `404.html`, `sitemap.xml`, `robots.txt` and `llms.txt`. Commit the result; GitHub Pages serves it as is. No packages to install.
 
+After GitHub Pages publishes a change, run `node indexnow.mjs` to tell Bing and other IndexNow engines which pages to recrawl.
+
 `src/lastmod.json` keeps a fingerprint of each page. A page's date in `sitemap.xml` moves to today only when its HTML changes, so commit that file with the pages.
 
 ## Things to fill in (search `src/data.mjs` for `TODO(Joel)`)

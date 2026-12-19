@@ -23,6 +23,9 @@ export const SITE = {
   newsletter: { name: 'Count on Callou', substack: 'https://countoncallou.substack.com/', linkedin: 'https://www.linkedin.com/newsletters/7526708787055951872/' },
   oneLiner: 'Callou Consulting is a Toronto consultancy, run by founder Joel Callou, that helps small businesses and nonprofits in the Greater Toronto Area fix how their operations run, then builds what they need: custom software and web apps, AI and data tools, and websites.',
   updated: '2026-12-04',
+  // IndexNow tells Bing (which ChatGPT search draws on) and other engines when pages change. The key is public
+  // by design: build.mjs writes it to /<key>.txt, and `node indexnow.mjs` submits every sitemap URL after a deploy.
+  indexNowKey: 'e8d50998c321528b0f8fe7e9c7e658b4',
 };
 
 export const SERVICES = [
@@ -438,7 +441,21 @@ export const ARTICLES = [
     topic: 'Operations',
     services: ['business-consulting', 'custom-software'],
     work: ['rebuildmeconnect'],
-    status: 'draft',
+    status: 'published',
+    date: '2026-12-19',
+    body: `<p>Usually you need to fix how you work first. An app built on top of a process nobody agrees on just makes the confusion faster. That was the biggest lesson from my first client engagement, and it shapes every project since.</p>
+<h2>What the client asked for</h2>
+<p>Re-Build Me Inc. is a nonprofit serving young people aged 15 to 35 in Brampton and Toronto. They came to me asking for a portal. Referrals and case files were spread across too many places, and the team needed one shared view of every young person’s file.</p>
+<h2>What they needed first</h2>
+<p>Before building anything, we sat down with how a referral actually moved through the organization. The real work was agreeing, as a whole team, on one way of handling a referral: who takes it, what eligibility means, what goes in the file and what happens next.</p>
+<p>Once that was agreed, the software was the easy part. RebuildMeConnect handles referrals, eligibility, case files, facilitator notes and participant job search, with summaries and matching inside the system. It has been live in production since October 2026. Before launch, an independent QA review passed 13 checks and caught 4 issues, including a critical scheduling bug, all fixed before cutover.</p>
+<h2>How to tell which problem you have</h2>
+<ul>
+<li>Ask three people on your team how one task gets done. If you get three answers, start with the process.</li>
+<li>If everyone agrees on the process and it still takes too long, that is a tools problem.</li>
+<li>If you are about to buy software to stop people doing things differently, the software will not fix it. Agreement will.</li>
+</ul>
+<p>Sometimes the fix is a process. Sometimes it is a tool. Usually it is the process first, then a tool built to fit it.</p>`,
   },
   {
     slug: 'outgrown-spreadsheets',
@@ -448,7 +465,20 @@ export const ARTICLES = [
     topic: 'Software',
     services: ['custom-software'],
     work: ['quickpos', 'spanvo'],
-    status: 'draft',
+    status: 'published',
+    date: '2026-12-19',
+    body: `<p>It is time for real software when the spreadsheet stops being a tool and becomes the place where the business lives. The spreadsheet itself is rarely the problem. The problem is when three people edit it, nobody fully trusts it, and the business runs on whoever remembers what changed.</p>
+<h2>Five signs</h2>
+<ol>
+<li><strong>More than one version of the truth.</strong> There is a “final” file, a “final v2” and a copy on someone’s laptop.</li>
+<li><strong>One person holds it together.</strong> When they are away, nobody is sure which tab is current or what a formula does.</li>
+<li><strong>You retype the same information.</strong> An order goes into the sheet, then into an invoice, then into a message to a customer.</li>
+<li><strong>Mistakes show up late.</strong> You find out a number was wrong after the customer, the supplier or the bank does.</li>
+<li><strong>You run more than one location or team.</strong> Stock, sales or bookings need to be handled the same way everywhere, and a shared sheet cannot enforce that.</li>
+</ol>
+<h2>What “real software” can mean</h2>
+<p>It does not have to be a big system. For Grenade Grade Herb House in Jamaica, it meant a multi store point of sale, QuickPOS, that handles pricing with GCT included, staff roles and stock transfers between locations, so every counter works the same way. For small GTA trades shops, it meant Spanvo, a back office that takes a booking request all the way to an invoice and a review request.</p>
+<p>Sometimes an existing tool fits, and that is the cheaper answer. Before you buy or build anything, write down how the work actually moves today. If that list is clear, the right tool usually is too.</p>`,
   },
   {
     slug: 'ai-for-toronto-nonprofits',
@@ -458,7 +488,25 @@ export const ARTICLES = [
     topic: 'AI and people',
     services: ['ai-and-data'],
     work: ['rebuildmeconnect'],
-    status: 'draft',
+    status: 'published',
+    date: '2026-12-19',
+    body: `<p>Yes, if it starts with the boring work and keeps people in charge of decisions about people. The best use of AI in a small organization is boring on purpose: the summary written, the follow up sent, the number found. Your people keep the judgment.</p>
+<h2>Where AI helps a nonprofit</h2>
+<ul>
+<li><strong>Summaries.</strong> Turning long case notes or meeting notes into a short summary a colleague can read in a minute.</li>
+<li><strong>Finding information.</strong> Answering “where is that policy” or “what did we tell this funder last year” from your own documents.</li>
+<li><strong>First drafts.</strong> Follow up emails, reports and grant sections that a person then reads, corrects and owns.</li>
+<li><strong>Matching.</strong> Suggesting which program or opportunity might fit, for a staff member to decide on.</li>
+</ul>
+<h2>Where people stay in charge</h2>
+<p>Eligibility, risk, and anything that changes what happens to a person are decisions for people, not software. AI can prepare the information. A staff member makes the call.</p>
+<h2>Protect the people you serve</h2>
+<ul>
+<li>Do not paste client names, case details or health information into a free public AI tool.</li>
+<li>Use tools where you control where the data goes, and say in your privacy notice how you use them.</li>
+<li>Start with one small, boring task, measure the time it saves, then decide on the next one.</li>
+</ul>
+<p>In RebuildMeConnect, the case management portal I built for a youth nonprofit in Brampton and Toronto, summaries and matching happen inside the system, next to the case file, and staff make every decision about the young people they serve.</p>`,
   },
   {
     slug: 'custom-web-app-cost-toronto',
