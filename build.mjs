@@ -1,9 +1,10 @@
 // Builds the static site from src/. No dependencies: run `node build.mjs`.
 // The HTML it writes is committed, so GitHub Pages serves it as is.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, SERVICES, WORK, VENTURES, ARTICLES, TALKS } from './src/data.mjs';
+import { SITE, SERVICES, WORK, VENTURES, ARTICLES, TALKS, NONPROFITS } from './src/data.mjs';
 import { render, abs, esc } from './src/layout.mjs';
 import * as P from './src/pages.mjs';
 import { TOOLS } from './src/tools.mjs';
@@ -19,6 +20,7 @@ const pages = [
   P.home(),
   P.servicesPage(),
   ...SERVICES.map((s, i) => P.servicePage(s, i)),
+  P.nonprofitPage(),
   P.toolsPage(),
   ...TOOLS.map((t, i) => P.toolPage(t, i)),
   P.workPage(),
@@ -32,7 +34,25 @@ const pages = [
   P.privacyPage(),
 ];
 
-for (const page of pages) out(page.path + 'index.html', render(page));
+// Real last-changed dates for sitemap.xml. src/lastmod.json keeps a fingerprint and a date per page; a page
+// gets today's date (Toronto time) only when its HTML actually changes, so search engines can trust the dates.
+const LASTMOD = join(root, 'src/lastmod.json');
+const stamps = existsSync(LASTMOD) ? JSON.parse(readFileSync(LASTMOD, 'utf8')) : {};
+const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
+const lastmod = {};
+for (const page of pages) {
+  const rel = page.path + 'index.html';
+  const html = render(page);
+  const hash = createHash('sha256').update(html).digest('hex').slice(0, 16);
+  const prev = stamps[page.path];
+  let date = today;
+  if (prev && prev.hash === hash) date = prev.date;
+  else if (!prev && existsSync(join(root, rel)) && readFileSync(join(root, rel), 'utf8') === html) date = SITE.updated;
+  stamps[page.path] = { hash, date };
+  lastmod[page.path] = date;
+  out(rel, html);
+}
+writeFileSync(LASTMOD, JSON.stringify(Object.fromEntries(Object.entries(stamps).filter(([k]) => k in lastmod).sort()), null, 2) + '\n');
 
 // 404: GitHub Pages serves it at whatever address was missed, so it pins links to the site root.
 const base = new URL(SITE.url).pathname;
@@ -54,7 +74,7 @@ out('404.html', nf);
 const indexable = pages.filter((p) => !p.noindex);
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${indexable.map((p) => `  <url>\n    <loc>${abs(p.path)}</loc>\n    <lastmod>${SITE.updated}</lastmod>\n  </url>`).join('\n')}
+${indexable.map((p) => `  <url>\n    <loc>${abs(p.path)}</loc>\n    <lastmod>${lastmod[p.path]}</lastmod>\n  </url>`).join('\n')}
 </urlset>
 `);
 
@@ -73,6 +93,7 @@ out('llms.txt', `# Callou Consulting
 ## Services
 
 ${SERVICES.map((s) => `- [${s.name}](${abs(`services/${s.slug}/`)}): ${s.answer}`).join('\n')}
+- [Nonprofits](${abs('services/nonprofits/')}): ${NONPROFITS.answer}
 
 ## Work
 
