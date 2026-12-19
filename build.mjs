@@ -78,6 +78,9 @@ ${indexable.map((p) => `  <url>\n    <loc>${abs(p.path)}</loc>\n    <lastmod>${l
 </urlset>
 `);
 
+// IndexNow key file: proves to search engines that the key belongs to this site.
+out(`${SITE.indexNowKey}.txt`, SITE.indexNowKey + '\n');
+
 out('robots.txt', `# AI search and assistant crawlers are welcome: they are how the site gets cited.
 User-agent: *
 Allow: /
