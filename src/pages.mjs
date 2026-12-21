@@ -1,7 +1,7 @@
 // Page bodies. Each function returns a page object for layout.render().
 import { SITE, SERVICES, WORK, VENTURES, ARTICLES, FAQ, CAREER, TALKS, SPEAKING_INTRO, SPEAKING_TOPICS, NONPROFITS } from './data.mjs';
 import { TOOLS, ANSWERS, toolFor } from './tools.mjs';
-import { esc, linker, abs, svc, wrk, book, kicker, cover, caseShots, ARROW, ARROW_OUT, faqNode, businessNode, personNode, websiteNode } from './layout.mjs';
+import { esc, linker, abs, svc, wrk, book, cover, caseShots, ARROW, ARROW_OUT, faqNode, businessNode, personNode, websiteNode } from './layout.mjs';
 
 // Drafts never reach a page: every list of articles goes through this.
 const published = () => ARTICLES.filter((a) => a.status === 'published');
@@ -25,11 +25,10 @@ const brandTitle = (L, w) => w.logo?.word
   : `${brandLogo(L, { ...w, logo: w.logo && { ...w.logo, alt: '' } })}<span>${esc(w.name)}</span>`;
 
 // ---------- Shared components ----------
-function hero(L, { k, title, lede, actions = '', aside = '', cls = '' }) {
+function hero(L, { title, lede, actions = '', aside = '', cls = '' }) {
   return `<section class="hero ${cls}">
   <div class="wrap hero-grid">
     <div class="hero-main">
-      ${k ? `<p class="hero-k">${k}</p>` : ''}
       <h1 class="hero-h">${title}</h1>
       ${lede ? `<p class="hero-lede">${lede}</p>` : ''}
       ${actions ? `<div class="cta-row">${actions}</div>` : ''}
@@ -81,7 +80,7 @@ function serviceCards(L) {
   return `<ol class="svc-cards">
       ${SERVICES.map((s, i) => `<li class="rv" style="--d:${i % 2}">
         <a class="svc-card" href="${L(`services/${s.slug}/`)}">
-          <span class="sc-top"><span class="sc-n">${s.n}</span>${s.tag ? `<span class="pill">${esc(s.tag)}</span>` : ''}</span>
+          ${s.tag ? `<span class="sc-top"><span class="pill">${esc(s.tag)}</span></span>` : ''}
           <span class="sc-name">${esc(s.name)}</span>
           <span class="sc-desc">${esc(s.answer)}</span>
           <span class="sc-go">How it works <span class="sc-arrow" aria-hidden="true">${ARROW}</span></span>
@@ -103,26 +102,26 @@ function connectionMap(L) {
 <div class="cmap${ideas.length ? '' : ' cmap-2'}" data-cmap>
   <svg class="cmap-lines" aria-hidden="true"></svg>
   <div class="cmap-col">
-    <p class="cmap-h"><span>01</span> What we do</p>
-    ${SERVICES.map((s) => `<a class="cmap-node" href="${L(`services/${s.slug}/`)}" ${attr(`s-${s.slug}`)}><span class="cn-k">${s.n}</span>${esc(s.short)}</a>`).join('\n    ')}
+    <p class="cmap-h">What we do</p>
+    ${SERVICES.map((s) => `<a class="cmap-node" href="${L(`services/${s.slug}/`)}" ${attr(`s-${s.slug}`)}>${esc(s.short)}</a>`).join('\n    ')}
   </div>
   <div class="cmap-col">
-    <p class="cmap-h"><span>02</span> Where we did it</p>
+    <p class="cmap-h">Where we did it</p>
     ${ALL_WORK.map((w) => `<a class="cmap-node" href="${L(`work/${w.slug}/`)}" ${attr(`w-${w.slug}`)}><span class="cn-k">${esc(isVenture(w) ? w.kind : w.sector)}</span>${esc(w.name)}</a>`).join('\n    ')}
   </div>
   ${ideas.length ? `<div class="cmap-col">
-    <p class="cmap-h"><span>03</span> What we learned</p>
+    <p class="cmap-h">What we learned</p>
     ${ideas.map((a) => `<a class="cmap-node idea" href="${L(`insights/${a.slug}/`)}" ${attr(`a-${a.slug}`)}><span class="cn-k">${esc(a.topic)}</span>${esc(a.question)}</a>`).join('\n    ')}
   </div>` : ''}
 </div>`;
 }
 
 function steps(items) {
-  return `<ol class="steps">${items.map(([h, p], i) => `<li class="step rv" style="--d:${i}"><span class="step-n">0${i + 1}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>`;
+  return `<ol class="steps">${items.map(([h, p], i) => `<li class="step rv" style="--d:${i}"><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>`;
 }
 
-function sectionHead(n, label, title, sub = '') {
-  return `<div class="sec-head rv">${kicker(n, label)}<h2 class="h2">${title}</h2>${sub ? `<p class="sec-sub">${sub}</p>` : ''}</div>`;
+function sectionHead(title, sub = '') {
+  return `<div class="sec-head rv"><h2 class="h2">${title}</h2>${sub ? `<p class="sec-sub">${sub}</p>` : ''}</div>`;
 }
 
 function talksList(L, { compact = false } = {}) {
@@ -200,7 +199,6 @@ export function home() {
   const body = `
 <section class="hero hero-home">
   <div class="wrap hh">
-    <p class="hero-k"><span>Toronto, Canada</span><span>Kingston, Jamaica</span></p>
     <h1 class="hero-h"><span class="line">Your partner for</span> <span class="line"><em><span class="swap" data-swap>${['the plan.', 'the systems.', 'the software.', 'what comes next.'].map((t, i, a) => `<span${i === a.length - 1 ? ' class="on"' : ' aria-hidden="true"'}>${t}</span>`).join('')}</span></em></span></h1>
     <p class="hero-lede">Ready for more customers, a bigger team or a second location? We sort out how the business runs, then build the software and AI tools that get it there.</p>
     <form class="ask" action="${L('contact/')}" method="get" data-ask data-examples="${esc(ASK.map((a) => a[2]).join('|'))}">
@@ -242,10 +240,10 @@ export function home() {
 
 <section class="sec" id="start">
   <div class="wrap">
-    ${sectionHead('01', 'Start here', 'What problem are you <em>trying to solve?</em>', 'Pick the one that sounds like your week. We will show you where we would start, what you would get, and a real job where we did it.')}
+    ${sectionHead('What problem are you <em>trying to solve?</em>', 'Pick the one that sounds like your week. We will show you where we would start, what you would get, and a real job where we did it.')}
     <div class="selector rv">
       <div class="sel-tabs" role="tablist" aria-label="Choose your problem">
-        ${problems.map(([id, label], i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="sel-n">0${i + 1}</span><span>${esc(label)}</span></button>`).join('\n        ')}
+        ${problems.map(([id, label], i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span>${esc(label)}</span></button>`).join('\n        ')}
       </div>
       <div class="sel-panels">
         ${problems.map(([id, , s, h, p, w, proof], i) => `<div class="sel-panel" role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}"${i ? ' hidden' : ''}>
@@ -254,7 +252,7 @@ export function home() {
           <p>${esc(p)}</p>
           <p class="sel-proof"><span>Proof</span> ${esc(proof)} <a href="${L(`work/${w}/`)}">${esc(wrk(w).name)} case study ${ARROW}</a></p>
           <div class="cta-row">${book('Book a call about this', 'btn btn-primary btn-sm')}<a class="btn btn-line on-panel btn-sm" href="${L(`services/${s}/`)}">How we do it</a></div>
-          ${toolFor(s) ? `<p class="sel-tool"><span>Free tool</span> <a href="${L(`tools/${toolFor(s).slug}/`)}">${esc(toolFor(s).name)}</a> <span class="sel-time">${esc(toolFor(s).time)}</span></p>` : ''}
+          ${toolFor(s) ? `<p class="sel-tool">Not ready to talk? <a href="${L(`tools/${toolFor(s).slug}/`)}">Try the free ${esc(toolFor(s).short.toLowerCase())}</a></p>` : ''}
         </div>`).join('\n        ')}
       </div>
     </div>
@@ -263,14 +261,14 @@ export function home() {
 
 <section class="sec" id="services">
   <div class="wrap">
-    ${sectionHead('02', 'Services', 'Four ways we help, <em>in the order they usually happen.</em>', 'Consulting first. The technology is how the fix gets delivered, never the other way around.')}
+    ${sectionHead('Four ways we help, <em>in the order they usually happen.</em>', 'Consulting first. The technology is how the fix gets delivered, never the other way around.')}
     ${serviceCards(L)}
   </div>
 </section>
 
 <section class="sec sec-panel work-sec" id="work">
   <div class="wrap">
-    ${sectionHead('03', 'Selected work', 'Work you <em>can check.</em>', 'Real builds for real teams. Click through and see for yourself. No invented numbers, no borrowed results.')}
+    ${sectionHead('Work you <em>can check.</em>', 'Real builds for real teams. Click through and see for yourself. No invented numbers, no borrowed results.')}
     <ol class="work-cards">
       ${WORK.map((w, i) => `<li class="rv" style="--d:${i % 2}">
         <a class="work-card-h" href="${L(`work/${w.slug}/`)}">
@@ -295,7 +293,7 @@ export function home() {
 
 <section class="sec" id="process">
   <div class="wrap">
-    ${sectionHead('04', 'How it runs', 'Simple <em>on purpose.</em>', 'No account managers, no handoffs. The person you talk to on day one is the person who builds it.')}
+    ${sectionHead('Simple <em>on purpose.</em>', 'No account managers, no handoffs. The person you talk to on day one is the person who builds it.')}
     ${steps([
       ['Book a call', 'Tell us what is not working, in plain language. We talk through whether it is a process problem, a tools problem, or both.'],
       ['Agree the fix', 'You get a clear read of the problem and a practical plan before anything gets built. No surprises dressed up as scope.'],
@@ -306,7 +304,7 @@ export function home() {
 
 <section class="sec" id="tools">
   <div class="wrap">
-    ${sectionHead('05', 'Free tools', 'Not ready to talk? <em>Check where you stand.</em>', 'Quick self-checks built from the questions we ask in a first conversation. A result on the page in a few minutes, free, no sign-up.')}
+    ${sectionHead('Not ready to talk? <em>Check where you stand.</em>', 'Quick self-checks built from the questions we ask in a first conversation. A result on the page in a few minutes, free, no sign-up.')}
     ${toolCards(L)}
   </div>
 </section>
@@ -317,7 +315,6 @@ export function home() {
       <img src="${L('assets/joel-callou-800.webp')}" alt="Portrait of Joel Callou, founder of Callou Consulting" width="800" height="1044" loading="lazy" decoding="async" />
     </figure>
     <div class="founder-copy">
-      ${kicker('06', 'The founder')}
       <blockquote class="pull rv"><p>Technology should <em>amplify people,</em> not replace them.</p></blockquote>
       <p class="rv">I have sat on every side of the table. I led the student council at Kingston College, studied law at the University of the West Indies, sold for four years at Mears Media, grew a community at Obsidi by BPTN, run the business side of Touch of Class Soccer, and came through the Skillhat cohort to become a senior business analyst. Every one of those rooms taught me the same thing from a different angle: how people really work, and what it takes to get them moving.</p>
       <p class="rv">Callou Consulting is where I put all of it to work for you. I also founded <a href="${L('work/openpinna/')}">OpenPinna</a>, an AI startup for public safety, and I speak to young people and educators for <a href="${L('speaking/')}">Jays Care Foundation, YRDSB and NACCA</a> about how a career or a business actually starts.</p>
@@ -328,7 +325,7 @@ export function home() {
 
 <section class="sec" id="faq-sec">
   <div class="wrap faq-grid">
-    ${sectionHead('07', 'Questions', 'Straight answers <em>before you book.</em>')}
+    ${sectionHead('Straight answers <em>before you book.</em>')}
     ${faqList(FAQ)}
   </div>
 </section>
@@ -339,7 +336,7 @@ export function home() {
     ogTitle: 'Callou Consulting · Your partner for what comes next',
     description: 'Joel Callou helps GTA small businesses and nonprofits fix how the work runs, then builds what it needs: custom software, AI and data, and websites.',
     schema: [businessNode(), personNode(true), websiteNode(), faqNode(path, FAQ)],
-    next: ['Services', 'services/', 'Four ways we help'],
+    next: ['Services', 'services/'],
   };
 }
 
@@ -349,7 +346,6 @@ export function servicesPage() {
   const L = linker(path);
   const body = `
 ${hero(L, {
-    k: '<span>Services</span><span>How we can help</span>',
     title: lines(['Consulting first.', '<em>Then the build.</em>']),
     lede: 'Most businesses do not need more software. They need someone to figure out what is actually broken, fix it, and then build exactly what keeps it fixed. That is the whole job, and we do all of it.',
     actions: book('Book a call', 'btn btn-primary btn-lg'),
@@ -357,20 +353,20 @@ ${hero(L, {
   })}
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('01', 'The four', 'Pick the one that sounds <em>like your week.</em>')}
+    ${sectionHead('Pick the one that sounds <em>like your week.</em>')}
     ${serviceCards(L)}
     <p class="also-h rv">Run a nonprofit? <a href="${L('services/nonprofits/')}">See how we work with nonprofits</a></p>
   </div>
 </section>
 <section class="sec sec-panel">
   <div class="wrap">
-    ${sectionHead('02', 'How it connects', 'One practice, <em>four doors in.</em>', 'Every service below has been used on real work. Follow the threads.')}
+    ${sectionHead('One practice, <em>four doors in.</em>', 'Every service below has been used on real work. Follow the threads.')}
     ${connectionMap(L)}
   </div>
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('03', 'Why this order', 'Most clients ask for a website. <em>The real problem is usually underneath.</em>')}
+    ${sectionHead('Most clients ask for a website. <em>The real problem is usually underneath.</em>')}
     <div class="prose rv">
       <p>A process held together by memory. Work done by hand that a system should do. Numbers nobody trusts. If we build software on top of that, you get the same problem, faster. So we start with how the work actually runs, then build what it needs, and the same person does both.</p>
     </div>
@@ -386,7 +382,7 @@ ${hero(L, {
       '@type': 'ItemList', '@id': abs(path + '#list'), name: 'Services',
       itemListElement: SERVICES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: abs(`services/${s.slug}/`) })),
     }],
-    next: [SERVICES[0].short, `services/${SERVICES[0].slug}/`, 'Service 01'],
+    next: [SERVICES[0].short, `services/${SERVICES[0].slug}/`],
   };
 }
 
@@ -400,54 +396,52 @@ export function servicePage(s, i) {
   const tool = toolFor(s.slug);
   const body = `
 ${hero(L, {
-    k: `<span>Services</span><span>${esc(s.short)}</span>`,
     title: lines([esc(s.headline[0]), `<em>${esc(s.headline[1])}</em>`]),
     lede: esc(s.answer),
     actions: `${book('Book a call', 'btn btn-primary btn-lg')}<a class="btn btn-line on-panel" href="#proof">See it in practice</a>`,
-    aside: `<div class="svc-glyph" aria-hidden="true"><span>${s.n}</span></div>`,
   })}
 <section class="sec">
   <div class="wrap split">
-    <div>${sectionHead('01', 'The approach', esc(s.name))}</div>
+    <div>${sectionHead(esc(s.name))}</div>
     <div class="prose rv"><p class="lead">${esc(s.lede)}</p><p class="for"><span>Who it is for</span> ${esc(s.who)}</p></div>
   </div>
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('02', 'Sound familiar?', 'Signs it is <em>time.</em>')}
-    <ul class="signs">${s.signs.map((t, j) => `<li class="rv" style="--d:${j % 2}"><span class="sign-n">0${j + 1}</span><p>${esc(t)}</p></li>`).join('')}</ul>
+    ${sectionHead('Signs it is <em>time.</em>')}
+    <ul class="signs">${s.signs.map((t, j) => `<li class="rv" style="--d:${j % 2}"><p>${esc(t)}</p></li>`).join('')}</ul>
     ${tool ? `<div class="tool-intro rv"><p class="also-h">Not sure? Check where you stand</p></div>${toolBlock(L, tool)}` : ''}
   </div>
 </section>
 <section class="sec sec-panel">
   <div class="wrap">
-    ${sectionHead('03', 'What you get', 'What changes <em>for you.</em>')}
+    ${sectionHead('What changes <em>for you.</em>')}
     <dl class="gets">${s.gets.map(([h, p], j) => `<div class="rv" style="--d:${j % 2}"><dt>${esc(h)}</dt><dd>${esc(p)}</dd></div>`).join('')}</dl>
   </div>
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('04', 'How it runs', 'Three steps, <em>one person.</em>')}
+    ${sectionHead('Three steps, <em>one person.</em>')}
     ${steps(s.steps)}
   </div>
 </section>
 <section class="sec" id="proof">
   <div class="wrap">
-    ${sectionHead('05', 'In practice', `Where we have <em>done this.</em>`)}
+    ${sectionHead(`Where we have <em>done this.</em>`)}
     <div class="work-grid">${work.map((w, j) => workCard(L, w, j)).join('')}</div>
     ${ideasBlock(L, ideas)}
   </div>
 </section>
 <section class="sec">
   <div class="wrap faq-grid">
-    ${sectionHead('06', 'Questions', 'What people <em>ask us.</em>')}
+    ${sectionHead('What people <em>ask us.</em>')}
     ${faqList(s.faq)}
   </div>
 </section>
 <section class="sec sec-tight">
   <div class="wrap">
     <p class="also-h rv">Often paired with</p>
-    <ul class="also">${others.map((o) => `<li class="rv"><a href="${L(`services/${o.slug}/`)}"><span class="svc-n">${o.n}</span>${esc(o.short)}${ARROW}</a></li>`).join('')}</ul>
+    <ul class="also">${others.map((o) => `<li class="rv"><a href="${L(`services/${o.slug}/`)}">${esc(o.short)}${ARROW}</a></li>`).join('')}</ul>
   </div>
 </section>`;
   return {
@@ -466,7 +460,7 @@ ${hero(L, {
       },
       faqNode(path, s.faq),
     ],
-    next: nxt ? [nxt.short, `services/${nxt.slug}/`, `Service ${nxt.n}`] : ['Work', 'work/', 'Where it has been done'],
+    next: nxt ? [nxt.short, `services/${nxt.slug}/`] : ['Work', 'work/'],
   };
 }
 
@@ -478,51 +472,50 @@ export function nonprofitPage() {
   const work = ALL_WORK.filter((w) => w.sector === 'Nonprofit');
   const body = `
 ${hero(L, {
-    k: '<span>Services</span><span>Nonprofits</span>',
     title: lines([esc(n.headline[0]), `<em>${esc(n.headline[1])}</em>`]),
     lede: esc(n.answer),
     actions: `${book('Book a call', 'btn btn-primary btn-lg')}<a class="btn btn-line on-panel" href="#proof">See RebuildMeConnect</a>`,
   })}
 <section class="sec">
   <div class="wrap split">
-    <div>${sectionHead('01', 'Where we started', 'Our first client <em>was a nonprofit.</em>')}</div>
+    <div>${sectionHead('Our first client <em>was a nonprofit.</em>')}</div>
     <div class="prose rv"><p class="lead">${esc(n.lede)}</p><p class="for"><span>Who it is for</span> ${esc(n.who)}</p></div>
   </div>
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('02', 'Sound familiar?', 'Signs it is <em>time.</em>')}
-    <ul class="signs">${n.signs.map((t, j) => `<li class="rv" style="--d:${j % 2}"><span class="sign-n">0${j + 1}</span><p>${esc(t)}</p></li>`).join('')}</ul>
+    ${sectionHead('Signs it is <em>time.</em>')}
+    <ul class="signs">${n.signs.map((t, j) => `<li class="rv" style="--d:${j % 2}"><p>${esc(t)}</p></li>`).join('')}</ul>
   </div>
 </section>
 <section class="sec sec-panel">
   <div class="wrap">
-    ${sectionHead('03', 'What you get', 'What changes <em>for your team.</em>')}
+    ${sectionHead('What changes <em>for your team.</em>')}
     <dl class="gets">${n.gets.map(([h, p], j) => `<div class="rv" style="--d:${j % 2}"><dt>${esc(h)}</dt><dd>${esc(p)}</dd></div>`).join('')}</dl>
   </div>
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('04', 'How it runs', 'Three steps, <em>one person.</em>')}
+    ${sectionHead('Three steps, <em>one person.</em>')}
     ${steps(n.steps)}
   </div>
 </section>
 <section class="sec" id="proof">
   <div class="wrap">
-    ${sectionHead('05', 'In practice', 'Where we have <em>done this.</em>')}
+    ${sectionHead('Where we have <em>done this.</em>')}
     <div class="work-grid">${work.map((w, j) => workCard(L, w, j)).join('')}</div>
   </div>
 </section>
 <section class="sec">
   <div class="wrap faq-grid">
-    ${sectionHead('06', 'Questions', 'What nonprofits <em>ask us.</em>')}
+    ${sectionHead('What nonprofits <em>ask us.</em>')}
     ${faqList(n.faq)}
   </div>
 </section>
 <section class="sec sec-tight">
   <div class="wrap">
     <p class="also-h rv">The services behind it</p>
-    <ul class="also">${SERVICES.map((o) => `<li class="rv"><a href="${L(`services/${o.slug}/`)}"><span class="svc-n">${o.n}</span>${esc(o.short)}${ARROW}</a></li>`).join('')}</ul>
+    <ul class="also">${SERVICES.map((o) => `<li class="rv"><a href="${L(`services/${o.slug}/`)}">${esc(o.short)}${ARROW}</a></li>`).join('')}</ul>
   </div>
 </section>`;
   return {
@@ -540,7 +533,7 @@ ${hero(L, {
       },
       faqNode(path, n.faq),
     ],
-    next: [SERVICES[0].short, `services/${SERVICES[0].slug}/`, 'Service 01'],
+    next: [SERVICES[0].short, `services/${SERVICES[0].slug}/`],
   };
 }
 
@@ -549,7 +542,6 @@ function workRows(L, list, label) {
   return `<ol class="work-list">
       ${list.map((w, i) => `<li class="rv">
         <a class="wl-row" href="${L(`work/${w.slug}/`)}">
-          <span class="wl-n">0${i + 1}</span>
           <span class="wl-cover">${cover(w, { label: false, L, sizes: '(min-width: 601px) 280px, 1px' })}</span>
           <span class="wl-main"><span class="wl-name">${brandTitle(L, w)}</span><span class="wl-sum">${esc(w.summary)}</span></span>
           <span class="wl-meta"><span>${esc(w.kind)}</span><span>${esc(label(w))}</span></span>
@@ -564,7 +556,6 @@ export function workPage() {
   const L = linker(path);
   const body = `
 ${hero(L, {
-    k: '<span>Work</span><span>Things we have built</span>',
     title: lines(['Work you', '<em>can check.</em>']),
     lede: 'A youth nonprofit running on a portal we built. A retailer in Jamaica selling through a point of sale we built. An entertainment consultant’s site. Our own product for trades shops, our founder’s AI startup, and his members-only online store. Every one is real, and most you can open right now.',
     actions: book('Book a call', 'btn btn-primary btn-lg'),
@@ -572,25 +563,25 @@ ${hero(L, {
   })}
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('01', 'Client work', 'Built for <em>real operations.</em>', 'Each one started as a conversation about how the work runs.')}
+    ${sectionHead('Built for <em>real operations.</em>', 'Each one started as a conversation about how the work runs.')}
     ${workRows(L, WORK, (w) => `${w.sector} · ${w.when}`)}
   </div>
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('02', 'Ventures', 'What we are <em>building next.</em>', 'Our founder’s AI startup, a division of Callou Consulting, and his online store. Where each one stands, plainly.')}
+    ${sectionHead('What we are <em>building next.</em>', 'Our founder’s AI startup, a division of Callou Consulting, and his online store. Where each one stands, plainly.')}
     ${workRows(L, VENTURES, (w) => `${w.sector} · ${w.when}`)}
   </div>
 </section>
 <section class="sec sec-panel">
   <div class="wrap">
-    ${sectionHead('03', 'How it connects', 'Each build, <em>and what it took.</em>', 'Which services went into each piece of work.')}
+    ${sectionHead('Each build, <em>and what it took.</em>', 'Which services went into each piece of work.')}
     ${connectionMap(L)}
   </div>
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('04', 'On stage', 'Beyond <em>client work.</em>', 'Talks and workshops for Jays Care Foundation, the York Region District School Board and NACCA.')}
+    ${sectionHead('Beyond <em>client work.</em>', 'Talks and workshops for Jays Care Foundation, the York Region District School Board and NACCA.')}
     ${talksList(L, { compact: true })}
     <p class="more-link rv"><a href="${L('speaking/')}">Speaking ${ARROW}</a></p>
   </div>
@@ -605,7 +596,7 @@ ${hero(L, {
       '@type': 'ItemList', '@id': abs(path + '#list'), name: 'Case studies and ventures',
       itemListElement: ALL_WORK.map((w, i) => ({ '@type': 'ListItem', position: i + 1, name: w.name, url: abs(`work/${w.slug}/`) })),
     }],
-    next: [WORK[0].name, `work/${WORK[0].slug}/`, 'Case study 01'],
+    next: [WORK[0].name, `work/${WORK[0].slug}/`],
   };
 }
 
@@ -616,16 +607,13 @@ export function caseStudy(w) {
   const list = venture ? VENTURES : WORK;
   const i = list.indexOf(w);
   const nxt = ALL_WORK[ALL_WORK.indexOf(w) + 1];
-  const label = (x) => isVenture(x) ? `Venture 0${VENTURES.indexOf(x) + 1}` : `Case study 0${WORK.indexOf(x) + 1}`;
   const ideas = ideasFor((a) => a.work.includes(w.slug));
   const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
   const ext = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
-  let n = 0;
-  const ch = (title, inner) => `<div class="chapter rv">${kicker(`0${++n}`, title)}${inner}</div>`;
+  const ch = (title, inner) => `<div class="chapter rv"><h2 class="ch-h">${esc(title)}</h2>${inner}</div>`;
   const body = `
 ${hero(L, {
     cls: 'hero-case',
-    k: `<span>${venture ? 'Venture' : 'Case study'}</span><span>${esc(w.kind)}</span>`,
     title: lines([esc(w.name)]),
     lede: esc(w.summary),
     actions: [
@@ -663,7 +651,7 @@ ${hero(L, {
 <section class="sec sec-tight">
   <div class="wrap">
     <p class="also-h rv">The services behind it</p>
-    <ul class="also">${w.services.map((s) => `<li class="rv"><a href="${L(`services/${s}/`)}"><span class="svc-n">${svc(s).n}</span>${esc(svc(s).short)}${ARROW}</a></li>`).join('')}</ul>
+    <ul class="also">${w.services.map((s) => `<li class="rv"><a href="${L(`services/${s}/`)}">${esc(svc(s).short)}${ARROW}</a></li>`).join('')}</ul>
     ${ideasBlock(L, ideas)}
   </div>
 </section>
@@ -695,7 +683,7 @@ ${hero(L, {
     crumbs: [['Home', ''], ['Work', 'work/'], [w.name, path]],
     about: abs(path + '#work'),
     schema,
-    next: nxt ? [nxt.name, `work/${nxt.slug}/`, label(nxt)] : ['About Joel', 'about/', 'Who does the work'],
+    next: nxt ? [nxt.name, `work/${nxt.slug}/`] : ['About Joel', 'about/'],
   };
 }
 
@@ -706,7 +694,6 @@ export function aboutPage() {
   const body = `
 ${hero(L, {
     cls: 'hero-about',
-    k: '<span>About</span><span>Joel Callou, founder</span>',
     title: lines(['I have sat on', 'every side', '<em>of the table.</em>']),
     lede: 'Student leader. Law student. Salesman. Community builder. Operator. Analyst. Founder. I have been the one selling, the one buying, the one running the books and the one building the product. So when I sit down with your business, I already know how it feels from your chair.',
     actions: `${book('Book a call', 'btn btn-primary btn-lg')}${SITE.linkedinUrl ? `<a class="btn btn-line on-panel" href="${SITE.linkedinUrl}" target="_blank" rel="noopener me">LinkedIn ${ARROW_OUT}</a>` : ''}`,
@@ -714,7 +701,7 @@ ${hero(L, {
   })}
 <section class="sec">
   <div class="wrap split">
-    <div>${sectionHead('01', 'The story', 'I walk into hard rooms <em>and get the work moving.</em>')}</div>
+    <div>${sectionHead('I walk into hard rooms <em>and get the work moving.</em>')}</div>
     <div class="prose rv">
       <p class="lead">Every job I have had came down to the same thing: understand people fast, find where the work is stuck, and get it moving. I have done it on a student council, in a sales pitch, inside a startup and at the heart of a small business. Now I do it for yours.</p>
       <p>My story starts in Kingston, Jamaica. I led the student council at Kingston College, studied law at the University of the West Indies, and spent four years as a senior account executive at Mears Media, learning that the best way to sell anything is to listen first.</p>
@@ -732,7 +719,7 @@ ${hero(L, {
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('02', 'The path', 'Every chapter <em>was training for this one.</em>', 'What each stop taught me, and what I still bring from it to every client.')}
+    ${sectionHead('Every chapter <em>was training for this one.</em>', 'What each stop taught me, and what I still bring from it to every client.')}
     <ol class="timeline">
       ${CAREER.map(([org, when, head, story]) => `<li class="rv"><span class="tl-dot" aria-hidden="true"></span><div class="tl-side"><span class="tl-org">${esc(org)}</span><span class="tl-when">${esc(when)}</span></div><div class="tl-main"><p class="tl-head">${esc(head)}</p><p class="tl-role">${esc(story)}</p></div></li>`).join('\n      ')}
       <li class="rv tl-now"><span class="tl-dot" aria-hidden="true"></span><div class="tl-side"><span class="tl-org">Callou Consulting</span><span class="tl-when">Founder, today</span></div><div class="tl-main"><p class="tl-head">Built a firm to put all of it to work.</p><p class="tl-role">Consulting first, then the software, AI and websites that follow from it. A youth nonprofit’s portal live in production, a multi store point of sale in Jamaica, a product for GTA trades shops, and a skilled trades division. Everything above, pointed at your business.</p></div></li>
@@ -741,14 +728,14 @@ ${hero(L, {
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('03', 'On stage', 'From a keynote stage <em>to a kids\u2019 AI camp.</em>', 'Twice a guest speaker for Jays Care Foundation, the Toronto Blue Jays\u2019 charity, keynote speaker for the York Region District School Board, and a panelist and workshop lead for NACCA.')}
+    ${sectionHead('From a keynote stage <em>to a kids\u2019 AI camp.</em>', 'Twice a guest speaker for Jays Care Foundation, the Toronto Blue Jays\u2019 charity, keynote speaker for the York Region District School Board, and a panelist and workshop lead for NACCA.')}
     ${talksList(L)}
     <p class="more-link rv"><a href="${L('speaking/')}">Speaking, and how to book me ${ARROW}</a></p>
   </div>
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('04', 'How I work', 'Four promises <em>I keep.</em>')}
+    ${sectionHead('Four promises <em>I keep.</em>')}
     <dl class="gets gets-light">
       <div class="rv"><dt>Consulting first</dt><dd>I start with how the work runs. The technology is how the advice gets delivered.</dd></div>
       <div class="rv" style="--d:1"><dt>One person, start to finish</dt><dd>You work with me from the first call to handover.</dd></div>
@@ -766,7 +753,7 @@ ${hero(L, {
     about: abs('#joel'),
     mainEntity: { '@id': abs('#joel') },
     schema: [personNode(true)],
-    next: ['Speaking', 'speaking/', 'On stage'],
+    next: ['Speaking', 'speaking/'],
   };
 }
 
@@ -776,7 +763,6 @@ export function speakingPage() {
   const L = linker(path);
   const body = `
 ${hero(L, {
-    k: '<span>Speaking</span><span>Careers, business, AI</span>',
     title: lines(['How a career', '<em>actually starts.</em>']),
     lede: 'Keynotes, panels and workshops for young people, schools, community organizations and teams. Straight answers about skills, mistakes, money and the network, from someone who went from law to innovation to running a business.',
     actions: `<a class="btn btn-primary btn-lg" href="mailto:${SITE.email}?subject=${encodeURIComponent('Speaking request for Joel Callou')}">Ask about a talk</a>${book('Book a call', 'btn btn-line on-panel')}`,
@@ -784,13 +770,13 @@ ${hero(L, {
   })}
 <section class="sec">
   <div class="wrap split">
-    <div>${sectionHead('01', 'In short', 'Twice at the <em>Blue Jays\u2019 summit.</em>')}</div>
+    <div>${sectionHead('Twice at the <em>Blue Jays\u2019 summit.</em>')}</div>
     <div class="prose rv"><p class="lead">${esc(SPEAKING_INTRO)}</p></div>
   </div>
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('02', 'Talks', 'Where I have <em>spoken.</em>')}
+    ${sectionHead('Where I have <em>spoken.</em>')}
     <ol class="talk-detail">
       ${TALKS.map((t) => `<li class="rv" id="${t.slug}">
         <div class="td-when"><time datetime="${t.date}">${esc(t.when)}</time><span>${esc(t.role)}</span></div>
@@ -807,13 +793,13 @@ ${hero(L, {
 </section>
 <section class="sec sec-panel">
   <div class="wrap">
-    ${sectionHead('03', 'Topics', 'What I <em>talk about.</em>')}
+    ${sectionHead('What I <em>talk about.</em>')}
     <dl class="gets">${SPEAKING_TOPICS.map(([h, p], j) => `<div class="rv" style="--d:${j % 2}"><dt>${esc(h)}</dt><dd>${esc(p)}</dd></div>`).join('')}</dl>
   </div>
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('04', 'Formats', 'Stage, booth <em>or workshop.</em>')}
+    ${sectionHead('Stage, booth <em>or workshop.</em>')}
     ${steps([
       ['Keynote or talk', 'One story, told straight, with time for questions.'],
       ['Booth or expo', 'Walk and talk. Small groups, real questions, the format I ran for Jays Care in 2025.'],
@@ -848,7 +834,7 @@ ${hero(L, {
     // Google treats an Event without a location as broken, so only talks with a known venue get Event data.
     // Add a venue to a talk in src/data.mjs to bring it back.
     schema: TALKS.filter((t) => t.place).map(event),
-    next: ['Insights', 'insights/', 'Notes from the work'],
+    next: ['Insights', 'insights/'],
   };
 }
 
@@ -860,7 +846,6 @@ export function insightsPage() {
   const NL = SITE.newsletter;
   const body = `
 ${hero(L, {
-    k: '<span>Insights</span><span>Notes from the work</span>',
     title: lines(['Notes from', '<em>the work.</em>']),
     lede: `Where I write in public. ${NL.name} is my newsletter, published on Substack and on LinkedIn.`,
     actions: `<a class="btn btn-primary btn-lg" href="${NL.substack}" target="_blank" rel="noopener">Read ${NL.name} ${ARROW_OUT}</a>`,
@@ -868,7 +853,7 @@ ${hero(L, {
   })}
 <section class="sec">
   <div class="wrap split">
-    <div>${sectionHead('01', 'The newsletter', esc(NL.name))}</div>
+    <div>${sectionHead(esc(NL.name))}</div>
     <div class="prose rv">
       <p class="lead">${NL.name} is my newsletter. It goes out on Substack and on LinkedIn, so read it wherever you already are.</p>
       <ul class="nl-links">
@@ -880,10 +865,10 @@ ${hero(L, {
 </section>
 ${pub.length ? `<section class="sec">
   <div class="wrap">
-    ${sectionHead('02', 'On this site', 'Read, <em>then ask us.</em>')}
+    ${sectionHead('Read, <em>then ask us.</em>')}
     <ol class="notes">
       ${pub.map((a, i) => `<li class="rv" id="${a.slug}">
-        <a class="nt-row" href="${L(`insights/${a.slug}/`)}"><span class="nt-n">0${i + 1}</span>
+        <a class="nt-row" href="${L(`insights/${a.slug}/`)}">
           <span class="nt-main"><span class="nt-q">${esc(a.question)}</span><span class="nt-title">${esc(a.title)}</span><span class="nt-teaser">${esc(a.teaser)}</span></span>
           <span class="nt-meta"><span>${esc(a.topic)}</span><span>${esc(a.date)}</span></span></a>
         <p class="nt-links">${a.services.map((s) => `<a href="${L(`services/${s}/`)}">${esc(svc(s).short)}</a>`).join('')}${a.work.map((w) => `<a href="${L(`work/${w}/`)}">${esc(wrk(w).name)}</a>`).join('')}</p>
@@ -910,7 +895,7 @@ ${pub.length ? `<section class="sec">
       '@type': 'Blog', '@id': abs(path + '#blog'), name: 'Callou Consulting Insights', url: abs(path), publisher: { '@id': abs('#business') },
       blogPost: pub.map((a) => ({ '@id': abs(`insights/${a.slug}/#article`) })),
     }] : [])],
-    next: ['Contact', 'contact/', 'Tell us what is not working'],
+    next: ['Contact', 'contact/'],
   };
 }
 
@@ -920,7 +905,6 @@ export function articlePage(a) {
   const body = `
 ${hero(L, {
     cls: 'hero-article',
-    k: `<span>${esc(a.topic)}</span><span><time datetime="${a.date}">${a.date}</time></span><span>Joel Callou</span>`,
     title: esc(a.title),
     lede: esc(a.question),
   })}
@@ -943,7 +927,7 @@ ${hero(L, {
       '@type': 'BlogPosting', '@id': abs(path + '#article'), headline: a.title, description: a.teaser, datePublished: a.date, dateModified: a.updated || a.date,
       author: { '@id': abs('#joel') }, publisher: { '@id': abs('#business') }, mainEntityOfPage: abs(path), image: abs('assets/og-image.jpg'),
     }],
-    next: ['All insights', 'insights/', 'More notes'],
+    next: ['All insights', 'insights/'],
   };
 }
 
@@ -953,7 +937,6 @@ export function creditPage() {
   const L = linker(path);
   const body = `
 ${hero(L, {
-    k: '<span>Website by Callou Consulting</span><span>The line in the footer</span>',
     title: lines(['The line at the bottom', '<em>of every site we ship.</em>']),
     lede: 'Every client site we build carries one quiet line in the footer. If you clicked it on a site you liked, welcome. This is where it lands.',
     actions: `${book('Book a call', 'btn btn-primary btn-lg')}<a class="btn btn-line on-panel" href="${L('services/websites/')}">How we build websites</a>`,
@@ -961,7 +944,7 @@ ${hero(L, {
   })}
 <section class="sec">
   <div class="wrap split">
-    <div>${sectionHead('01', 'Plain on purpose', 'A signature, <em>not an ad.</em>')}</div>
+    <div>${sectionHead('A signature, <em>not an ad.</em>')}</div>
     <div class="prose rv">
       <p class="lead">The wording is plain on purpose. Not “Powered by”, not “Crafted by”. Just “Website by Callou Consulting”.</p>
       <p>The layout is just as fixed: the copyright line first, a thin divider, then the credit on its own line underneath, in warm gold on dark or charcoal on light. It reads as a signature, not an ad, and it never competes with the client’s own business.</p>
@@ -970,7 +953,7 @@ ${hero(L, {
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('02', 'The rules', 'Four rules <em>we keep.</em>')}
+    ${sectionHead('Four rules <em>we keep.</em>')}
     <dl class="gets gets-light">
       <div class="rv"><dt>New builds get it by default</dt><dd>It goes in the agreement and in the footer from day one, so nobody is surprised.</dd></div>
       <div class="rv" style="--d:1"><dt>Existing clients get asked first</dt><dd>No credit added to someone else’s site after the fact without a yes.</dd></div>
@@ -982,7 +965,7 @@ ${hero(L, {
 <section class="sec sec-panel">
   <div class="wrap credit-demo">
     <div>
-      ${sectionHead('03', 'See it', 'How it looks <em>on a client site.</em>', 'Switch between a dark and a light footer. The client’s own line always comes first.')}
+      ${sectionHead('How it looks <em>on a client site.</em>', 'Switch between a dark and a light footer. The client’s own line always comes first.')}
       <div class="toggle-row" role="group" aria-label="Footer preview style">
         <button type="button" data-preview="dark" aria-pressed="true">On dark</button>
         <button type="button" data-preview="light" aria-pressed="false">On light</button>
@@ -1003,7 +986,7 @@ ${hero(L, {
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('04', 'Sites that carry it', 'Work <em>you can check.</em>')}
+    ${sectionHead('Work <em>you can check.</em>')}
     <div class="work-grid">${WORK.filter((w) => w.services.includes('websites')).map((w, j) => workCard(L, w, j)).join('')}</div>
   </div>
 </section>`;
@@ -1012,7 +995,7 @@ ${hero(L, {
     title: 'The “Website by Callou” credit line',
     description: 'Every site we build carries one quiet line in the footer: Website by Callou Consulting. Here is what it means, the rules behind it and where it leads.',
     crumbs: [['Home', ''], ['Website by Callou Consulting', path]],
-    next: ['Websites and apps', 'services/websites/', 'How we build them'],
+    next: ['Websites and apps', 'services/websites/'],
   };
 }
 
@@ -1021,58 +1004,57 @@ ${hero(L, {
 export function privacyPage() {
   const path = 'privacy/';
   const L = linker(path);
-  const block = (n, label, title, html) => `
+  const block = (label, title, html) => `
 <section class="sec">
   <div class="wrap split">
-    <div>${sectionHead(n, label, title)}</div>
+    <div>${sectionHead(label, title)}</div>
     <div class="prose rv">${html}</div>
   </div>
 </section>`;
   const body = `
 ${hero(L, {
-    k: `<span>Privacy</span><span>Updated <time datetime="${PRIVACY_UPDATED}">December 17, 2026</time></span>`,
     title: lines(['What we collect,', '<em>and what we never do.</em>']),
     lede: 'Short version: this site sets no cookies and runs no tracking. We only learn about you when you choose to write to us, and we use that only to reply.',
     actions: `<a class="btn btn-line on-panel" href="mailto:${SITE.email}">${SITE.email}</a>`,
   })}
-${block('01', 'Who we are', 'One business, <em>one inbox.</em>', `
+${block('Who we are', 'One business, <em>one inbox.</em>', `
       <p class="lead">This site belongs to Callou Consulting, run by Joel Callou in Toronto, Ontario.</p>
       <p>Joel is responsible for any personal information the site collects. Questions about this policy go to <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>`)}
-${block('02', 'What we collect', 'Only what <em>you send us.</em>', `
+${block('What we collect', 'Only what <em>you send us.</em>', `
       <p class="lead">We collect personal information in two places, and only when you press send.</p>
       <ul>
         <li><strong>The contact form</strong> on the <a href="${L('contact/')}">contact page</a>: your name, your email address and your message.</li>
         <li><strong>The free tools</strong> on the <a href="${L('tools/')}">tools pages</a>: if you choose to send your result, your name, your email, your organization if you add it, your answers and result, and the page you sent it from. If you only use a tool and do not send the result, your answers stay in your browser and never reach us.</li>
       </ul>
       <p>If you book a call, you do it on Calendly, which collects your booking details under <a href="https://calendly.com/privacy" target="_blank" rel="noopener">its own privacy policy</a>.</p>`)}
-${block('03', 'How we use it', 'To reply. <em>That is all.</em>', `
+${block('How we use it', 'To reply. <em>That is all.</em>', `
       <ul>
         <li>We use what you send to read your note or result and reply to you.</li>
         <li>We do not add you to a mailing list. The newsletter is separate, and you only get it if you subscribe on Substack or LinkedIn yourself.</li>
         <li>We do not sell, rent or trade your information, and we do not use it for advertising.</li>
       </ul>`)}
-${block('04', 'Who handles it', 'The services <em>behind the form.</em>', `
+${block('Who handles it', 'The services <em>behind the form.</em>', `
       <ul>
         <li><strong>FormSubmit</strong> (formsubmit.co) delivers form and tool messages to our inbox by email.</li>
         <li><strong>Google</strong> hosts that inbox (Gmail).</li>
         <li><strong>GitHub Pages</strong> hosts this site. Like any web host, it keeps short-lived server logs, including IP addresses, for security.</li>
       </ul>
       <p>These services may store data outside Canada, including in the United States, where it is subject to local law.</p>`)}
-${block('05', 'Cookies and tracking', 'None. <em>Really.</em>', `
+${block('Cookies and tracking', 'None. <em>Really.</em>', `
       <p class="lead">This site sets no cookies and uses no analytics, ad pixels or trackers.</p>
       <p>Fonts and images load from this site itself, not from third parties. The “Get the app” button installs the site on your device; it stores nothing about you on our side.</p>`)}
-${block('06', 'Keeping and deleting', 'Your information, <em>your call.</em>', `
+${block('Keeping and deleting', 'Your information, <em>your call.</em>', `
       <p>We keep messages as long as we need them to work with you and keep ordinary business records, and delete them when they are no longer needed.</p>
       <p>You can ask to see what we hold about you, correct it, or have it deleted at any time. Email <a href="mailto:${SITE.email}">${SITE.email}</a> and we will reply within 30 days.</p>
       <p>We follow Canada’s <em>Personal Information Protection and Electronic Documents Act</em> (PIPEDA). If you are not satisfied with our answer, you can contact the <a href="https://www.priv.gc.ca/" target="_blank" rel="noopener">Office of the Privacy Commissioner of Canada</a>, or the privacy regulator where you live.</p>`)}
-${block('07', 'Changes', 'If this <em>ever changes.</em>', `
+${block('Changes', 'If this <em>ever changes.</em>', `
       <p>If we change what we collect, we will update this page and the date at the top before the change takes effect.</p>`)}`;
   return {
     path, body,
     title: 'Privacy policy',
     description: 'What Callou Consulting collects through its contact form and free tools, how it is used, and how to see or delete it. No cookies, no tracking.',
     crumbs: [['Home', ''], ['Privacy', path]],
-    next: ['Contact', 'contact/', 'Tell us what is not working'],
+    next: ['Contact', 'contact/'],
   };
 }
 
@@ -1082,7 +1064,6 @@ export function contactPage() {
   const L = linker(path);
   const body = `
 ${hero(L, {
-    k: '<span>Contact</span><span>Let’s talk</span>',
     title: lines(['Tell us what', '<em>is not working.</em>']),
     lede: 'Book a short intro call, or send a note and Joel will reply personally. One conversation first, no pitch deck.',
     actions: `${book('Book a call', 'btn btn-primary btn-lg')}<a class="btn btn-line on-panel" href="mailto:${SITE.email}">${SITE.email}</a>`,
@@ -1091,7 +1072,7 @@ ${hero(L, {
 <section class="sec">
   <div class="wrap contact-grid">
     <div>
-      ${sectionHead('01', 'The first call', 'What happens <em>when you book.</em>')}
+      ${sectionHead('What happens <em>when you book.</em>')}
       <ol class="mini-steps">
         <li class="rv"><span>01</span><p>You tell us what is not working, in plain language.</p></li>
         <li class="rv"><span>02</span><p>We talk through whether it is a process problem, a tools problem, or both.</p></li>
@@ -1121,7 +1102,7 @@ ${hero(L, {
 </section>
 <section class="sec">
   <div class="wrap faq-grid">
-    ${sectionHead('02', 'Questions', 'Straight answers <em>before you book.</em>')}
+    ${sectionHead('Straight answers <em>before you book.</em>')}
     ${faqList(FAQ, 'faq')}
   </div>
 </section>`;
@@ -1131,7 +1112,7 @@ ${hero(L, {
     description: 'Book a call with Joel Callou or send a note for a personal reply. Toronto based, working with small businesses and nonprofits in Canada and the Caribbean.',
     crumbs: [['Home', ''], ['Contact', path]],
     pageType: 'ContactPage',
-    next: ['Back to the start', '', 'Home'],
+    next: ['Back to the start', ''],
   };
 }
 
@@ -1147,7 +1128,6 @@ export function notFound() {
 export function toolBlock(L, t, { id = 'tool' } = {}) {
   const p = `${t.slug}-`;
   const head = `<div class="tool-head">
-      <p class="tool-k"><span>Free tool</span><span>${esc(t.time)} · ${esc(t.count)}</span></p>
       <h2 class="tool-h">${esc(t.hook[0])} <em>${esc(t.hook[1])}</em></h2>
       <p class="tool-blurb">${esc(t.blurb)}</p>
     </div>`;
@@ -1156,7 +1136,7 @@ export function toolBlock(L, t, { id = 'tool' } = {}) {
       <p class="hours-how">For each task, a rough guess is fine. Leave a row empty if it does not apply.</p>
       <ol class="hours-rows">
         ${t.tasks.map(([task], i) => `<li class="hr"><fieldset>
-          <legend><span class="tq-n">0${i + 1}</span>${esc(task)}</legend>
+          <legend>${esc(task)}</legend>
           <div class="hr-ins">
             <label><span>Minutes each</span><input type="number" inputmode="numeric" min="0" max="600" step="1" name="m${i}" placeholder="0" /></label>
             <label><span>Times a week</span><input type="number" inputmode="numeric" min="0" max="500" step="1" name="f${i}" placeholder="0" /></label>
@@ -1169,7 +1149,7 @@ export function toolBlock(L, t, { id = 'tool' } = {}) {
       <div class="tool-progress" aria-hidden="true"><span class="tp-text">${t.questions.length} questions</span><span class="tp-bar"><span></span></span></div>
       <ol class="tool-qs">
         ${t.questions.map(([q], i) => `<li class="tq"><fieldset>
-          <legend><span class="tq-n">${String(i + 1).padStart(2, '0')}<span class="sr-only"> of ${t.questions.length}.</span></span>${esc(q)}</legend>
+          <legend><span class="sr-only">Question ${i + 1} of ${t.questions.length}. </span>${esc(q)}</legend>
           <div class="tq-opts">${ANSWERS.map(([a, v]) => `<label class="tq-opt"><input type="radio" name="${p}q${i}" value="${v}" /><span>${a}</span></label>`).join('')}</div>
         </fieldset></li>`).join('\n        ')}
       </ol>
@@ -1210,7 +1190,6 @@ function toolCards(L) {
   return `<ol class="svc-cards tool-cards">
       ${TOOLS.map((t, i) => `<li class="rv" style="--d:${i % 2}">
         <a class="svc-card tool-card" href="${L(`tools/${t.slug}/`)}">
-          <span class="sc-top"><span class="sc-n">${esc(t.time)}</span><span class="pill">Free</span></span>
           <span class="sc-name">${esc(t.name)}</span>
           <span class="sc-desc">${esc(t.blurb)}</span>
           <span class="sc-go">Start the ${t.kind === 'hours' ? 'estimate' : 'check'} <span class="sc-arrow" aria-hidden="true">${ARROW}</span></span>
@@ -1225,7 +1204,6 @@ export function toolsPage() {
   const L = linker(path);
   const body = `
 ${hero(L, {
-    k: '<span>Free tools</span><span>No sign-up</span>',
     title: lines(['Free tools.', '<em>Straight answers.</em>']),
     lede: 'The questions we ask in a first conversation, turned into quick checks you can run yourself. Each one gives you a result on the page in a few minutes. If you want a second opinion, send it to us and Joel will reply personally.',
     actions: `<a class="btn btn-primary btn-lg" href="#tools">Pick a tool</a>${book('Book a call', 'btn btn-line on-panel')}`,
@@ -1233,7 +1211,7 @@ ${hero(L, {
   })}
 <section class="sec" id="tools">
   <div class="wrap">
-    ${sectionHead('01', 'The tools', 'Four checks, <em>one for each kind of problem.</em>', 'Free to use, no account, and your answers stay in your browser unless you choose to send them.')}
+    ${sectionHead('Four checks, <em>one for each kind of problem.</em>', 'Free to use, no account, and your answers stay in your browser unless you choose to send them.')}
     ${toolCards(L)}
   </div>
 </section>`;
@@ -1247,7 +1225,7 @@ ${hero(L, {
       '@type': 'ItemList', '@id': abs(path + '#list'), name: 'Free tools',
       itemListElement: TOOLS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: abs(`tools/${t.slug}/`) })),
     }],
-    next: [TOOLS[0].name, `tools/${TOOLS[0].slug}/`, 'Free tool 01'],
+    next: [TOOLS[0].name, `tools/${TOOLS[0].slug}/`],
   };
 }
 
@@ -1258,7 +1236,6 @@ export function toolPage(t, i) {
   const nxt = TOOLS[i + 1];
   const body = `
 ${hero(L, {
-    k: `<span>Free tool</span><span>${esc(t.time)}</span>`,
     title: lines([esc(t.hook[0]), `<em>${esc(t.hook[1])}</em>`]),
     lede: esc(t.blurb),
     actions: `<a class="btn btn-primary btn-lg" href="#tool">Start the ${t.kind === 'hours' ? 'estimate' : 'check'}</a>`,
@@ -1271,7 +1248,7 @@ ${hero(L, {
 </section>
 <section class="sec">
   <div class="wrap split">
-    <div>${sectionHead('01', 'Where this comes from', `Part of our <em>${esc(s.short.toLowerCase())}</em> work.`)}</div>
+    <div>${sectionHead(`Part of our <em>${esc(s.short.toLowerCase())}</em> work.`)}</div>
     <div class="prose rv">
       <p class="lead">${esc(s.answer)}</p>
       <p>A self-check can show you where to look. It cannot see the details of how your team actually works, and that is where the real fix usually is. That is what a first call is for.</p>
@@ -1282,7 +1259,7 @@ ${hero(L, {
 <section class="sec sec-tight">
   <div class="wrap">
     <p class="also-h rv">More free tools</p>
-    <ul class="also">${TOOLS.filter((o) => o !== t).map((o) => `<li class="rv"><a href="${L(`tools/${o.slug}/`)}"><span class="svc-n">Free</span>${esc(o.name)}${ARROW}</a></li>`).join('')}</ul>
+    <ul class="also">${TOOLS.filter((o) => o !== t).map((o) => `<li class="rv"><a href="${L(`tools/${o.slug}/`)}">${esc(o.name)}${ARROW}</a></li>`).join('')}</ul>
   </div>
 </section>`;
   return {
@@ -1295,6 +1272,6 @@ ${hero(L, {
       applicationCategory: 'BusinessApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript',
       isAccessibleForFree: true, provider: { '@id': abs('#business') },
     }],
-    next: nxt ? [nxt.name, `tools/${nxt.slug}/`, `Free tool 0${i + 2}`] : [s.short, `services/${s.slug}/`, 'The service behind it'],
+    next: nxt ? [nxt.name, `tools/${nxt.slug}/`] : [s.short, `services/${s.slug}/`],
   };
 }
