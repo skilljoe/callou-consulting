@@ -1,5 +1,5 @@
 // Shared page shell: head, header, menu, the gold thread, next chapter, footer.
-import { SITE, SERVICES, WORK } from './data.mjs';
+import { SITE, SERVICES, WORK, FORM } from './data.mjs';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
@@ -14,10 +14,10 @@ const VER = { css: ver('site.css'), js: ver('site.js'), tcss: ver('tools.css'), 
 const INLINE = {
   js: "document.documentElement.classList.replace('no-js','js')",
   rules: '{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}',
-  site: `window.SITE=${JSON.stringify({ bookingUrl: SITE.bookingUrl, email: SITE.email, formEndpoint: SITE.formEndpoint })}`,
+  site: `window.SITE=${JSON.stringify({ bookingUrl: SITE.bookingUrl, email: SITE.email, formEndpoint: FORM.endpoint, formKey: FORM.key })}`,
 };
 const sha = (t) => `'sha256-${createHash('sha256').update(t).digest('base64')}'`;
-const FORM_ORIGIN = new URL(SITE.formEndpoint).origin;
+const FORM_ORIGIN = new URL(FORM.endpoint).origin;
 const CSP = [
   "default-src 'self'",
   `script-src 'self' ${Object.values(INLINE).map(sha).join(' ')}`,

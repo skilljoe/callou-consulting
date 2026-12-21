@@ -181,25 +181,20 @@
       e.preventDefault();
       var bad = checks.filter(function (c) { return !valid(c); });
       if (bad.length) { bad[0][0].focus(); return; }
-      if (f('input[name="_honey"]').value) return; // a bot filled the hidden field
-      if (!window.fetch || !S.formEndpoint) return;
+      if (f('.cf-hp input').value) return; // a bot filled the hidden field
+      if (!window.fetch || !S.formEndpoint || !S.formBody) return;
       var name = nameIn.value.trim(), email = emailIn.value.trim(), org = orgIn.value.trim();
       submit.disabled = true; submit.textContent = 'Sending…';
       say('', 'Sending your result…');
       var ctl = window.AbortController ? new AbortController() : null;
       // The form service can take up to a minute to answer, so wait for it and tell the visitor why.
       var timedOut = false;
-      var wait2 = setTimeout(function () { status.innerHTML = 'Still sending. This can take up to a minute, so please keep this page open.'; }, 8000);
-      var timer2 = setTimeout(function () { timedOut = true; if (ctl) ctl.abort(); }, 90000);
+      var wait2 = setTimeout(function () { status.innerHTML = 'Still sending. Please keep this page open.'; }, 8000);
+      var timer2 = setTimeout(function () { timedOut = true; if (ctl) ctl.abort(); }, 45000);
       fetch(S.formEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name: name, email: email, organization: org || 'Not given', tool: data.name, page: location.href.split('#')[0],
-          message: summary,
-          _subject: 'Free tool result: ' + data.name + ' from ' + name,
-          _replyto: email, _template: 'table', _captcha: 'false', _honey: '',
-        }),
+        body: S.formBody({ name: name, email: email, organization: org || 'Not given', tool: data.name, page: location.href.split('#')[0], message: summary }, 'Free tool result: ' + data.name + ' from ' + name, email),
         signal: ctl ? ctl.signal : undefined,
       }).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; });

@@ -1,6 +1,6 @@
 // Free tools: quick self-checks that give a useful answer on the page, then offer a personal follow-up.
 // Each tool runs in the browser (assets/tools.js). Results are only sent if the visitor asks,
-// through the same FormSubmit endpoint as the contact form. No prices or money amounts, ever.
+// through the same form service as the contact form. No prices or money amounts, ever.
 
 // Answers for the check-style tools. Every statement is written so that "Yes" is the healthy answer.
 export const ANSWERS = [['Yes', 2], ['Partly', 1], ['No', 0]];

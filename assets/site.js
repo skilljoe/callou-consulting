@@ -1,6 +1,18 @@
 // Callou Consulting · shared behaviour for every page. No libraries.
 (function () {
   var S = window.SITE || {};
+  // One message body for whichever form service the site uses: Web3Forms when a key is set, otherwise FormSubmit.
+  // fields are the visible answers; tools.js uses this too.
+  S.formBody = function (fields, subject, replyTo) {
+    var body = {}, k;
+    for (k in fields) body[k] = fields[k];
+    if (S.formKey) {
+      body.access_key = S.formKey; body.subject = subject; body.from_name = 'joelcallou.com'; body.replyto = replyTo;
+    } else {
+      body._subject = subject; body._replyto = replyTo; body._template = 'table'; body._captcha = 'false'; body._honey = '';
+    }
+    return JSON.stringify(body);
+  };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
@@ -275,7 +287,7 @@
     } else map.classList.add('drawn');
   });
 
-  // Contact form: posts to the form endpoint (FormSubmit) and shows the result in place.
+  // Contact form: posts to the form service (see S.formBody) and shows the result in place.
   var form = document.getElementById('cform');
   // Words typed into the home question box arrive here, already in the message field.
   var need = document.getElementById('cf-need');
@@ -315,16 +327,12 @@
       var ctl = window.AbortController ? new AbortController() : null;
       // The form service can take up to a minute to answer, so wait for it and tell the visitor why.
       var timedOut = false;
-      var wait = setTimeout(function () { status.innerHTML = 'Still sending. This can take up to a minute, so please keep this page open.'; }, 8000);
-      var timer = setTimeout(function () { timedOut = true; if (ctl) ctl.abort(); }, 90000);
+      var wait = setTimeout(function () { status.innerHTML = 'Still sending. Please keep this page open.'; }, 8000);
+      var timer = setTimeout(function () { timedOut = true; if (ctl) ctl.abort(); }, 45000);
       fetch(form.dataset.endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name: name, email: email, message: need,
-          _subject: 'New enquiry for Callou Consulting from ' + name,
-          _replyto: email, _template: 'table', _captcha: 'false', _honey: '',
-        }),
+        body: S.formBody({ name: name, email: email, message: need }, 'New enquiry for Callou Consulting from ' + name, email),
         signal: ctl ? ctl.signal : undefined,
       }).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; });

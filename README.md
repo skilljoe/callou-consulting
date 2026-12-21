@@ -51,7 +51,7 @@ After GitHub Pages publishes a change, run `node indexnow.mjs` to tell Bing and 
 - **LinkedIn**: `SITE.linkedinUrl` drives the LinkedIn links and structured data.
 - **Client quotes**: each case study has a commented-out quote block in `src/pages.mjs`.
 - **Articles**: to publish one, set its `status` to `'published'`, add `date` and `body`, rebuild. It gets its own page with article schema and joins the connection map and the "From the notebook" links.
-- **Contact form**: messages go through FormSubmit to `SITE.email` (endpoint in `SITE.formEndpoint`). The very first message triggers a one-time "Activate Form" email from FormSubmit: click it once and every later message arrives normally. If you change `SITE.email`, update the endpoint too and activate again.
+- **Contact form and tools**: messages go through Web3Forms to the inbox its access key was made for. Put the key in `SITE.web3formsKey` in `src/data.mjs` and rebuild. One key covers every page, with no activation step. To send to a different inbox, make a new key at web3forms.com for that address. While the key is empty the forms fall back to the old FormSubmit alias (`SITE.formSubmitAlias`).
 - **Speaking topics**: check `SPEAKING_TOPICS` are the ones you want to be booked for.
 
 ## Search and AI search

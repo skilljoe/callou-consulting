@@ -1,5 +1,5 @@
 // Page bodies. Each function returns a page object for layout.render().
-import { SITE, SERVICES, WORK, VENTURES, ARTICLES, FAQ, CAREER, TALKS, SPEAKING_INTRO, SPEAKING_TOPICS, NONPROFITS } from './data.mjs';
+import { SITE, SERVICES, WORK, VENTURES, ARTICLES, FAQ, CAREER, TALKS, SPEAKING_INTRO, SPEAKING_TOPICS, NONPROFITS, FORM } from './data.mjs';
 import { TOOLS, ANSWERS, toolFor } from './tools.mjs';
 import { esc, linker, abs, svc, wrk, book, cover, caseShots, ARROW, ARROW_OUT, faqNode, businessNode, personNode, websiteNode } from './layout.mjs';
 
@@ -1035,7 +1035,7 @@ ${block('How we use it', 'To reply. <em>That is all.</em>', `
       </ul>`)}
 ${block('Who handles it', 'The services <em>behind the form.</em>', `
       <ul>
-        <li><strong>FormSubmit</strong> (formsubmit.co) delivers form and tool messages to our inbox by email.</li>
+        <li><strong>${FORM.name}</strong> (${FORM.host}) delivers form and tool messages to our inbox by email.</li>
         <li><strong>Google</strong> hosts that inbox (Gmail).</li>
         <li><strong>GitHub Pages</strong> hosts this site. Like any web host, it keeps short-lived server logs, including IP addresses, for security.</li>
       </ul>
@@ -1079,7 +1079,8 @@ ${hero(L, {
         <li class="rv"><span>03</span><p>You leave with a clear next step, whether or not it involves us.</p></li>
       </ol>
     </div>
-    <form class="cform rv" id="cform" action="${esc(SITE.formEndpoint)}" method="post" data-endpoint="${esc(SITE.formEndpoint)}" novalidate>
+    <form class="cform rv" id="cform" action="${esc(FORM.endpoint)}" method="post" data-endpoint="${esc(FORM.endpoint)}" novalidate>${FORM.key ? `
+      <input type="hidden" name="access_key" value="${esc(FORM.key)}" />` : ''}
       <p class="cform-h">Prefer to write?</p>
       <div class="cf-fields">
         <label for="cf-name">Your name</label>
@@ -1091,9 +1092,9 @@ ${hero(L, {
         <label for="cf-need">What do you need help with?</label>
         <textarea id="cf-need" name="message" rows="5" placeholder="The problem, in your own words. A few lines is plenty." required minlength="10" maxlength="5000" aria-describedby="cf-need-err"></textarea>
         <p class="cf-err" id="cf-need-err" hidden>A sentence or two about the problem, please.</p>
-        <div class="cf-hp" aria-hidden="true"><label for="cf-hp">Leave this empty</label><input type="text" id="cf-hp" name="_honey" tabindex="-1" autocomplete="off" /></div>
+        <div class="cf-hp" aria-hidden="true"><label for="cf-hp">Leave this empty</label><input type="text" id="cf-hp" name="${FORM.honey}" tabindex="-1" autocomplete="off" /></div>
         <button class="btn btn-primary" type="submit">Send message</button>
-        <p class="fine">Your note comes straight to our inbox by email, delivered by FormSubmit. It is not added to any list. <a href="${L('privacy/')}">Privacy</a>.</p>
+        <p class="fine">Your note comes straight to our inbox by email, delivered by ${FORM.name}. It is not added to any list. <a href="${L('privacy/')}">Privacy</a>.</p>
       </div>
       <div class="cf-status" role="status" aria-live="polite" tabindex="-1"></div>
       <noscript><p class="fine">Or email <a href="mailto:${SITE.email}">${SITE.email}</a> directly.</p></noscript>
@@ -1175,9 +1176,9 @@ export function toolBlock(L, t, { id = 'tool' } = {}) {
         <p class="cf-err" id="${p}email-err" hidden>Please add an email address Joel can reply to.</p>
         <label for="${p}org">Business or organization <span class="opt">(optional)</span></label>
         <input type="text" id="${p}org" name="org" autocomplete="organization" placeholder="Name of your business" maxlength="160" />
-        <div class="cf-hp" aria-hidden="true"><label for="${p}hp">Leave this empty</label><input type="text" id="${p}hp" name="_honey" tabindex="-1" autocomplete="off" /></div>
+        <div class="cf-hp" aria-hidden="true"><label for="${p}hp">Leave this empty</label><input type="text" id="${p}hp" name="${FORM.honey}" tabindex="-1" autocomplete="off" /></div>
         <div class="cap-row"><button class="btn btn-primary" type="submit">Send my result to Joel</button><a class="btn btn-line on-panel" data-self href="mailto:">Email a copy to myself</a></div>
-        <p class="fine">Your result comes straight to our inbox by email, delivered by FormSubmit. <a href="${L('privacy/')}">Privacy</a>. Prefer to talk? ${book('Book a call', 'inline-link')}.</p>
+        <p class="fine">Your result comes straight to our inbox by email, delivered by ${FORM.name}. <a href="${L('privacy/')}">Privacy</a>. Prefer to talk? ${book('Book a call', 'inline-link')}.</p>
       </div>
       <div class="cf-status" role="status" aria-live="polite" tabindex="-1"></div>
     </form>
