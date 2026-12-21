@@ -167,6 +167,131 @@
     } else { visible = true; play(); }
   });
 
+  // The hero atom. Three orbits sit 60 degrees apart around a nucleus of thirteen spheres, with an
+  // inner orbit and a dotted outer shell. Each orbit is a circle tilted in 3D: the half behind the
+  // nucleus is drawn faint and in ink, the half in front in honey, and electrons pass behind and in
+  // front of the nucleus as they go round. The orbits turn slowly about the centre, the nucleus
+  // turns on its own axis, and everything rests while it is off screen or the tab is hidden.
+  // With reduced motion the atom fades in once and stays still.
+  $$('[data-atom]').forEach(function (svg) {
+    var NS = 'http://www.w3.org/2000/svg', CX = 200, CY = 160, D2R = Math.PI / 180;
+    var el = function (tag, attrs, parent) {
+      var n = document.createElementNS(NS, tag);
+      for (var k in attrs) n.setAttribute(k, attrs[k]);
+      if (parent) parent.appendChild(n);
+      return n;
+    };
+    svg.textContent = '';
+    svg.classList.add('is-live');
+    var defs = el('defs', {}, svg);
+    var grad = function (id, stops) {
+      var g = el('radialGradient', { id: id, cx: '35%', cy: '32%', r: '70%' }, defs);
+      stops.forEach(function (s) { el('stop', { offset: s[0], 'stop-color': s[1], 'stop-opacity': s[2] == null ? 1 : s[2] }, g); });
+    };
+    grad('atom-p', [['0', '#f6e6c4'], ['.45', '#b98432'], ['1', '#6e4b14']]);
+    grad('atom-n', [['0', '#fffdf8'], ['.5', '#cfc7b6'], ['1', '#7d776c']]);
+    var glowG = el('radialGradient', { id: 'atom-glow' }, defs);
+    el('stop', { offset: '0', 'stop-color': '#a3721f', 'stop-opacity': '.35' }, glowG);
+    el('stop', { offset: '1', 'stop-color': '#a3721f', 'stop-opacity': '0' }, glowG);
+    var halo = el('radialGradient', { id: 'atom-halo' }, defs);
+    el('stop', { offset: '0', 'stop-color': '#f0dcb4', 'stop-opacity': '.55' }, halo);
+    el('stop', { offset: '1', 'stop-color': '#f0dcb4', 'stop-opacity': '0' }, halo);
+
+    el('circle', { class: 'shell', cx: CX, cy: CY, r: 150 }, svg);
+    el('circle', { cx: CX, cy: CY, r: 66, fill: 'url(#atom-halo)' }, svg);
+    var back = el('g', {}, svg), core = el('g', {}, svg), front = el('g', {}, svg);
+
+    // Orbits: radius, tilt (90 is edge on), starting turn, and the speed of their electrons.
+    var orbits = [
+      { r: 132, tilt: 72, turn: 0, speed: 0.55, electrons: [0] },
+      { r: 132, tilt: 72, turn: 60, speed: 0.47, electrons: [2.1] },
+      { r: 132, tilt: 72, turn: 120, speed: 0.51, electrons: [4.2] },
+      { r: 76, tilt: 58, turn: 30, speed: 0.9, electrons: [0.6, 0.6 + Math.PI], inner: true },
+    ];
+    orbits.forEach(function (o) {
+      var cls = 'orb' + (o.inner ? ' orb-in' : '');
+      o.back = el('path', { class: cls + ' orb-back' }, back);
+      o.front = el('path', { class: cls + ' orb-front' }, front);
+      o.es = o.electrons.map(function (t0) {
+        var g = el('g', {}, front), trail = [];
+        for (var k = 5; k > 0; k--) trail.push(el('circle', { class: 'e-trail', r: 0 }, g));
+        var glow = el('circle', { class: 'e-glow', r: 12 }, g);
+        var dot = el('circle', { class: 'e-core', r: 3.6 }, g);
+        return { t0: t0, g: g, trail: trail.reverse(), glow: glow, dot: dot, side: 1 };
+      });
+    });
+
+    // Nucleus: one sphere in the middle and twelve around it, honey and stone in turn.
+    var GR = Math.PI * (3 - Math.sqrt(5)), nucleons = [{ x: 0, y: 0, z: 0, p: true }];
+    for (var i = 0; i < 12; i++) {
+      var y = 1 - (i + 0.5) / 6, rr = Math.sqrt(1 - y * y), th = GR * i;
+      nucleons.push({ x: Math.cos(th) * rr * 13, y: y * 13, z: Math.sin(th) * rr * 13, p: i % 2 === 1 });
+    }
+    nucleons.forEach(function (n) { n.c = el('circle', { fill: n.p ? 'url(#atom-p)' : 'url(#atom-n)' }, core); });
+
+    // A point on an orbit at angle t, as screen x, y and depth z (positive is towards the viewer).
+    function at(o, t, turn) {
+      var ci = Math.cos(o.tilt * D2R), si = Math.sin(o.tilt * D2R), cp = Math.cos(turn), sp = Math.sin(turn);
+      var x = o.r * Math.cos(t), y = o.r * Math.sin(t) * ci, z = o.r * Math.sin(t) * si;
+      return { x: CX + x * cp - y * sp, y: CY + x * sp + y * cp, z: z };
+    }
+    var f = function (v) { return v.toFixed(2); };
+    function draw(time) {
+      var s = time / 1000, spin = s * 0.12; // one turn of the orbits about every 52 seconds
+      orbits.forEach(function (o, oi) {
+        var turn = o.turn * D2R + (o.inner ? -spin * 1.6 : spin);
+        var rx = o.r, ry = o.r * Math.cos(o.tilt * D2R), deg = f(turn / D2R);
+        var a = at(o, 0, turn), b = at(o, Math.PI, turn);
+        o.front.setAttribute('d', 'M' + f(a.x) + ' ' + f(a.y) + 'A' + f(rx) + ' ' + f(ry) + ' ' + deg + ' 0 1 ' + f(b.x) + ' ' + f(b.y));
+        o.back.setAttribute('d', 'M' + f(b.x) + ' ' + f(b.y) + 'A' + f(rx) + ' ' + f(ry) + ' ' + deg + ' 0 1 ' + f(a.x) + ' ' + f(a.y));
+        o.es.forEach(function (e) {
+          var t = e.t0 + s * o.speed, p = at(o, t, turn), depth = p.z / o.r; // -1 far, 1 near
+          var side = p.z >= 0 ? 1 : -1;
+          if (side !== e.side) { (side > 0 ? front : back).appendChild(e.g); e.side = side; }
+          var scale = 1 + depth * 0.28;
+          e.g.setAttribute('opacity', f(0.55 + (depth + 1) * 0.225));
+          e.dot.setAttribute('cx', f(p.x)); e.dot.setAttribute('cy', f(p.y)); e.dot.setAttribute('r', f(3.6 * scale));
+          e.glow.setAttribute('cx', f(p.x)); e.glow.setAttribute('cy', f(p.y)); e.glow.setAttribute('r', f(13 * scale));
+          e.trail.forEach(function (c, k) {
+            var q = at(o, t - (k + 1) * 0.075, turn);
+            c.setAttribute('cx', f(q.x)); c.setAttribute('cy', f(q.y));
+            c.setAttribute('r', f(3.6 * scale * (1 - (k + 1) * 0.15)));
+            c.setAttribute('opacity', f(0.34 - k * 0.06));
+          });
+        });
+      });
+      // The nucleus turns about a tilted axis; spheres are drawn back to front so near ones overlap far ones.
+      var ay = s * 0.35, ax = 0.45 + Math.sin(s * 0.2) * 0.12;
+      var cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
+      nucleons.forEach(function (n) {
+        var x = n.x * cy + n.z * sy, z = -n.x * sy + n.z * cy, y = n.y * cx - z * sx;
+        z = n.y * sx + z * cx;
+        n.sx = CX + x; n.sy = CY + y; n.sz = z;
+      });
+      nucleons.slice().sort(function (p, q) { return p.sz - q.sz; }).forEach(function (n) {
+        n.c.setAttribute('cx', f(n.sx)); n.c.setAttribute('cy', f(n.sy)); n.c.setAttribute('r', f(8.6 * (1 + n.sz / 64)));
+        core.appendChild(n.c);
+      });
+    }
+
+    var start = performance.now() - 4000, raf = 0, visible = true, pausedAt = 0;
+    function loop(now) { draw(now - start); raf = requestAnimationFrame(loop); }
+    function run() {
+      if (raf || reduce || !visible || document.hidden) return;
+      if (pausedAt) { start += performance.now() - pausedAt; pausedAt = 0; }
+      raf = requestAnimationFrame(loop);
+    }
+    function rest() { if (raf) { cancelAnimationFrame(raf); raf = 0; pausedAt = performance.now(); } }
+    draw(4000);
+    requestAnimationFrame(function () { svg.classList.add('on'); });
+    if (reduce) return;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) run(); else rest(); }).observe(svg);
+    }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) rest(); else run(); });
+    run();
+  });
+
   // Problem selector (tabs)
   var tabs = $$('.sel-tabs [role="tab"]');
   function select(t, focus) {
