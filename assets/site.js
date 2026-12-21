@@ -100,7 +100,8 @@
         cur.classList.remove('on'); cur.classList.add('out');
         setTimeout(function () { cur.classList.remove('out'); }, 900);
         opts[i].classList.add('on');
-      }, 3400);
+        document.dispatchEvent(new CustomEvent('headline', { detail: i })); // home.js reshapes the threads to match
+      }, +sw.dataset.swap || 3400);
     });
 
     // Numbers count up the first time they scroll into view. The real number is in the markup.
@@ -113,7 +114,7 @@
           var step = function (t) {
             if (t0 === null) t0 = t;
             var k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 4);
-            el.textContent = Math.round(end * ease);
+            el.textContent = Math.round(end * ease).toLocaleString('en-CA');
             if (k < 1) requestAnimationFrame(step);
           };
           requestAnimationFrame(step);
@@ -126,57 +127,170 @@
 
   }
 
-  // The home question box. An example answer writes itself into the empty box, slowly, one at a
-  // time, the way a person would type. Sending goes to the contact page with the words carried over.
-  // With reduced motion the first example simply sits there.
+  // The home question box. Sending goes to the contact page with the words carried over.
   $$('[data-ask]').forEach(function (form) {
-    var t = form.querySelector('textarea'), examples = (form.dataset.examples || '').split('|').filter(Boolean);
+    var t = form.querySelector('textarea');
     var empty = function () { form.classList.toggle('is-empty', !t.value.trim()); };
-    t.addEventListener('input', function () { empty(); t.style.height = 'auto'; t.style.height = Math.max(56, t.scrollHeight) + 'px'; });
+    t.addEventListener('input', function () { empty(); t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; });
     t.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.submit(); } });
     form.addEventListener('submit', function (e) { if (!t.value.trim()) { e.preventDefault(); t.focus(); } });
     empty();
-    if (!examples.length) return;
-    if (reduce) { t.placeholder = examples[0]; return; }
-    var i = 0, busy = function () { return document.activeElement === t || t.value || document.hidden; };
-    (function next() {
-      var text = examples[i % examples.length], n = 0;
-      (function type() {
-        if (busy()) { t.placeholder = text; return setTimeout(next, 4000); }
-        t.placeholder = text.slice(0, ++n);
-        if (n < text.length) setTimeout(type, 38); else { i++; setTimeout(next, 2800); }
-      })();
-    })();
   });
 
-  // Showreel: one live build at a time, cycling on its own while it is on screen.
-  $$('[data-reel]').forEach(function (frame) {
-    var slides = $$('.reel-slide', frame), urls = $$('.reel-url > span', frame), dots = $$('.reel-dots button', frame);
-    var i = 0, timer = null, DUR = 5000, visible = false;
-    frame.style.setProperty('--dur', DUR + 'ms');
-    function go(n) {
-      i = (n + slides.length) % slides.length;
-      slides.forEach(function (s, k) {
-        var on = k === i;
-        s.classList.toggle('on', on);
-        if (on) { s.removeAttribute('aria-hidden'); s.removeAttribute('tabindex'); } else { s.setAttribute('aria-hidden', 'true'); s.tabIndex = -1; }
-        var img = s.querySelector('img'); if (on && img.loading === 'lazy') img.loading = 'eager';
-      });
-      urls.forEach(function (u, k) { u.classList.toggle('on', k === i); });
-      dots.forEach(function (d, k) {
-        if (k === i) { d.setAttribute('aria-current', 'true'); var sp = d.firstChild; sp.style.animation = 'none'; void sp.offsetWidth; sp.style.animation = ''; }
-        else d.removeAttribute('aria-current');
-      });
+  // The hero atom. Three orbits sit 60 degrees apart around a nucleus of nineteen spheres (clay and slate,
+  // honey in the middle), with an
+  // inner orbit, two dotted shells and a few faint motes. Each orbit is a circle tilted in 3D and
+  // drawn in short pieces, each in its own colour: a piece shades from faint, thin ink at the back to
+  // its full, thicker colour at the front, so the depth reads smoothly. Electrons leave a tapering trail and pass behind and in
+  // front of the nucleus. The orbits turn and gently rock, the nucleus turns on its own axis, and
+  // everything rests while it is off screen or the tab is hidden. With reduced motion it still turns,
+  // at half speed, because it is the site's one signature motion.
+  $$('[data-atom]').forEach(function (svg) {
+    var NS = 'http://www.w3.org/2000/svg', CX = 200, CY = 160, D2R = Math.PI / 180, SEG = 96;
+    var INK = [58, 56, 52];
+    var el = function (tag, attrs, parent) {
+      var n = document.createElementNS(NS, tag);
+      for (var k in attrs) n.setAttribute(k, attrs[k]);
+      if (parent) parent.appendChild(n);
+      return n;
+    };
+    var f = function (v) { return v.toFixed(2); };
+    var mix = function (hue, t) { return 'rgb(' + INK.map(function (c, i) { return Math.round(c + (hue[i] - c) * t); }).join(',') + ')'; };
+    svg.textContent = '';
+    svg.classList.add('is-live');
+    var defs = el('defs', {}, svg);
+    var grad = function (id, stops, at) {
+      var g = el('radialGradient', at || { id: id, cx: '34%', cy: '30%', r: '72%' }, defs);
+      g.setAttribute('id', id);
+      stops.forEach(function (s) { el('stop', { offset: s[0], 'stop-color': s[1], 'stop-opacity': s[2] == null ? 1 : s[2] }, g); });
+    };
+    grad('atom-p', [['0', '#fdf0e4'], ['.18', '#e9a98a'], ['.55', '#b4583c'], ['1', '#5f2415']]);
+    grad('atom-n', [['0', '#ffffff'], ['.2', '#e3e8ef'], ['.6', '#93a1b8'], ['1', '#3c4860']]);
+    grad('atom-h', [['0', '#fbf1db'], ['.18', '#e6c17f'], ['.55', '#a8742a'], ['1', '#5e3f10']]);
+    // Each orbit has its own colour: honey, teal, indigo and, inside, clay.
+    var HUES = [[154, 104, 30], [36, 118, 122], [78, 92, 160], [176, 86, 60]];
+    HUES.forEach(function (h, k) { grad('atom-g' + k, [['0', mix(h, 1), '.45'], ['.45', mix(h, 1), '.12'], ['1', mix(h, 1), '0']], {}); });
+    grad('atom-halo', [['0', '#f3dfb6', '.75'], ['.5', '#f3dfb6', '.25'], ['1', '#f3dfb6', '0']], {});
+    grad('atom-halo2', [['0', '#cfe3e1', '.0'], ['.55', '#cfe3e1', '.45'], ['1', '#dfe3f1', '0']], {});
+
+    el('circle', { cx: CX, cy: CY, r: 140, fill: 'url(#atom-halo2)' }, svg);
+    var halo = el('circle', { cx: CX, cy: CY, r: 70, fill: 'url(#atom-halo)' }, svg);
+    var shells = [el('circle', { class: 'shell', cx: CX, cy: CY, r: 150 }, svg), el('circle', { class: 'shell shell-2', cx: CX, cy: CY, r: 166 }, svg)];
+    var back = el('g', {}, svg), core = el('g', {}, svg), front = el('g', {}, svg);
+
+    // Faint motes scattered on a sphere around the atom, for depth.
+    var motes = [];
+    for (var m = 0; m < 16; m++) {
+      var my = 1 - (m + 0.5) / 8, mr = Math.sqrt(1 - my * my), mt = m * 2.39996, rad = 108 + (m * 37 % 50);
+      motes.push({ x: Math.cos(mt) * mr * rad, y: my * rad * 0.8, z: Math.sin(mt) * mr * rad, c: el('circle', { class: 'mote' }, back), side: -1 });
     }
-    function play() { stop(); if (!visible) return; frame.classList.add('playing'); timer = setInterval(function () { if (!document.hidden) go(i + 1); }, DUR); }
-    function stop() { clearInterval(timer); timer = null; frame.classList.remove('playing'); }
-    dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); play(); }); });
-    frame.addEventListener('focusin', stop);
-    frame.addEventListener('focusout', function (e) { if (!frame.contains(e.relatedTarget)) play(); });
-    // With reduced motion the slides still change, as a slow crossfade with no zoom.
+
+    // Orbits: radius, tilt (90 is edge on), starting turn, and the speed of their electrons.
+    var orbits = [
+      { r: 132, tilt: 72, turn: 0, speed: 0.55, electrons: [0] },
+      { r: 132, tilt: 72, turn: 60, speed: 0.47, electrons: [2.1] },
+      { r: 132, tilt: 72, turn: 120, speed: 0.51, electrons: [4.2] },
+      { r: 76, tilt: 58, turn: 30, speed: 0.9, electrons: [0.6, 0.6 + Math.PI], inner: true },
+    ];
+    orbits.forEach(function (o, oi) {
+      o.phase = oi * 1.7; o.hue = HUES[oi];
+      o.segs = [];
+      for (var k = 0; k < SEG; k++) o.segs.push({ p: el('path', { class: 'orb' }, back), side: -1 });
+      o.es = o.electrons.map(function (t0) {
+        var g = el('g', {}, front), trail = [];
+        for (var k = 0; k < 16; k++) trail.push(el('circle', { class: 'e-trail' }, g));
+        trail.forEach(function (c) { c.setAttribute('fill', mix(HUES[oi], 1)); });
+        return { t0: t0, g: g, trail: trail.reverse(), glow: el('circle', { fill: 'url(#atom-g' + oi + ')' }, g), dot: el('circle', { fill: mix(HUES[oi], 0.85) }, g), shine: el('circle', { class: 'e-shine' }, g), side: 1 };
+      });
+    });
+
+    // Nucleus: one sphere in the middle and eighteen around it, honey and stone in turn.
+    var GR = Math.PI * (3 - Math.sqrt(5)), nucleons = [{ x: 0, y: 0, z: 0, h: true }];
+    for (var i = 0; i < 18; i++) {
+      var y = 1 - (i + 0.5) / 9, rr = Math.sqrt(1 - y * y), th = GR * i, R = 14.5;
+      nucleons.push({ x: Math.cos(th) * rr * R, y: y * R, z: Math.sin(th) * rr * R, p: i % 2 === 1 });
+    }
+    nucleons.forEach(function (n) { n.c = el('circle', { fill: n.h ? 'url(#atom-h)' : n.p ? 'url(#atom-p)' : 'url(#atom-n)' }, core); });
+
+    // Moves a node to the back or front layer when it crosses the nucleus plane.
+    var place = function (o, z, node) { var side = z >= 0 ? 1 : -1; if (side !== o.side) { (side > 0 ? front : back).appendChild(node); o.side = side; } };
+
+    function draw(time) {
+      var s = time / 1000, spin = s * 0.12; // one turn of the orbits about every 52 seconds
+      orbits.forEach(function (o) {
+        var turn = o.turn * D2R + (o.inner ? -spin * 1.6 : spin);
+        var tilt = (o.tilt + Math.sin(s * 0.16 + o.phase) * 7) * D2R;
+        var ci = Math.cos(tilt), si = Math.sin(tilt), cp = Math.cos(turn), sp = Math.sin(turn);
+        var at = function (t) {
+          var x = o.r * Math.cos(t), y = o.r * Math.sin(t) * ci;
+          return { x: CX + x * cp - y * sp, y: CY + x * sp + y * cp, z: Math.sin(t) * si }; // z from -1 (far) to 1 (near)
+        };
+        var prev = at(0);
+        o.segs.forEach(function (sg, k) {
+          var next = at((k + 1) / SEG * 2 * Math.PI), z = (prev.z + next.z) / 2, d = (z + 1) / 2;
+          sg.p.setAttribute('d', 'M' + f(prev.x) + ' ' + f(prev.y) + 'L' + f(next.x) + ' ' + f(next.y));
+          sg.p.setAttribute('stroke', mix(o.hue, Math.pow(d, 1.2)));
+          sg.p.setAttribute('stroke-opacity', f((o.inner ? 0.06 : 0.09) + Math.pow(d, 1.6) * (o.inner ? 0.5 : 0.7)));
+          sg.p.setAttribute('stroke-width', f(0.7 + d * (o.inner ? 0.7 : 1.1)));
+          place(sg, z, sg.p);
+          prev = next;
+        });
+        o.es.forEach(function (e) {
+          var t = e.t0 + s * o.speed, p = at(t), sc = 1 + p.z * 0.3;
+          place(e, p.z, e.g);
+          e.g.setAttribute('opacity', f(0.5 + (p.z + 1) * 0.25));
+          e.dot.setAttribute('cx', f(p.x)); e.dot.setAttribute('cy', f(p.y)); e.dot.setAttribute('r', f(4.4 * sc));
+          e.shine.setAttribute('cx', f(p.x - 1.1 * sc)); e.shine.setAttribute('cy', f(p.y - 1.1 * sc)); e.shine.setAttribute('r', f(1.2 * sc));
+          e.glow.setAttribute('cx', f(p.x)); e.glow.setAttribute('cy', f(p.y)); e.glow.setAttribute('r', f(19 * sc));
+          e.trail.forEach(function (c, k) {
+            var q = at(t - (k + 1) * 0.034 * (o.inner ? 1.3 : 1)), u = 1 - (k + 1) / (e.trail.length + 1);
+            c.setAttribute('cx', f(q.x)); c.setAttribute('cy', f(q.y));
+            c.setAttribute('r', f(3.6 * sc * (0.25 + u * 0.75)));
+            c.setAttribute('opacity', f(0.5 * u * u));
+          });
+        });
+      });
+      // The nucleus turns about a tilted axis; spheres are drawn back to front so near ones overlap far ones.
+      var ay = s * 0.35, ax = 0.45 + Math.sin(s * 0.2) * 0.12;
+      var cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
+      nucleons.forEach(function (n) {
+        var x = n.x * cy + n.z * sy, z = -n.x * sy + n.z * cy;
+        n.sx = CX + x; n.sy = CY + n.y * cx - z * sx; n.sz = n.y * sx + z * cx;
+      });
+      nucleons.slice().sort(function (p, q) { return p.sz - q.sz; }).forEach(function (n) {
+        n.c.setAttribute('cx', f(n.sx)); n.c.setAttribute('cy', f(n.sy)); n.c.setAttribute('r', f(8.4 * (1 + n.sz / 70)));
+        core.appendChild(n.c);
+      });
+      // Motes drift with the slow turn; the halo breathes; the shells' dots creep round in opposite directions.
+      var mc = Math.cos(spin * 0.6), ms = Math.sin(spin * 0.6);
+      motes.forEach(function (mo) {
+        var x = mo.x * mc + mo.z * ms, z = -mo.x * ms + mo.z * mc, d = (z / 160 + 1) / 2;
+        mo.c.setAttribute('cx', f(CX + x)); mo.c.setAttribute('cy', f(CY + mo.y)); mo.c.setAttribute('r', f(0.6 + d * 1.3));
+        mo.c.setAttribute('opacity', f(0.12 + d * 0.35));
+        place(mo, z, mo.c);
+      });
+      halo.setAttribute('r', f(70 + Math.sin(s * 0.9) * 5));
+      shells[0].setAttribute('transform', 'rotate(' + f(s * 3) + ' ' + CX + ' ' + CY + ')');
+      shells[1].setAttribute('transform', 'rotate(' + f(-s * 2) + ' ' + CX + ' ' + CY + ')');
+    }
+
+    var start = performance.now() - 4000, raf = 0, visible = true, pausedAt = 0;
+    // With Reduce Motion on it still turns, at half speed (Joey's call, Dec 21 2026: everyone should see it move).
+    var rate = reduce ? 0.5 : 1;
+    function loop(now) { draw(4000 + (now - start - 4000) * rate); raf = requestAnimationFrame(loop); }
+    function run() {
+      if (raf || !visible || document.hidden) return;
+      if (pausedAt) { start += performance.now() - pausedAt; pausedAt = 0; }
+      raf = requestAnimationFrame(loop);
+    }
+    function rest() { if (raf) { cancelAnimationFrame(raf); raf = 0; pausedAt = performance.now(); } }
+    draw(4000);
+    requestAnimationFrame(function () { svg.classList.add('on'); });
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) play(); else stop(); }, { threshold: 0.3 }).observe(frame);
-    } else { visible = true; play(); }
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) run(); else rest(); }).observe(svg);
+    }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) rest(); else run(); });
+    run();
   });
 
   // Problem selector (tabs)

@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 // Asset version = a hash of the file itself, so browsers and the CDN pick up every change to the
 // stylesheet or script the moment a page that references it is deployed, even on the same day.
 const ver = (file) => createHash('sha256').update(readFileSync(new URL(`../assets/${file}`, import.meta.url))).digest('hex').slice(0, 10);
-const VER = { css: ver('site.css'), js: ver('site.js'), tcss: ver('tools.css'), tjs: ver('tools.js') };
+const VER = { css: ver('site.css'), js: ver('site.js'), tcss: ver('tools.css'), tjs: ver('tools.js'), hjs: ver('home.js') };
 
 // Content Security Policy, sent as a meta tag because GitHub Pages cannot set response headers.
 // Only our own files may run, plus the three small inline scripts below, allowed by their exact hash,
@@ -278,7 +278,7 @@ ${footer(L)}
 </dialog>
 
 <script>${INLINE.site}</script>
-<script src="${L('assets/site.js')}?v=${VER.js}" defer></script>${page.tools ? `\n<script src="${L('assets/tools.js')}?v=${VER.tjs}" defer></script>` : ''}
+<script src="${L('assets/site.js')}?v=${VER.js}" defer></script>${page.home ? `\n<script src="${L('assets/home.js')}?v=${VER.hjs}" defer></script>` : ''}${page.tools ? `\n<script src="${L('assets/tools.js')}?v=${VER.tjs}" defer></script>` : ''}
 </body>
 </html>
 `;
