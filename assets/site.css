@@ -587,7 +587,7 @@ dialog.sheet[open]{animation:sheetUp .6s var(--ease)}
 .cform.sent .cf-fields{display:none}
 
 /* =====================================================================
-   Home: threads and question box, work wall, proof strip, facts, service cards
+   Home: threads and question box, line-up of phones, proof strip, facts, service cards
    ===================================================================== */
 
 /* ---------- Home hero: the four threads, the headline and a question you can answer ---------- */
@@ -635,28 +635,27 @@ dialog.sheet[open]{animation:sheetUp .6s var(--ease)}
 .ask-foot a{color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--line-2);transition:text-decoration-color .2s ease}
 .ask-foot a:hover{text-decoration-color:currentColor}
 
-/* ---------- The work wall: every build at once ---------- */
-.wall-sec{padding:clamp(48px,6vw,88px) 0 clamp(24px,4vw,48px)}
-.wall-sec .sec-head{margin-bottom:clamp(28px,3.6vw,52px)}
-.wall{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:26px 14px}
-.wall>li:first-child{grid-column:1/-1}
-.wall a{display:block;text-decoration:none;color:var(--ink)}
-.wall-shot{display:block;overflow:hidden;border-radius:16px;box-shadow:0 0 0 1px rgba(31,30,28,.08),0 6px 22px rgba(31,30,28,.07);transition:box-shadow .3s ease;transform:translateZ(0)}
-.wall-shot img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 0;transition:transform .9s var(--ease)}
-.wall>li:first-child img{aspect-ratio:3/2}
-.wall-name{display:block;margin-top:14px;font:400 clamp(20px,1.9vw,27px)/1.12 var(--serif);letter-spacing:-.01em}
-.wall-line{display:block;margin-top:4px;font-size:14.5px;line-height:1.45;color:var(--muted)}
-.wall a:hover .wall-shot{box-shadow:0 0 0 1px rgba(31,30,28,.1),0 18px 44px rgba(31,30,28,.16)}
-@media (min-width:700px){
-  .wall{gap:32px 22px} .wall>li:first-child{grid-column:auto} .wall-shot img{aspect-ratio:3/2}
-  .wall>li:last-child:nth-child(odd){grid-column:1/-1}
+/* ---------- The line-up: every build on its own phone, in one straight row ----------
+   Phones share one size and one top line, so the names and the lines under them start level too.
+   The whole screenshot shows, edge to edge, under a status bar in the site's own colour. */
+.lineup-sec{padding:clamp(48px,6vw,88px) 0 clamp(24px,4vw,48px)}
+.lineup-sec .sec-head{margin-bottom:clamp(28px,3.6vw,52px)}
+.lineup{list-style:none;margin:0 calc(var(--gutter) * -1);padding:4px var(--gutter) 28px;display:flex;gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none}
+.lineup::-webkit-scrollbar{display:none}
+.lineup>li{flex:0 0 min(64%,250px);min-width:0;scroll-snap-align:start}
+.lineup a{display:block;text-decoration:none;color:var(--ink)}
+.phone{--b:6px;position:relative;display:block;padding:var(--b);border-radius:34px;background:#1f1e1c;box-shadow:0 10px 26px rgba(31,30,28,.14);transition:transform .6s var(--ease),box-shadow .3s ease}
+.phone::before{content:"";display:block;height:0;padding-top:11%;border-radius:28px 28px 0 0;background:var(--top)}
+.phone::after{content:"";position:absolute;top:calc(var(--b) + 1.5%);left:50%;width:25%;aspect-ratio:3.9;border-radius:99px;background:#1f1e1c;transform:translateX(-50%)}
+.phone img{width:100%;height:auto;aspect-ratio:600/1021;object-fit:cover;object-position:50% 0;border-radius:0 0 28px 28px}
+.lu-name{display:block;margin-top:18px;font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
+.lu-line{display:block;margin-top:5px;font-size:14.5px;line-height:1.4;color:var(--muted);text-wrap:balance}
+@media (min-width:1280px){
+  .lineup{margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);overflow:visible}
+  .phone{--b:5px;border-radius:25px} .phone::before{border-radius:20px 20px 0 0} .phone img{border-radius:0 0 20px 20px}
+  .lu-name{font-size:clamp(16.5px,1.36vw,19px);white-space:nowrap} .lu-line{font-size:13.5px}
 }
-@media (min-width:1000px){
-  .wall{grid-template-columns:repeat(6,1fr);gap:44px 24px}
-  .wall>li,.wall>li:first-child{grid-column:span 2}
-  .wall>li:nth-child(-n+2),.wall>li:nth-child(n+6),.wall>li:last-child:nth-child(odd){grid-column:span 3}
-}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){ .wall a:hover img{transform:scale(1.025)} }
+@media (hover:hover) and (prefers-reduced-motion:no-preference){ .lineup a:hover .phone{transform:translateY(-8px);box-shadow:0 20px 40px rgba(31,30,28,.2)} }
 
 /* ---------- Card rails: on a phone the cards sit side by side and swipe ---------- */
 @media (max-width:819px){

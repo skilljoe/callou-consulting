@@ -138,25 +138,26 @@ function talksList(L, { compact = false } = {}) {
 </ol>`;
 }
 
-// The work wall on the home page: every build and venture at once, each with its own screenshot.
-// Order and size are set here. Phones show the phone screenshots, except for the first tile.
-const WALL = [
-  ['demand-trades', 'Licensed trades for GTA data centres'],
-  ['openpinna', 'AI guidance for public safety'],
-  ['cara-burke', 'Website and booking for an entertainment consultant'],
-  ['quickpos', 'Point of sale for a retailer in Jamaica'],
-  ['rebuildmeconnect', 'Case management for a youth nonprofit'],
-  ['spanvo', 'Back office for trades shops'],
-  ['clearance-club', 'Members-only overstock store'],
+// The line-up on the home page: every build and venture at once, each on its own phone.
+// The order, the one line under each name and the colour behind the phone's status bar (the top of
+// that screenshot) are set here. Keep the line short: two lines at most on a computer.
+const LINEUP = [
+  ['demand-trades', 'Licensed trades for data centres', '#080a0b'],
+  ['openpinna', 'AI guidance for public safety', '#e6e7e5'],
+  ['cara-burke', 'Site for an entertainment consultant', '#6b0d2c'],
+  ['quickpos', 'Point of sale for a growing retailer', '#f5f3ef'],
+  ['rebuildmeconnect', 'Case files for a youth nonprofit', '#fbfdfd'],
+  ['spanvo', 'Back office for trades shops', '#fbf9f5'],
+  ['clearance-club', 'Members-only overstock store', '#f3efe9'],
 ];
-function workWall(L) {
-  return `<ul class="wall">
-      ${WALL.map(([slug, line], i) => {
-    const w = ALL_WORK.find((x) => x.slug === slug), src = (k, n) => L(`assets/work/${slug}-${k}-${n}.webp`);
-    return `<li class="rv" style="--d:${i % 3}"><a href="${L(`work/${slug}/`)}">
-        <span class="wall-shot"><picture>${i ? `<source media="(max-width: 699px)" srcset="${src('phone', 300)} 300w, ${src('phone', 600)} 600w" sizes="46vw" width="600" height="1022" />` : ''}<img src="${src('card', 640)}" srcset="${src('card', 640)} 640w, ${src('card', 1280)} 1280w" sizes="(min-width: 1000px) ${[0, 1, 5, 6].includes(i) ? '620px' : '410px'}, (min-width: 700px) 46vw, 92vw" width="1280" height="853" alt="Screenshot of ${esc(w.shot)}" loading="lazy" decoding="async" /></picture></span>
-        <span class="wall-name">${esc(w.name)}</span>
-        <span class="wall-line">${esc(line)}</span>
+function lineup(L) {
+  return `<ul class="lineup">
+      ${LINEUP.map(([slug, line, top], i) => {
+    const w = ALL_WORK.find((x) => x.slug === slug), src = (n) => L(`assets/work/${slug}-phone-${n}.webp`);
+    return `<li class="rv" style="--d:${i}"><a href="${L(`work/${slug}/`)}">
+        <span class="phone" style="--top:${top}"><img src="${src(600)}" srcset="${src(300)} 300w, ${src(600)} 600w" sizes="(min-width: 1280px) 165px, 250px" width="600" height="1022" alt="Screenshot of ${esc(w.shot)} on a phone" loading="lazy" decoding="async" /></span>
+        <span class="lu-name">${esc(w.name)}</span>
+        <span class="lu-line">${esc(line)}</span>
       </a></li>`;
   }).join('\n      ')}
     </ul>`;
@@ -239,10 +240,10 @@ export function home() {
   </div>
 </section>
 
-<section class="wall-sec" id="work">
+<section class="lineup-sec" id="work">
   <div class="wrap">
     ${sectionHead('Work you <em>can open.</em>', 'Client builds, our own products and Joel’s ventures. Pick any one to look closer.')}
-    ${workWall(L)}
+    ${lineup(L)}
     <p class="more-link rv"><a href="${L('work/')}">The story behind each one ${ARROW}</a></p>
   </div>
 </section>
