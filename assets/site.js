@@ -173,8 +173,8 @@
   // drawn in short pieces, each in its own colour: a piece shades from faint, thin ink at the back to
   // its full, thicker colour at the front, so the depth reads smoothly. Electrons leave a tapering trail and pass behind and in
   // front of the nucleus. The orbits turn and gently rock, the nucleus turns on its own axis, and
-  // everything rests while it is off screen or the tab is hidden. With reduced motion the atom fades
-  // in once and stays still.
+  // everything rests while it is off screen or the tab is hidden. With reduced motion it still turns,
+  // at half speed, because it is the site's one signature motion.
   $$('[data-atom]').forEach(function (svg) {
     var NS = 'http://www.w3.org/2000/svg', CX = 200, CY = 160, D2R = Math.PI / 180, SEG = 96;
     var INK = [58, 56, 52];
@@ -305,16 +305,17 @@
     }
 
     var start = performance.now() - 4000, raf = 0, visible = true, pausedAt = 0;
-    function loop(now) { draw(now - start); raf = requestAnimationFrame(loop); }
+    // With Reduce Motion on it still turns, at half speed (Joey's call, Dec 21 2026: everyone should see it move).
+    var rate = reduce ? 0.5 : 1;
+    function loop(now) { draw(4000 + (now - start - 4000) * rate); raf = requestAnimationFrame(loop); }
     function run() {
-      if (raf || reduce || !visible || document.hidden) return;
+      if (raf || !visible || document.hidden) return;
       if (pausedAt) { start += performance.now() - pausedAt; pausedAt = 0; }
       raf = requestAnimationFrame(loop);
     }
     function rest() { if (raf) { cancelAnimationFrame(raf); raf = 0; pausedAt = performance.now(); } }
     draw(4000);
     requestAnimationFrame(function () { svg.classList.add('on'); });
-    if (reduce) return;
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) run(); else rest(); }).observe(svg);
     }

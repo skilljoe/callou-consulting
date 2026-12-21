@@ -3,7 +3,7 @@
    Former dark blocks are soft cream panels. Buttons are ink. Honey is the one accent, used sparingly.
    Motion is short and settles: hovers change colour in about .2s, things arrive with a 12px rise
    over .75s, and nothing loops, drifts or moves the page on its own, except the hero atom, which turns
-   slowly while it is on screen. With
+   slowly while it is on screen (at half speed with reduced motion). With
    prefers-reduced-motion, movement stops and only fades remain. */
 
 /* Fonts are self-hosted (SIL Open Font License, see fonts/OFL.txt): no third-party request blocks the first paint. */
