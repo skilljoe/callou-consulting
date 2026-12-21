@@ -162,14 +162,11 @@ body.menu-open{overflow:hidden}
 /* The atom: still orbits until site.js takes over and draws the live one (back half, nucleus, front half). */
 .ring{stroke:var(--gold);stroke-width:1.1;opacity:.5}
 .atom-core{fill:var(--gold);opacity:.8}
-.atom .orb{stroke-width:1.1;fill:none;stroke-linecap:round}
-.atom .orb-back{stroke:var(--ink);opacity:.14}
-.atom .orb-front{stroke:var(--gold);opacity:.62}
-.atom .orb-in.orb-front{opacity:.42}
-.atom .shell{stroke:var(--ink);opacity:.12;stroke-dasharray:1 7;stroke-linecap:round}
-.atom .e-trail{fill:var(--gold)}
-.atom .e-core{fill:var(--gold)}
-.atom .e-glow{fill:url(#atom-glow)}
+.atom .orb{fill:none;stroke-linecap:butt}
+.atom .shell{stroke:var(--ink);opacity:.13;stroke-dasharray:.6 7;stroke-linecap:round;stroke-width:1.2}
+.atom .shell-2{opacity:.07;stroke-dasharray:.4 11}
+.atom .mote{fill:#6f7d96}
+.atom .e-shine{fill:#fffdf8;opacity:.85}
 .atom.is-live{opacity:0;transition:opacity 1.2s ease}
 .atom.is-live.on{opacity:1}
 @keyframes fadeIn{to{opacity:1}}

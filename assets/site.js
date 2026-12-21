@@ -167,39 +167,53 @@
     } else { visible = true; play(); }
   });
 
-  // The hero atom. Three orbits sit 60 degrees apart around a nucleus of thirteen spheres, with an
-  // inner orbit and a dotted outer shell. Each orbit is a circle tilted in 3D: the half behind the
-  // nucleus is drawn faint and in ink, the half in front in honey, and electrons pass behind and in
-  // front of the nucleus as they go round. The orbits turn slowly about the centre, the nucleus
-  // turns on its own axis, and everything rests while it is off screen or the tab is hidden.
-  // With reduced motion the atom fades in once and stays still.
+  // The hero atom. Three orbits sit 60 degrees apart around a nucleus of nineteen spheres (clay and slate,
+  // honey in the middle), with an
+  // inner orbit, two dotted shells and a few faint motes. Each orbit is a circle tilted in 3D and
+  // drawn in short pieces, each in its own colour: a piece shades from faint, thin ink at the back to
+  // its full, thicker colour at the front, so the depth reads smoothly. Electrons leave a tapering trail and pass behind and in
+  // front of the nucleus. The orbits turn and gently rock, the nucleus turns on its own axis, and
+  // everything rests while it is off screen or the tab is hidden. With reduced motion the atom fades
+  // in once and stays still.
   $$('[data-atom]').forEach(function (svg) {
-    var NS = 'http://www.w3.org/2000/svg', CX = 200, CY = 160, D2R = Math.PI / 180;
+    var NS = 'http://www.w3.org/2000/svg', CX = 200, CY = 160, D2R = Math.PI / 180, SEG = 96;
+    var INK = [58, 56, 52];
     var el = function (tag, attrs, parent) {
       var n = document.createElementNS(NS, tag);
       for (var k in attrs) n.setAttribute(k, attrs[k]);
       if (parent) parent.appendChild(n);
       return n;
     };
+    var f = function (v) { return v.toFixed(2); };
+    var mix = function (hue, t) { return 'rgb(' + INK.map(function (c, i) { return Math.round(c + (hue[i] - c) * t); }).join(',') + ')'; };
     svg.textContent = '';
     svg.classList.add('is-live');
     var defs = el('defs', {}, svg);
-    var grad = function (id, stops) {
-      var g = el('radialGradient', { id: id, cx: '35%', cy: '32%', r: '70%' }, defs);
+    var grad = function (id, stops, at) {
+      var g = el('radialGradient', at || { id: id, cx: '34%', cy: '30%', r: '72%' }, defs);
+      g.setAttribute('id', id);
       stops.forEach(function (s) { el('stop', { offset: s[0], 'stop-color': s[1], 'stop-opacity': s[2] == null ? 1 : s[2] }, g); });
     };
-    grad('atom-p', [['0', '#f6e6c4'], ['.45', '#b98432'], ['1', '#6e4b14']]);
-    grad('atom-n', [['0', '#fffdf8'], ['.5', '#cfc7b6'], ['1', '#7d776c']]);
-    var glowG = el('radialGradient', { id: 'atom-glow' }, defs);
-    el('stop', { offset: '0', 'stop-color': '#a3721f', 'stop-opacity': '.35' }, glowG);
-    el('stop', { offset: '1', 'stop-color': '#a3721f', 'stop-opacity': '0' }, glowG);
-    var halo = el('radialGradient', { id: 'atom-halo' }, defs);
-    el('stop', { offset: '0', 'stop-color': '#f0dcb4', 'stop-opacity': '.55' }, halo);
-    el('stop', { offset: '1', 'stop-color': '#f0dcb4', 'stop-opacity': '0' }, halo);
+    grad('atom-p', [['0', '#fdf0e4'], ['.18', '#e9a98a'], ['.55', '#b4583c'], ['1', '#5f2415']]);
+    grad('atom-n', [['0', '#ffffff'], ['.2', '#e3e8ef'], ['.6', '#93a1b8'], ['1', '#3c4860']]);
+    grad('atom-h', [['0', '#fbf1db'], ['.18', '#e6c17f'], ['.55', '#a8742a'], ['1', '#5e3f10']]);
+    // Each orbit has its own colour: honey, teal, indigo and, inside, clay.
+    var HUES = [[154, 104, 30], [36, 118, 122], [78, 92, 160], [176, 86, 60]];
+    HUES.forEach(function (h, k) { grad('atom-g' + k, [['0', mix(h, 1), '.45'], ['.45', mix(h, 1), '.12'], ['1', mix(h, 1), '0']], {}); });
+    grad('atom-halo', [['0', '#f3dfb6', '.75'], ['.5', '#f3dfb6', '.25'], ['1', '#f3dfb6', '0']], {});
+    grad('atom-halo2', [['0', '#cfe3e1', '.0'], ['.55', '#cfe3e1', '.45'], ['1', '#dfe3f1', '0']], {});
 
-    el('circle', { class: 'shell', cx: CX, cy: CY, r: 150 }, svg);
-    el('circle', { cx: CX, cy: CY, r: 66, fill: 'url(#atom-halo)' }, svg);
+    el('circle', { cx: CX, cy: CY, r: 140, fill: 'url(#atom-halo2)' }, svg);
+    var halo = el('circle', { cx: CX, cy: CY, r: 70, fill: 'url(#atom-halo)' }, svg);
+    var shells = [el('circle', { class: 'shell', cx: CX, cy: CY, r: 150 }, svg), el('circle', { class: 'shell shell-2', cx: CX, cy: CY, r: 166 }, svg)];
     var back = el('g', {}, svg), core = el('g', {}, svg), front = el('g', {}, svg);
+
+    // Faint motes scattered on a sphere around the atom, for depth.
+    var motes = [];
+    for (var m = 0; m < 16; m++) {
+      var my = 1 - (m + 0.5) / 8, mr = Math.sqrt(1 - my * my), mt = m * 2.39996, rad = 108 + (m * 37 % 50);
+      motes.push({ x: Math.cos(mt) * mr * rad, y: my * rad * 0.8, z: Math.sin(mt) * mr * rad, c: el('circle', { class: 'mote' }, back), side: -1 });
+    }
 
     // Orbits: radius, tilt (90 is edge on), starting turn, and the speed of their electrons.
     var orbits = [
@@ -208,55 +222,61 @@
       { r: 132, tilt: 72, turn: 120, speed: 0.51, electrons: [4.2] },
       { r: 76, tilt: 58, turn: 30, speed: 0.9, electrons: [0.6, 0.6 + Math.PI], inner: true },
     ];
-    orbits.forEach(function (o) {
-      var cls = 'orb' + (o.inner ? ' orb-in' : '');
-      o.back = el('path', { class: cls + ' orb-back' }, back);
-      o.front = el('path', { class: cls + ' orb-front' }, front);
+    orbits.forEach(function (o, oi) {
+      o.phase = oi * 1.7; o.hue = HUES[oi];
+      o.segs = [];
+      for (var k = 0; k < SEG; k++) o.segs.push({ p: el('path', { class: 'orb' }, back), side: -1 });
       o.es = o.electrons.map(function (t0) {
         var g = el('g', {}, front), trail = [];
-        for (var k = 5; k > 0; k--) trail.push(el('circle', { class: 'e-trail', r: 0 }, g));
-        var glow = el('circle', { class: 'e-glow', r: 12 }, g);
-        var dot = el('circle', { class: 'e-core', r: 3.6 }, g);
-        return { t0: t0, g: g, trail: trail.reverse(), glow: glow, dot: dot, side: 1 };
+        for (var k = 0; k < 16; k++) trail.push(el('circle', { class: 'e-trail' }, g));
+        trail.forEach(function (c) { c.setAttribute('fill', mix(HUES[oi], 1)); });
+        return { t0: t0, g: g, trail: trail.reverse(), glow: el('circle', { fill: 'url(#atom-g' + oi + ')' }, g), dot: el('circle', { fill: mix(HUES[oi], 0.85) }, g), shine: el('circle', { class: 'e-shine' }, g), side: 1 };
       });
     });
 
-    // Nucleus: one sphere in the middle and twelve around it, honey and stone in turn.
-    var GR = Math.PI * (3 - Math.sqrt(5)), nucleons = [{ x: 0, y: 0, z: 0, p: true }];
-    for (var i = 0; i < 12; i++) {
-      var y = 1 - (i + 0.5) / 6, rr = Math.sqrt(1 - y * y), th = GR * i;
-      nucleons.push({ x: Math.cos(th) * rr * 13, y: y * 13, z: Math.sin(th) * rr * 13, p: i % 2 === 1 });
+    // Nucleus: one sphere in the middle and eighteen around it, honey and stone in turn.
+    var GR = Math.PI * (3 - Math.sqrt(5)), nucleons = [{ x: 0, y: 0, z: 0, h: true }];
+    for (var i = 0; i < 18; i++) {
+      var y = 1 - (i + 0.5) / 9, rr = Math.sqrt(1 - y * y), th = GR * i, R = 14.5;
+      nucleons.push({ x: Math.cos(th) * rr * R, y: y * R, z: Math.sin(th) * rr * R, p: i % 2 === 1 });
     }
-    nucleons.forEach(function (n) { n.c = el('circle', { fill: n.p ? 'url(#atom-p)' : 'url(#atom-n)' }, core); });
+    nucleons.forEach(function (n) { n.c = el('circle', { fill: n.h ? 'url(#atom-h)' : n.p ? 'url(#atom-p)' : 'url(#atom-n)' }, core); });
 
-    // A point on an orbit at angle t, as screen x, y and depth z (positive is towards the viewer).
-    function at(o, t, turn) {
-      var ci = Math.cos(o.tilt * D2R), si = Math.sin(o.tilt * D2R), cp = Math.cos(turn), sp = Math.sin(turn);
-      var x = o.r * Math.cos(t), y = o.r * Math.sin(t) * ci, z = o.r * Math.sin(t) * si;
-      return { x: CX + x * cp - y * sp, y: CY + x * sp + y * cp, z: z };
-    }
-    var f = function (v) { return v.toFixed(2); };
+    // Moves a node to the back or front layer when it crosses the nucleus plane.
+    var place = function (o, z, node) { var side = z >= 0 ? 1 : -1; if (side !== o.side) { (side > 0 ? front : back).appendChild(node); o.side = side; } };
+
     function draw(time) {
       var s = time / 1000, spin = s * 0.12; // one turn of the orbits about every 52 seconds
-      orbits.forEach(function (o, oi) {
+      orbits.forEach(function (o) {
         var turn = o.turn * D2R + (o.inner ? -spin * 1.6 : spin);
-        var rx = o.r, ry = o.r * Math.cos(o.tilt * D2R), deg = f(turn / D2R);
-        var a = at(o, 0, turn), b = at(o, Math.PI, turn);
-        o.front.setAttribute('d', 'M' + f(a.x) + ' ' + f(a.y) + 'A' + f(rx) + ' ' + f(ry) + ' ' + deg + ' 0 1 ' + f(b.x) + ' ' + f(b.y));
-        o.back.setAttribute('d', 'M' + f(b.x) + ' ' + f(b.y) + 'A' + f(rx) + ' ' + f(ry) + ' ' + deg + ' 0 1 ' + f(a.x) + ' ' + f(a.y));
+        var tilt = (o.tilt + Math.sin(s * 0.16 + o.phase) * 7) * D2R;
+        var ci = Math.cos(tilt), si = Math.sin(tilt), cp = Math.cos(turn), sp = Math.sin(turn);
+        var at = function (t) {
+          var x = o.r * Math.cos(t), y = o.r * Math.sin(t) * ci;
+          return { x: CX + x * cp - y * sp, y: CY + x * sp + y * cp, z: Math.sin(t) * si }; // z from -1 (far) to 1 (near)
+        };
+        var prev = at(0);
+        o.segs.forEach(function (sg, k) {
+          var next = at((k + 1) / SEG * 2 * Math.PI), z = (prev.z + next.z) / 2, d = (z + 1) / 2;
+          sg.p.setAttribute('d', 'M' + f(prev.x) + ' ' + f(prev.y) + 'L' + f(next.x) + ' ' + f(next.y));
+          sg.p.setAttribute('stroke', mix(o.hue, Math.pow(d, 1.2)));
+          sg.p.setAttribute('stroke-opacity', f((o.inner ? 0.06 : 0.09) + Math.pow(d, 1.6) * (o.inner ? 0.5 : 0.7)));
+          sg.p.setAttribute('stroke-width', f(0.7 + d * (o.inner ? 0.7 : 1.1)));
+          place(sg, z, sg.p);
+          prev = next;
+        });
         o.es.forEach(function (e) {
-          var t = e.t0 + s * o.speed, p = at(o, t, turn), depth = p.z / o.r; // -1 far, 1 near
-          var side = p.z >= 0 ? 1 : -1;
-          if (side !== e.side) { (side > 0 ? front : back).appendChild(e.g); e.side = side; }
-          var scale = 1 + depth * 0.28;
-          e.g.setAttribute('opacity', f(0.55 + (depth + 1) * 0.225));
-          e.dot.setAttribute('cx', f(p.x)); e.dot.setAttribute('cy', f(p.y)); e.dot.setAttribute('r', f(3.6 * scale));
-          e.glow.setAttribute('cx', f(p.x)); e.glow.setAttribute('cy', f(p.y)); e.glow.setAttribute('r', f(13 * scale));
+          var t = e.t0 + s * o.speed, p = at(t), sc = 1 + p.z * 0.3;
+          place(e, p.z, e.g);
+          e.g.setAttribute('opacity', f(0.5 + (p.z + 1) * 0.25));
+          e.dot.setAttribute('cx', f(p.x)); e.dot.setAttribute('cy', f(p.y)); e.dot.setAttribute('r', f(4.4 * sc));
+          e.shine.setAttribute('cx', f(p.x - 1.1 * sc)); e.shine.setAttribute('cy', f(p.y - 1.1 * sc)); e.shine.setAttribute('r', f(1.2 * sc));
+          e.glow.setAttribute('cx', f(p.x)); e.glow.setAttribute('cy', f(p.y)); e.glow.setAttribute('r', f(19 * sc));
           e.trail.forEach(function (c, k) {
-            var q = at(o, t - (k + 1) * 0.075, turn);
+            var q = at(t - (k + 1) * 0.034 * (o.inner ? 1.3 : 1)), u = 1 - (k + 1) / (e.trail.length + 1);
             c.setAttribute('cx', f(q.x)); c.setAttribute('cy', f(q.y));
-            c.setAttribute('r', f(3.6 * scale * (1 - (k + 1) * 0.15)));
-            c.setAttribute('opacity', f(0.34 - k * 0.06));
+            c.setAttribute('r', f(3.6 * sc * (0.25 + u * 0.75)));
+            c.setAttribute('opacity', f(0.5 * u * u));
           });
         });
       });
@@ -264,14 +284,24 @@
       var ay = s * 0.35, ax = 0.45 + Math.sin(s * 0.2) * 0.12;
       var cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
       nucleons.forEach(function (n) {
-        var x = n.x * cy + n.z * sy, z = -n.x * sy + n.z * cy, y = n.y * cx - z * sx;
-        z = n.y * sx + z * cx;
-        n.sx = CX + x; n.sy = CY + y; n.sz = z;
+        var x = n.x * cy + n.z * sy, z = -n.x * sy + n.z * cy;
+        n.sx = CX + x; n.sy = CY + n.y * cx - z * sx; n.sz = n.y * sx + z * cx;
       });
       nucleons.slice().sort(function (p, q) { return p.sz - q.sz; }).forEach(function (n) {
-        n.c.setAttribute('cx', f(n.sx)); n.c.setAttribute('cy', f(n.sy)); n.c.setAttribute('r', f(8.6 * (1 + n.sz / 64)));
+        n.c.setAttribute('cx', f(n.sx)); n.c.setAttribute('cy', f(n.sy)); n.c.setAttribute('r', f(8.4 * (1 + n.sz / 70)));
         core.appendChild(n.c);
       });
+      // Motes drift with the slow turn; the halo breathes; the shells' dots creep round in opposite directions.
+      var mc = Math.cos(spin * 0.6), ms = Math.sin(spin * 0.6);
+      motes.forEach(function (mo) {
+        var x = mo.x * mc + mo.z * ms, z = -mo.x * ms + mo.z * mc, d = (z / 160 + 1) / 2;
+        mo.c.setAttribute('cx', f(CX + x)); mo.c.setAttribute('cy', f(CY + mo.y)); mo.c.setAttribute('r', f(0.6 + d * 1.3));
+        mo.c.setAttribute('opacity', f(0.12 + d * 0.35));
+        place(mo, z, mo.c);
+      });
+      halo.setAttribute('r', f(70 + Math.sin(s * 0.9) * 5));
+      shells[0].setAttribute('transform', 'rotate(' + f(s * 3) + ' ' + CX + ' ' + CY + ')');
+      shells[1].setAttribute('transform', 'rotate(' + f(-s * 2) + ' ' + CX + ' ' + CY + ')');
     }
 
     var start = performance.now() - 4000, raf = 0, visible = true, pausedAt = 0;
