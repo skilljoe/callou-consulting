@@ -2,7 +2,8 @@
    Design ("Paper"): soft on the eyes. Warm paper, never pure white; warm ink, never pure black.
    Former dark blocks are soft cream panels. Buttons are ink. Honey is the one accent, used sparingly.
    Motion is short and settles: hovers change colour in about .2s, things arrive with a 12px rise
-   over .75s, and nothing loops, spins, drifts or moves the page on its own. With
+   over .75s, and nothing loops, drifts or moves the page on its own, except the hero atom, which turns
+   slowly while it is on screen (at half speed with reduced motion). With
    prefers-reduced-motion, movement stops and only fades remain. */
 
 /* Fonts are self-hosted (SIL Open Font License, see fonts/OFL.txt): no third-party request blocks the first paint. */
@@ -157,19 +158,19 @@ body.menu-open{overflow:hidden}
 .swap>span.out{transform:translateY(-.16em)}
 
 .hero-aside{position:relative;display:grid;gap:28px;justify-items:end}
-.rings{width:min(100%,400px);overflow:visible}
-.ring{stroke:var(--gold);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:0;opacity:.7}
-.ring.r2{stroke:var(--ink);opacity:.28}
-.ring.r3{opacity:.3;stroke-width:1}
-.ring-dot{fill:var(--gold)}
-@media (prefers-reduced-motion:no-preference){
-  .ring{stroke-dashoffset:1;animation:draw 2.4s var(--ease-io) forwards}
-  .ring.r2{animation-delay:.25s}.ring.r3{animation-delay:.5s}
-  .ring-dot{opacity:0;animation:fadeIn .6s 2s forwards}
-}
-@keyframes draw{to{stroke-dashoffset:0}}
+.rings{width:min(100%,420px);overflow:visible}
+/* The atom: still orbits until site.js takes over and draws the live one (back half, nucleus, front half). */
+.ring{stroke:var(--gold);stroke-width:1.1;opacity:.5}
+.atom-core{fill:var(--gold);opacity:.8}
+.atom .orb{fill:none;stroke-linecap:butt}
+.atom .shell{stroke:var(--ink);opacity:.13;stroke-dasharray:.6 7;stroke-linecap:round;stroke-width:1.2}
+.atom .shell-2{opacity:.07;stroke-dasharray:.4 11}
+.atom .mote{fill:#6f7d96}
+.atom .e-shine{fill:#fffdf8;opacity:.85}
+.atom.is-live{opacity:0;transition:opacity 1.2s ease}
+.atom.is-live.on{opacity:1}
 @keyframes fadeIn{to{opacity:1}}
-@media (max-width:959px){ .hero-aside{justify-items:start} .hero-rings{position:absolute;right:-90px;top:-260px;width:340px;opacity:.4} .hero-aside:not(:has(.founder)) {position:static} }
+@media (max-width:959px){ .hero-aside{justify-items:start} .hero-rings{width:min(86%,340px);justify-self:center;margin:8px 0 -24px} }
 .page-home .hero-aside{align-self:end}
 
 .founder{display:flex;align-items:center;gap:14px;max-width:26em;text-decoration:none;color:var(--muted);font-size:14.5px;line-height:1.5;padding:12px 22px 12px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);transition:border-color .2s ease}

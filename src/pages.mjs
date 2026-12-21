@@ -41,12 +41,13 @@ function hero(L, { title, lede, actions = '', aside = '', cls = '' }) {
 const PRIVACY_UPDATED = '2026-12-17';
 const lines = (arr) => arr.map((t, i) => `<span class="line"><span style="--i:${i}">${t}</span></span>`).join(' ');
 
+// The atom in the page heroes. The markup is a still drawing (three orbits around a nucleus), so it
+// shows without the script; site.js swaps it for the live one, with depth and travelling electrons.
 function rings(cls = '') {
-  return `<svg class="rings ${cls}" viewBox="0 0 400 300" fill="none" aria-hidden="true">
-  <ellipse class="ring r1" cx="170" cy="150" rx="120" ry="92" pathLength="1"/>
-  <ellipse class="ring r2" cx="232" cy="150" rx="120" ry="92" pathLength="1"/>
-  <ellipse class="ring r3" cx="200" cy="138" rx="96" ry="128" transform="rotate(-24 200 138)" pathLength="1"/>
-  <circle class="ring-dot" cx="201" cy="70" r="3.5"/><circle class="ring-dot" cx="201" cy="230" r="3.5"/>
+  const orbit = (deg) => `<ellipse class="ring" cx="200" cy="160" rx="132" ry="44" transform="rotate(${deg} 200 160)"/>`;
+  return `<svg class="rings atom ${cls}" viewBox="0 0 400 320" fill="none" aria-hidden="true" data-atom>
+  ${[0, 60, 120].map(orbit).join('')}
+  <circle class="atom-core" cx="200" cy="160" r="16"/>
 </svg>`;
 }
 
