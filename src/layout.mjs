@@ -140,7 +140,8 @@ function schema(page) {
     inLanguage: 'en-CA',
     isPartOf: { '@id': ID.website() },
     about: { '@id': page.about || ID.business() },
-    dateModified: SITE.updated,
+    // Google wants a full date and time here (Search Console flagged the date-only form on the profile page).
+    dateModified: `${SITE.updated}T00:00:00-05:00`,
   };
   const bc = breadcrumbNode(page);
   if (bc) webpage.breadcrumb = { '@id': bc['@id'] };

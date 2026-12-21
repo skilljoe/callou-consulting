@@ -845,7 +845,9 @@ ${hero(L, {
     description: 'Joel Callou has spoken twice for Jays Care Foundation, the Blue Jays\u2019 charity, keynoted for York Region District School Board and led sessions for NACCA.',
     crumbs: [['Home', ''], ['Speaking', path]],
     about: abs('#joel'),
-    schema: TALKS.map(event),
+    // Google treats an Event without a location as broken, so only talks with a known venue get Event data.
+    // Add a venue to a talk in src/data.mjs to bring it back.
+    schema: TALKS.filter((t) => t.place).map(event),
     next: ['Insights', 'insights/', 'Notes from the work'],
   };
 }

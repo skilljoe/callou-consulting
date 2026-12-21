@@ -14,7 +14,7 @@ export const SITE = {
   // Callou Consulting's own profiles elsewhere. They go into the business's structured data (sameAs), which
   // tells AI engines these pages are the same firm. Add each one once it is live: the LinkedIn company page,
   // Google Business Profile, Clutch, hellodarwin, GoodFirms. Only real, public profile addresses.
-  profiles: ['https://www.linkedin.com/in/callou876/'],
+  profiles: ['https://www.linkedin.com/in/callou876/', 'https://clutch.co/profile/callou-consulting'],
   city: 'Toronto',
   // The contact form posts here. FormSubmit forwards each message to the email above.
   // The first message triggers a one-time activation email from FormSubmit; click its link once.
