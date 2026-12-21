@@ -138,6 +138,30 @@ function talksList(L, { compact = false } = {}) {
 </ol>`;
 }
 
+// The work wall on the home page: every build and venture at once, each with its own screenshot.
+// Order and size are set here. Phones show the phone screenshots, except for the first tile.
+const WALL = [
+  ['demand-trades', 'Licensed trades for GTA data centres'],
+  ['openpinna', 'AI guidance for public safety'],
+  ['cara-burke', 'Website and booking for an entertainment consultant'],
+  ['quickpos', 'Point of sale for a retailer in Jamaica'],
+  ['rebuildmeconnect', 'Case management for a youth nonprofit'],
+  ['spanvo', 'Back office for trades shops'],
+  ['clearance-club', 'Members-only overstock store'],
+];
+function workWall(L) {
+  return `<ul class="wall">
+      ${WALL.map(([slug, line], i) => {
+    const w = ALL_WORK.find((x) => x.slug === slug), src = (k, n) => L(`assets/work/${slug}-${k}-${n}.webp`);
+    return `<li class="rv" style="--d:${i % 3}"><a href="${L(`work/${slug}/`)}">
+        <span class="wall-shot"><picture>${i ? `<source media="(max-width: 699px)" srcset="${src('phone', 300)} 300w, ${src('phone', 600)} 600w" sizes="46vw" width="600" height="1022" />` : ''}<img src="${src('card', 640)}" srcset="${src('card', 640)} 640w, ${src('card', 1280)} 1280w" sizes="(min-width: 1000px) ${[0, 1, 5, 6].includes(i) ? '620px' : '410px'}, (min-width: 700px) 46vw, 92vw" width="1280" height="853" alt="Screenshot of ${esc(w.shot)}" loading="lazy" decoding="async" /></picture></span>
+        <span class="wall-name">${esc(w.name)}</span>
+        <span class="wall-line">${esc(line)}</span>
+      </a></li>`;
+  }).join('\n      ')}
+    </ul>`;
+}
+
 // ---------- Home ----------
 export function home() {
   const path = '';
@@ -149,16 +173,14 @@ export function home() {
     ['website', 'Our website does not bring work in', 'websites', 'A website that earns its keep', 'A good site has one clear job on every page and loads fast on a phone. We build that, then add the installable app, so your business sits on your customer’s home screen with no App Store in between.', 'cara-burke', 'The Cara Burke site is live at her own domain with booking forms and a working contact path.'],
   ];
 
-  // The showreel: real screenshots of live builds, cycling in one browser frame.
-  // The question box in the hero: four common answers, each one routed to the free check that fits.
-  // The third item is the example that writes itself into the empty box.
+  // The question box in the hero: four common answers, shown one at a time inside the box, each one
+  // linked to the free check that fits.
   const ASK = [
-    ['Everything runs through one person', 'operations-check', 'Operations are messy and everything runs through one person.'],
-    ['Our spreadsheet is breaking', 'spreadsheet-or-system', 'Our spreadsheet has turned into the whole business.'],
-    ['We repeat the same tasks every week', 'hours-back', 'We lose hours every week to the same manual work.'],
-    ['Our website brings in nothing', 'website-check', 'Our website looks fine but brings in no work.'],
+    ['It all runs through one person', 'operations-check'],
+    ['Our spreadsheet is breaking', 'spreadsheet-or-system'],
+    ['Same tasks, every single week', 'hours-back'],
+    ['Our website brings in nothing', 'website-check'],
   ];
-  const reel = ALL_WORK.filter((w) => w.shot);
   // Proof strip: real clients, stages and programs. Each logo is the organization's own file, downloaded
   // from its own site (Dec 2026), never redrawn: YRDSB www2.yrdsb.ca, Osgoode www.osgoode.yorku.ca,
   // Obsidi obsidi.com, SkillHat skillhat.ca, Jays Care from its page on mlb.com (jayscare.com redirects there).
@@ -190,39 +212,38 @@ export function home() {
       ? `<li class="mq-logo mq-mark mq-serif">${img}<span>${esc(n.name)}</span></li>`
       : `<li class="mq-logo" title="${esc(n.alt)}">${img}</li>`;
   };
-  const stats = [
-    ['4', '', 'Client and product builds shipped in 2026'],
-    ['700', '', 'Youth staff in the room at one Jays Care summit'],
-    ['90', '+', 'Discovery interviews behind OpenPinna'],
-    [String(TALKS.length), '', 'Talks for Jays Care, YRDSB and NACCA'],
-  ];
+  // The room: one dot per person. 700 youth staff at the Jays Care summit (August 2024) and about 550 at
+  // the YRDSB AEBS awards (May 2025), 50 dots to a row.
+  const crowd = (n, cls) => `<svg class="crowd ${cls}" viewBox="0 0 400 ${n / 50 * 8}" aria-hidden="true"><path d="${Array.from({ length: n / 50 }, (_, r) => `M4 ${r * 8 + 4}h396`).join('')}"/></svg>`;
 
   const body = `
 <section class="hero hero-home">
   <div class="wrap hh">
-    <h1 class="hero-h"><span class="line">Your partner for</span> <span class="line"><em><span class="swap" data-swap>${['the plan.', 'the systems.', 'the software.', 'what comes next.'].map((t, i, a) => `<span${i === a.length - 1 ? ' class="on"' : ' aria-hidden="true"'}>${t}</span>`).join('')}</span></em></span></h1>
-    <p class="hero-lede">Ready for more customers, a bigger team or a second location? We sort out how the business runs, then build the software and AI tools that get it there.</p>
-    <form class="ask" action="${L('contact/')}" method="get" data-ask data-examples="${esc(ASK.map((a) => a[2]).join('|'))}">
-      <label for="ask-t">What is slowing your business down?</label>
-      <div class="ask-row"><textarea id="ask-t" name="message" rows="1" maxlength="5000" placeholder="${esc(ASK[0][2])}"></textarea><button class="ask-go" type="submit" aria-label="Send this to us on the contact page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-    </form>
-    <ul class="ask-chips" aria-label="Or start from a common answer">${ASK.map(([label, slug]) => `<li><a href="${L(`tools/${slug}/`)}">${esc(label)}</a></li>`).join('')}</ul>
-    <p class="ask-foot">Rather talk it through? ${book('Book a call', '')}</p>
+    <div class="hh-art" aria-hidden="true"><canvas data-threads></canvas></div>
+    <div class="hh-main">
+      <h1 class="hero-h"><span class="line">Your partner for</span> <span class="line"><em><span class="swap" data-swap="4800">${['the plan.', 'the systems.', 'the software.', 'what comes next.'].map((t, i, a) => `<span${i === a.length - 1 ? ' class="on"' : ' aria-hidden="true"'}>${t}</span>`).join('')}</span></em></span></h1>
+      <p class="hero-lede">Ready for more customers, a bigger team or a second location? We sort out how the business runs, then build the software and AI tools that get it there.</p>
+      <form class="ask" action="${L('contact/')}" method="get" data-ask>
+        <label for="ask-t">What is slowing your business down?</label>
+        <textarea id="ask-t" name="message" rows="1" maxlength="5000" placeholder="Tell us in your own words"></textarea>
+        <div class="ask-row">
+          <div class="ans-box" data-answers role="group" aria-label="Or start from a common answer">
+            <div class="ans-stack">${ASK.map(([label, slug], i) => `<a class="ans${i ? '' : ' on'}" href="${L(`tools/${slug}/`)}">${esc(label)}<span class="sr-only">: take the free check</span>${ARROW}</a>`).join('')}</div>
+            <button class="ans-next" type="button" aria-label="Show another answer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.2M20 5v6h-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <button class="ask-go" type="submit" aria-label="Send this to us on the contact page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </form>
+      <p class="ask-foot">Rather talk it through? ${book('Book a call', '')}</p>
+    </div>
   </div>
 </section>
 
-<section class="reel" aria-label="Recent builds">
+<section class="wall-sec" id="work">
   <div class="wrap">
-    <div class="reel-frame" data-reel>
-      <div class="reel-bar" aria-hidden="true"><span></span><span></span><span></span><p class="reel-url">${reel.map((w, i) => `<span${i ? '' : ' class="on"'}>${esc(w.urlLabel.includes('.') ? w.urlLabel : `${w.name} · live demo`)}</span>`).join('')}</p></div>
-      <div class="reel-screens">
-        ${reel.map((w, i) => `<a class="reel-slide${i ? '' : ' on'}" href="${L(`work/${w.slug}/`)}"${i ? ' tabindex="-1" aria-hidden="true"' : ''}>
-          <img src="${L(`assets/work/${w.slug}-desktop-1440.webp`)}" srcset="${L(`assets/work/${w.slug}-desktop-800.webp`)} 800w, ${L(`assets/work/${w.slug}-desktop-1440.webp`)} 1440w" sizes="(min-width: 1360px) 1280px, 92vw" width="1440" height="900" alt="Screenshot of ${esc(w.shot)}" loading="${i ? 'lazy' : 'eager'}" decoding="async" />
-          <span class="reel-cap"><span class="reel-cap-k">${esc(w.kind)}</span><strong>${esc(w.name)}</strong></span>
-        </a>`).join('\n        ')}
-      </div>
-      <div class="reel-dots" role="group" aria-label="Choose a build">${reel.map((w, i) => `<button type="button" aria-label="${esc(w.name)}"${i ? '' : ' aria-current="true"'}><span></span></button>`).join('')}</div>
-    </div>
+    ${sectionHead('Work you <em>can open.</em>', 'Client builds, our own products and Joel’s ventures. Pick any one to look closer.')}
+    ${workWall(L)}
+    <p class="more-link rv"><a href="${L('work/')}">The story behind each one ${ARROW}</a></p>
   </div>
 </section>
 
@@ -231,11 +252,30 @@ export function home() {
   <ul class="proof-row wrap">${names.map(proofItem).join('')}</ul>
 </section>
 
-<section class="sec stats-sec" aria-label="In numbers">
-  <div class="wrap">
-    <dl class="stats">
-      ${stats.map(([n, suf, label], i) => `<div class="stat rv" style="--d:${i}"><dt>${esc(label)}</dt><dd><span data-count="${n}">${n}</span>${suf}</dd></div>`).join('\n      ')}
-    </dl>
+<section class="sec facts-sec" aria-label="Proof">
+  <div class="wrap facts-grid">
+    <div class="fact fact-room rv">
+      <div class="fact-copy">
+        <p class="fact-n"><span data-count="1250">1,250</span></p>
+        <h2 class="fact-h">people in the room, across two talks</h2>
+        <p>Joel spoke to 700 youth staff at a Jays Care Foundation summit, then gave the keynote to about 550 students, parents and educators at a York Region District School Board awards night.</p>
+        <p><a class="text-link" href="${L('speaking/')}">See the talks ${ARROW}</a></p>
+      </div>
+      <div class="fact-crowd">
+        ${crowd(700, 'is-a')}<p>Jays Care staff summit</p>
+        ${crowd(550, 'is-b')}<p>YRDSB keynote</p>
+      </div>
+    </div>
+    <a class="fact rv" href="${L('work/openpinna/')}">
+      <span class="fact-n"><span data-count="90">90</span>+</span>
+      <span class="fact-h">interviews and surveys before the build</span>
+      <span class="fact-p">OpenPinna began by listening to officers and departments. We start every job the same way, with the people who do the work.</span>
+    </a>
+    <a class="fact rv" style="--d:1" href="${L('work/quickpos/')}">
+      <span class="fact-n fact-w">Toronto to Jamaica</span>
+      <span class="fact-h">one system for every store</span>
+      <span class="fact-p">QuickPOS gives a growing Jamaican retailer the same sales, stock and staff rules in each location, plus a storefront for customers.</span>
+    </a>
   </div>
 </section>
 
@@ -263,32 +303,7 @@ export function home() {
 <section class="sec" id="services">
   <div class="wrap">
     ${sectionHead('Four ways we help, <em>in the order they usually happen.</em>', 'Consulting first. The technology is how the fix gets delivered, never the other way around.')}
-    ${serviceCards(L)}
-  </div>
-</section>
-
-<section class="sec sec-panel work-sec" id="work">
-  <div class="wrap">
-    ${sectionHead('Work you <em>can check.</em>', 'Real builds for real teams. Click through and see for yourself. No invented numbers, no borrowed results.')}
-    <ol class="work-cards">
-      ${WORK.map((w, i) => `<li class="rv" style="--d:${i % 2}">
-        <a class="work-card-h" href="${L(`work/${w.slug}/`)}">
-          <span class="stk-body">
-            <span class="stk-meta"><span>${esc(w.client)}</span><span>${esc(w.where)}</span></span>
-            <span class="stk-title">${brandTitle(L, w)}</span>
-            <span class="stk-sum">${esc(w.summary)}</span>
-            <span class="stk-tags">${w.services.map((x) => `<span>${esc(svc(x).short)}</span>`).join('')}</span>
-            <span class="stk-more">Read the case study <span class="sc-arrow" aria-hidden="true">${ARROW}</span></span>
-          </span>
-          <span class="stk-cover${w.shot ? ' has-shot' : ''}">${cover(w, { L, label: false, sizes: '(min-width: 960px) 46vw, 92vw' })}</span>
-        </a>
-      </li>`).join('\n      ')}
-    </ol>
-    <div class="ventures panel rv">
-      <p class="ideas-h">Also building</p>
-      <ul>${VENTURES.map((v) => `<li><a href="${L(`work/${v.slug}/`)}"><span>${esc(v.kind)} · ${esc(v.when)}</span><strong>${brandTitle(L, v)}</strong> ${esc(v.summary)}</a></li>`).join('')}</ul>
-    </div>
-    <p class="more-link rv"><a href="${L('work/')}">All work, and how each one connects ${ARROW}</a></p>
+    <div class="rail">${serviceCards(L)}</div>
   </div>
 </section>
 
@@ -306,7 +321,7 @@ export function home() {
 <section class="sec" id="tools">
   <div class="wrap">
     ${sectionHead('Not ready to talk? <em>Check where you stand.</em>', 'Quick self-checks built from the questions we ask in a first conversation. A result on the page in a few minutes, free, no sign-up.')}
-    ${toolCards(L)}
+    <div class="rail">${toolCards(L)}</div>
   </div>
 </section>
 
@@ -332,7 +347,7 @@ export function home() {
 </section>
 `;
   return {
-    path, body, bodyClass: 'page-home',
+    path, body, home: true, bodyClass: 'page-home',
     title: 'Callou Consulting · Consulting, software and AI in Toronto',
     ogTitle: 'Callou Consulting · Your partner for what comes next',
     description: 'Joel Callou helps GTA small businesses and nonprofits fix how the work runs, then builds what it needs: custom software, AI and data, and websites.',

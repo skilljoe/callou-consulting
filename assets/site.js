@@ -88,7 +88,8 @@
         cur.classList.remove('on'); cur.classList.add('out');
         setTimeout(function () { cur.classList.remove('out'); }, 900);
         opts[i].classList.add('on');
-      }, 3400);
+        document.dispatchEvent(new CustomEvent('headline', { detail: i })); // home.js reshapes the threads to match
+      }, +sw.dataset.swap || 3400);
     });
 
     // Numbers count up the first time they scroll into view. The real number is in the markup.
@@ -101,7 +102,7 @@
           var step = function (t) {
             if (t0 === null) t0 = t;
             var k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 4);
-            el.textContent = Math.round(end * ease);
+            el.textContent = Math.round(end * ease).toLocaleString('en-CA');
             if (k < 1) requestAnimationFrame(step);
           };
           requestAnimationFrame(step);
@@ -114,57 +115,14 @@
 
   }
 
-  // The home question box. An example answer writes itself into the empty box, slowly, one at a
-  // time, the way a person would type. Sending goes to the contact page with the words carried over.
-  // With reduced motion the first example simply sits there.
+  // The home question box. Sending goes to the contact page with the words carried over.
   $$('[data-ask]').forEach(function (form) {
-    var t = form.querySelector('textarea'), examples = (form.dataset.examples || '').split('|').filter(Boolean);
+    var t = form.querySelector('textarea');
     var empty = function () { form.classList.toggle('is-empty', !t.value.trim()); };
-    t.addEventListener('input', function () { empty(); t.style.height = 'auto'; t.style.height = Math.max(56, t.scrollHeight) + 'px'; });
+    t.addEventListener('input', function () { empty(); t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; });
     t.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.submit(); } });
     form.addEventListener('submit', function (e) { if (!t.value.trim()) { e.preventDefault(); t.focus(); } });
     empty();
-    if (!examples.length) return;
-    if (reduce) { t.placeholder = examples[0]; return; }
-    var i = 0, busy = function () { return document.activeElement === t || t.value || document.hidden; };
-    (function next() {
-      var text = examples[i % examples.length], n = 0;
-      (function type() {
-        if (busy()) { t.placeholder = text; return setTimeout(next, 4000); }
-        t.placeholder = text.slice(0, ++n);
-        if (n < text.length) setTimeout(type, 38); else { i++; setTimeout(next, 2800); }
-      })();
-    })();
-  });
-
-  // Showreel: one live build at a time, cycling on its own while it is on screen.
-  $$('[data-reel]').forEach(function (frame) {
-    var slides = $$('.reel-slide', frame), urls = $$('.reel-url > span', frame), dots = $$('.reel-dots button', frame);
-    var i = 0, timer = null, DUR = 5000, visible = false;
-    frame.style.setProperty('--dur', DUR + 'ms');
-    function go(n) {
-      i = (n + slides.length) % slides.length;
-      slides.forEach(function (s, k) {
-        var on = k === i;
-        s.classList.toggle('on', on);
-        if (on) { s.removeAttribute('aria-hidden'); s.removeAttribute('tabindex'); } else { s.setAttribute('aria-hidden', 'true'); s.tabIndex = -1; }
-        var img = s.querySelector('img'); if (on && img.loading === 'lazy') img.loading = 'eager';
-      });
-      urls.forEach(function (u, k) { u.classList.toggle('on', k === i); });
-      dots.forEach(function (d, k) {
-        if (k === i) { d.setAttribute('aria-current', 'true'); var sp = d.firstChild; sp.style.animation = 'none'; void sp.offsetWidth; sp.style.animation = ''; }
-        else d.removeAttribute('aria-current');
-      });
-    }
-    function play() { stop(); if (!visible) return; frame.classList.add('playing'); timer = setInterval(function () { if (!document.hidden) go(i + 1); }, DUR); }
-    function stop() { clearInterval(timer); timer = null; frame.classList.remove('playing'); }
-    dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); play(); }); });
-    frame.addEventListener('focusin', stop);
-    frame.addEventListener('focusout', function (e) { if (!frame.contains(e.relatedTarget)) play(); });
-    // With reduced motion the slides still change, as a slow crossfade with no zoom.
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) play(); else stop(); }, { threshold: 0.3 }).observe(frame);
-    } else { visible = true; play(); }
   });
 
   // The hero atom. Three orbits sit 60 degrees apart around a nucleus of nineteen spheres (clay and slate,
