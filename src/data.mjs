@@ -16,10 +16,12 @@ export const SITE = {
   // Google Business Profile, Clutch, hellodarwin, GoodFirms. Only real, public profile addresses.
   profiles: ['https://www.linkedin.com/in/callou876/', 'https://clutch.co/profile/callou-consulting'],
   city: 'Toronto',
-  // The contact form and the tools post here. The code after /ajax/ is FormSubmit's private alias for the email
-  // above, so the forms don't carry the address. FormSubmit forwards each message to that email.
-  // The first message triggers a one-time activation email from FormSubmit; click its link once.
-  formEndpoint: 'https://formsubmit.co/ajax/5ece9387005f96de6fe8e24c724f4711',
+  // The contact form and the tools send through Web3Forms, which emails each message to the address the
+  // access key was made for. The key is public by design (it can only send to that inbox) and one key covers
+  // every page, with no activation step. Get one at web3forms.com by entering the inbox address, then paste it here.
+  // While the key is empty, the forms keep using the older FormSubmit alias below, so nothing breaks meanwhile.
+  web3formsKey: '',
+  formSubmitAlias: 'https://formsubmit.co/ajax/5ece9387005f96de6fe8e24c724f4711',
   // Count on Callou, Joel's newsletter.
   newsletter: { name: 'Count on Callou', substack: 'https://countoncallou.substack.com/', linkedin: 'https://www.linkedin.com/newsletters/7526708787055951872/' },
   oneLiner: 'Callou Consulting is a Toronto consultancy, run by founder Joel Callou, that helps small businesses and nonprofits in the Greater Toronto Area fix how their operations run, then builds what they need: custom software and web apps, AI and data tools, and websites.',
@@ -28,6 +30,11 @@ export const SITE = {
   // by design: build.mjs writes it to /<key>.txt, and `node indexnow.mjs` submits every sitemap URL after a deploy.
   indexNowKey: 'e8d50998c321528b0f8fe7e9c7e658b4',
 };
+
+// The form service in use, worked out from the settings above.
+export const FORM = SITE.web3formsKey
+  ? { endpoint: 'https://api.web3forms.com/submit', key: SITE.web3formsKey, name: 'Web3Forms', host: 'web3forms.com', honey: 'botcheck' }
+  : { endpoint: SITE.formSubmitAlias, key: '', name: 'FormSubmit', host: 'formsubmit.co', honey: '_honey' };
 
 export const SERVICES = [
   {
