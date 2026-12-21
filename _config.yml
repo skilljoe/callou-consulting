@@ -1,0 +1,12 @@
+# GitHub Pages runs Jekyll over this repository before publishing it. Nothing here is a Jekyll
+# template; this file only keeps the build tooling and source files off the public site.
+# The pages themselves are plain HTML written by `node build.mjs`.
+exclude:
+  - build.mjs
+  - indexnow.mjs
+  - src/
+  - README.md
+  - _config.yml
+  - package.json
+  - package-lock.json
+  - node_modules/
