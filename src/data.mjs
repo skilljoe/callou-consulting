@@ -20,7 +20,7 @@ export const SITE = {
   // access key was made for. The key is public by design (it can only send to that inbox) and one key covers
   // every page, with no activation step. Get one at web3forms.com by entering the inbox address, then paste it here.
   // While the key is empty, the forms keep using the older FormSubmit alias below, so nothing breaks meanwhile.
-  web3formsKey: '',
+  web3formsKey: 'd1898680-37b2-489a-a6d4-4c547fe8ac1c',
   formSubmitAlias: 'https://formsubmit.co/ajax/5ece9387005f96de6fe8e24c724f4711',
   // Count on Callou, Joel's newsletter.
   newsletter: { name: 'Count on Callou', substack: 'https://countoncallou.substack.com/', linkedin: 'https://www.linkedin.com/newsletters/7526708787055951872/' },
