@@ -170,16 +170,16 @@ export function home() {
   // h is the display height in px, set per logo so the marks read at a similar weight.
   const names = [
     { name: 'Re-Build Me Inc.', alt: 'RebuildMeConnect, for Re-Build Me Inc.', logo: 'orgs/rebuildmeconnect.webp', w: 718, h: 62, dh: 26 },
-    { name: 'Grenade Grade Herb House', alt: 'Grenade Grade Herb House', logo: 'orgs/grenade-grade.webp', w: 520, h: 175, dh: 50 },
-    { name: 'Jays Care Foundation', alt: 'Jays Care Foundation', logo: 'orgs/jays-care.jpg', w: 207, h: 83, dh: 62, cls: 'is-flat' },
+    { name: 'Grenade Grade Herb House', alt: 'Grenade Grade Herb House', logo: 'orgs/grenade-grade.webp', w: 267, h: 90, dh: 50 },
+    { name: 'Jays Care Foundation', alt: 'Jays Care Foundation', logo: 'orgs/jays-care.webp', w: 207, h: 83, dh: 62, cls: 'is-flat' },
     { name: 'YRDSB', alt: 'York Region District School Board', logo: 'orgs/yrdsb.svg', w: 170, h: 88, dh: 54 },
     { name: 'NACCA', alt: 'Newmarket African Caribbean Canadian Association' },
-    { name: 'League of Innovators', alt: 'League of Innovators', logo: 'orgs/league-of-innovators.webp', w: 690, h: 129, dh: 38 },
+    { name: 'League of Innovators', alt: 'League of Innovators', logo: 'orgs/league-of-innovators.webp', w: 369, h: 69, dh: 38 },
     { name: 'Osgoode IP Innovation Clinic', alt: 'Osgoode Hall Law School, IP Innovation Clinic', logo: 'orgs/osgoode.svg', w: 126, h: 34, dh: 40 },
-    { name: 'Obsidi by BPTN', alt: 'Obsidi by BPTN', logo: 'orgs/obsidi.png', w: 800, h: 153, dh: 30, cls: 'is-white' },
+    { name: 'Obsidi by BPTN', alt: 'Obsidi by BPTN', logo: 'orgs/obsidi.webp', w: 282, h: 54, dh: 30, cls: 'is-white' },
     { name: 'Skillhat', alt: 'SkillHat', logo: 'orgs/skillhat.png', w: 184, h: 33, dh: 30 },
-    { name: 'Touch of Class Soccer', alt: 'Touch of Class Soccer', logo: 'orgs/touch-of-class.webp', w: 335, h: 400, dh: 76, cls: 'is-flat' },
-    { name: 'Showtime Services', alt: 'Showtime Services', logo: 'orgs/showtime-services.webp', w: 377, h: 95, dh: 40, cls: 'is-flat' },
+    { name: 'Touch of Class Soccer', alt: 'Touch of Class Soccer', logo: 'orgs/touch-of-class.webp', w: 115, h: 137, dh: 76, cls: 'is-flat' },
+    { name: 'Showtime Services', alt: 'Showtime Services', logo: 'orgs/showtime-services.webp', w: 286, h: 72, dh: 40, cls: 'is-flat' },
     { name: 'Cara Burke', logo: 'cara-burke.svg', w: 128, h: 128, dh: 40, mark: true },
   ];
   const proofItem = (n, i) => {
@@ -347,7 +347,7 @@ export function servicesPage() {
   const body = `
 ${hero(L, {
     title: lines(['Consulting first.', '<em>Then the build.</em>']),
-    lede: 'Most businesses do not need more software. They need someone to figure out what is actually broken, fix it, and then build exactly what keeps it fixed. That is the whole job, and we do all of it.',
+    lede: 'Most businesses do not need more software. They need someone to figure out what is actually broken, work through it properly, and then build what keeps it working. That is the whole job, and we do all of it.',
     actions: book('Book a call', 'btn btn-primary btn-lg'),
     aside: rings('hero-rings'),
   })}
@@ -1165,7 +1165,7 @@ export function toolBlock(L, t, { id = 'tool' } = {}) {
     <p class="sr-only tool-live" aria-live="polite"></p>
     <form class="tool-cap" hidden novalidate>
       <p class="cap-h">Want a second opinion?</p>
-      <p class="cap-p">Send your result to Joel. He reads every one himself and replies with what he would fix first. Nothing is added to a mailing list.</p>
+      <p class="cap-p">Send your result to Joel. He reads every one himself and replies with where he would start. Nothing is added to a mailing list.</p>
       <div class="cap-fields">
         <label for="${p}name">Your name</label>
         <input type="text" id="${p}name" name="name" autocomplete="name" placeholder="Full name" required maxlength="120" aria-describedby="${p}name-err" />

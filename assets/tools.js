@@ -187,7 +187,10 @@
       submit.disabled = true; submit.textContent = 'Sending…';
       say('', 'Sending your result…');
       var ctl = window.AbortController ? new AbortController() : null;
-      var timer2 = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+      // The form service can take up to a minute to answer, so wait for it and tell the visitor why.
+      var timedOut = false;
+      var wait2 = setTimeout(function () { status.innerHTML = 'Still sending. This can take up to a minute, so please keep this page open.'; }, 8000);
+      var timer2 = setTimeout(function () { timedOut = true; if (ctl) ctl.abort(); }, 90000);
       fetch(S.formEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -203,12 +206,14 @@
       }).then(function (res) {
         if (!res.ok || String(res.d.success) !== 'true') throw new Error(res.d.message || 'Request failed');
         cap.classList.add('sent');
-        say('ok', '<strong>Thanks, ' + esc(name.split(' ')[0]) + '. Your result is with Joel.</strong>He will reply to ' + esc(email) + ' with what he would fix first. If you would rather talk it through, <a href="' + esc(S.bookingUrl || '#') + '" target="_blank" rel="noopener">book a call</a>.');
+        say('ok', '<strong>Thanks, ' + esc(name.split(' ')[0]) + '. Your result is with Joel.</strong>He will reply to ' + esc(email) + ' with where he would start. If you would rather talk it through, <a href="' + esc(S.bookingUrl || '#') + '" target="_blank" rel="noopener">book a call</a>.');
       }).catch(function () {
         var mail = 'mailto:' + (S.email || '') + '?subject=' + encodeURIComponent('Free tool result: ' + data.name + ' from ' + name) + '&body=' + encodeURIComponent(summary + '\n\n' + name + '\n' + email + (org ? '\n' + org : ''));
-        say('err', '<strong>That did not go through.</strong>Nothing was lost: your result is still on the page. Try again, <a href="' + mail + '">send it by email instead</a>, or <a href="' + esc(S.bookingUrl || '#') + '" target="_blank" rel="noopener">book a call</a>.');
+        say('err', timedOut
+          ? '<strong>This is taking longer than it should.</strong>Your result may still arrive, and it is still on the page. To be sure it reaches Joel, <a href="' + mail + '">send it by email instead</a>, or <a href="' + esc(S.bookingUrl || '#') + '" target="_blank" rel="noopener">book a call</a>.'
+          : '<strong>That did not go through.</strong>Nothing was lost: your result is still on the page. Try again, <a href="' + mail + '">send it by email instead</a>, or <a href="' + esc(S.bookingUrl || '#') + '" target="_blank" rel="noopener">book a call</a>.');
       }).then(function () {
-        clearTimeout(timer2);
+        clearTimeout(timer2); clearTimeout(wait2);
         submit.disabled = false; submit.textContent = 'Send my result to Joel';
       });
     });

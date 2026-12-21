@@ -15,9 +15,9 @@ export const TOOLS = [
     time: 'About 3 minutes',
     count: '10 questions',
     title: 'Free operations health check',
-    description: 'Ten quick questions about how work moves through your business or nonprofit. Get a score and the three fixes we would start with. Free, no sign-up.',
+    description: 'Ten quick questions about how work moves through your business or nonprofit. Get a score and the three places we would look first. Free, no sign-up.',
     hook: ['How well does your business', 'run without you?'],
-    blurb: 'Ten quick questions about how the work really moves through your business. You get a score and the three fixes we would start with, right on the page.',
+    blurb: 'Ten quick questions about how the work really moves through your business. You get a score and the three places we would look first, right on the page.',
     questions: [
       ['If the owner or director took two weeks off, the work would keep moving.', 'Write down the decisions only you make today, and who could make each one with a clear rule. That list is the start of a business that runs without you in the room.'],
       ['The way we do our most common job is written down where the team can find it.', 'Pick the job you do most often and write its steps on one page, as it really happens. Then ask the person who does it most to correct it.'],
@@ -32,7 +32,7 @@ export const TOOLS = [
     ],
     bands: [
       [80, 'Running well', 'The basics are solid. The gains from here are in the details: tighter handoffs, and numbers you put to work every week.'],
-      [50, 'Holding together', 'The work gets done, but it leans on effort and memory more than it should. A few targeted fixes would take real pressure off the people carrying it.'],
+      [50, 'Holding together', 'The work gets done, but it leans on effort and memory more than it should. Steady work on a few targeted areas would take real pressure off the people carrying it.'],
       [0, 'Running on effort', 'The business runs because people work hard to hold it together. That is fixable, and it nearly always starts with getting the work out of people’s heads and onto paper.'],
     ],
   },
@@ -95,13 +95,13 @@ export const TOOLS = [
     time: 'About 3 minutes',
     count: '10 questions',
     title: 'Free website check for small business',
-    description: 'Ten questions to find out whether your small business website brings in enquiries, with the fixes to make first. Most are free. No sign-up.',
+    description: 'Ten questions to find out whether your small business website brings in enquiries, with where to start first. No sign-up.',
     hook: ['Is your website', 'bringing work in?'],
-    blurb: 'Ten questions about what your website does for your business. You get a score and the fixes we would make first. Most of them cost nothing but an afternoon.',
+    blurb: 'Ten questions about what your website does for your business. You get a score and the places we would start, right on the page.',
     questions: [
       ['On a phone, a stranger can tell within five seconds what you do and who it is for.', 'Rewrite the top of your home page as one plain sentence: what you do, for whom, and where. Then test it on a friend’s phone.'],
       ['Every page has one obvious next step, like book, call or ask for a quote.', 'Give every page one main button. A page that asks for nothing usually gets nothing.'],
-      ['The site loads quickly on a phone, even on mobile data.', 'Run your address through Google PageSpeed Insights, which is free. Oversized images are the usual culprit and the easiest win.'],
+      ['The site loads quickly on a phone, even on mobile data.', 'Run your address through Google PageSpeed Insights, which is free. Oversized images are the usual culprit.'],
       ['You have a complete Google Business Profile that links to the site.', 'A complete Google Business Profile is free and often brings in more local enquiries than the site itself. Add your hours, photos, services and the link.'],
       ['When someone sends the contact form, you get it, and they hear back within a day.', 'Send yourself a test message today. Broken forms are common and silent. Then set a rule for how quickly every enquiry gets a reply.'],
       ['The site shows proof: real work, reviews or results.', 'Add two or three real examples or reviews. Proof persuades better than any adjective.'],
@@ -112,8 +112,8 @@ export const TOOLS = [
     ],
     bands: [
       [80, 'Working for you', 'Your site covers the basics that bring work in. The next gains come from more proof, more speed, and a page for each service.'],
-      [50, 'Close, with gaps', 'The foundations are there, but a few gaps are likely costing you enquiries. The fixes below are in the order we would tackle them.'],
-      [0, 'Not pulling its weight', 'Right now the site works more like a business card than a way to bring work in. The good news: the first fixes are quick, and most are free.'],
+      [50, 'Close, with gaps', 'The foundations are there, but a few gaps are likely costing you enquiries. The steps below are in the order we would work on them.'],
+      [0, 'Not pulling its weight', 'Right now the site works more like a business card than a way to bring work in. The good news: the first steps are clear, and many cost nothing but time.'],
     ],
   },
 ];

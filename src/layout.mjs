@@ -8,6 +8,29 @@ import { createHash } from 'node:crypto';
 const ver = (file) => createHash('sha256').update(readFileSync(new URL(`../assets/${file}`, import.meta.url))).digest('hex').slice(0, 10);
 const VER = { css: ver('site.css'), js: ver('site.js'), tcss: ver('tools.css'), tjs: ver('tools.js') };
 
+// Content Security Policy, sent as a meta tag because GitHub Pages cannot set response headers.
+// Only our own files may run, plus the three small inline scripts below, allowed by their exact hash,
+// so any script injected into a page is refused. The form posts only to the form service.
+const INLINE = {
+  js: "document.documentElement.classList.replace('no-js','js')",
+  rules: '{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}',
+  site: `window.SITE=${JSON.stringify({ bookingUrl: SITE.bookingUrl, email: SITE.email, formEndpoint: SITE.formEndpoint })}`,
+};
+const sha = (t) => `'sha256-${createHash('sha256').update(t).digest('base64')}'`;
+const FORM_ORIGIN = new URL(SITE.formEndpoint).origin;
+const CSP = [
+  "default-src 'self'",
+  `script-src 'self' ${Object.values(INLINE).map(sha).join(' ')}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  `connect-src 'self' ${FORM_ORIGIN}`,
+  `form-action 'self' ${FORM_ORIGIN} mailto:`,
+  "base-uri 'self'",
+  "object-src 'none'",
+  'upgrade-insecure-requests',
+].join('; ');
+
 export const esc = (s = '') => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -169,6 +192,7 @@ export function render(page) {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="${CSP}" />
 <meta name="color-scheme" content="light" />
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(page.description)}" />
@@ -192,11 +216,11 @@ ${robots}
 <link rel="preload" href="${L('assets/fonts/dm-sans-latin-opsz-normal.woff2')}" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="${L('assets/fonts/dm-serif-display-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="${L('assets/site.css')}?v=${VER.css}" />${page.tools ? `\n<link rel="stylesheet" href="${L('assets/tools.css')}?v=${VER.tcss}" />` : ''}
-<script>document.documentElement.classList.replace('no-js','js')</script>
+<script>${INLINE.js}</script>
 <script type="application/ld+json">
 ${schema(page)}
 </script>
-<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
+<script type="speculationrules">${INLINE.rules}</script>
 </head>
 <body class="${page.bodyClass || ''}">
 <a class="skip" href="#main">Skip to content</a>
@@ -253,7 +277,7 @@ ${footer(L)}
   </div>
 </dialog>
 
-<script>window.SITE=${JSON.stringify({ bookingUrl: SITE.bookingUrl, email: SITE.email, formEndpoint: SITE.formEndpoint })}</script>
+<script>${INLINE.site}</script>
 <script src="${L('assets/site.js')}?v=${VER.js}" defer></script>${page.tools ? `\n<script src="${L('assets/tools.js')}?v=${VER.tjs}" defer></script>` : ''}
 </body>
 </html>

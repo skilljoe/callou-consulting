@@ -313,7 +313,10 @@
       submit.disabled = true; submit.textContent = 'Sending…';
       say('', 'Sending your message…');
       var ctl = window.AbortController ? new AbortController() : null;
-      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+      // The form service can take up to a minute to answer, so wait for it and tell the visitor why.
+      var timedOut = false;
+      var wait = setTimeout(function () { status.innerHTML = 'Still sending. This can take up to a minute, so please keep this page open.'; }, 8000);
+      var timer = setTimeout(function () { timedOut = true; if (ctl) ctl.abort(); }, 90000);
       fetch(form.dataset.endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -331,9 +334,11 @@
         say('ok', '<strong>Thanks, ' + esc(name.split(' ')[0]) + '. Your message is on its way.</strong>I read every note myself and will reply to ' + esc(email) + '. If it is urgent, <a href="' + esc(S.bookingUrl || '#') + '">book a call</a>.');
       }).catch(function () {
         var mail = 'mailto:' + (S.email || '') + '?subject=' + encodeURIComponent('New enquiry for Callou Consulting from ' + name) + '&body=' + encodeURIComponent(need + '\n\n' + name + '\n' + email);
-        say('err', '<strong>That did not go through.</strong>Nothing was lost: your message is still in the form. Try again, <a href="' + mail + '">send it by email instead</a>, or <a href="' + esc(S.bookingUrl || '#') + '">book a call</a>.');
+        say('err', timedOut
+          ? '<strong>This is taking longer than it should.</strong>Your message may still arrive, and it is still in the form. To be sure it reaches us, <a href="' + mail + '">send it by email instead</a>, or <a href="' + esc(S.bookingUrl || '#') + '">book a call</a>.'
+          : '<strong>That did not go through.</strong>Nothing was lost: your message is still in the form. Try again, <a href="' + mail + '">send it by email instead</a>, or <a href="' + esc(S.bookingUrl || '#') + '">book a call</a>.');
       }).then(function () {
-        clearTimeout(timer);
+        clearTimeout(timer); clearTimeout(wait);
         submit.disabled = false; submit.textContent = 'Send message';
       });
     });
