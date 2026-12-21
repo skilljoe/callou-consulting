@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preload" href="assets/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="assets/site.css?v=d0afbbcef9" />
+<link rel="stylesheet" href="assets/site.css?v=5a86103e07" />
 <script>document.documentElement.classList.replace('no-js','js')</script>
 <script type="application/ld+json">
 {
@@ -309,53 +309,67 @@
 
 <section class="hero hero-home">
   <div class="wrap hh">
-    <h1 class="hero-h"><span class="line">Your partner for</span> <span class="line"><em><span class="swap" data-swap><span aria-hidden="true">the plan.</span><span aria-hidden="true">the systems.</span><span aria-hidden="true">the software.</span><span class="on">what comes next.</span></span></em></span></h1>
-    <p class="hero-lede">Ready for more customers, a bigger team or a second location? We sort out how the business runs, then build the software and AI tools that get it there.</p>
-    <form class="ask" action="contact/" method="get" data-ask data-examples="Operations are messy and everything runs through one person.|Our spreadsheet has turned into the whole business.|We lose hours every week to the same manual work.|Our website looks fine but brings in no work.">
-      <label for="ask-t">What is slowing your business down?</label>
-      <div class="ask-row"><textarea id="ask-t" name="message" rows="1" maxlength="5000" placeholder="Operations are messy and everything runs through one person."></textarea><button class="ask-go" type="submit" aria-label="Send this to us on the contact page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-    </form>
-    <ul class="ask-chips" aria-label="Or start from a common answer"><li><a href="tools/operations-check/">Everything runs through one person</a></li><li><a href="tools/spreadsheet-or-system/">Our spreadsheet is breaking</a></li><li><a href="tools/hours-back/">We repeat the same tasks every week</a></li><li><a href="tools/website-check/">Our website brings in nothing</a></li></ul>
-    <p class="ask-foot">Rather talk it through? <a class="" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call<span class="sr-only"> (opens Calendly in a new tab)</span></a></p>
+    <div class="hh-art" aria-hidden="true"><canvas data-threads></canvas></div>
+    <div class="hh-main">
+      <h1 class="hero-h"><span class="line">Your partner for</span> <span class="line"><em><span class="swap" data-swap="4800"><span aria-hidden="true">the plan.</span><span aria-hidden="true">the systems.</span><span aria-hidden="true">the software.</span><span class="on">what comes next.</span></span></em></span></h1>
+      <p class="hero-lede">Ready for more customers, a bigger team or a second location? We sort out how the business runs, then build the software and AI tools that get it there.</p>
+      <form class="ask" action="contact/" method="get" data-ask>
+        <label for="ask-t">What is slowing your business down?</label>
+        <textarea id="ask-t" name="message" rows="1" maxlength="5000" placeholder="Tell us in your own words"></textarea>
+        <div class="ask-row">
+          <div class="ans-box" data-answers role="group" aria-label="Or start from a common answer">
+            <div class="ans-stack"><a class="ans on" href="tools/operations-check/">It all runs through one person<span class="sr-only">: take the free check</span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ans" href="tools/spreadsheet-or-system/">Our spreadsheet is breaking<span class="sr-only">: take the free check</span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ans" href="tools/hours-back/">Same tasks, every single week<span class="sr-only">: take the free check</span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ans" href="tools/website-check/">Our website brings in nothing<span class="sr-only">: take the free check</span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            <button class="ans-next" type="button" aria-label="Show another answer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.2M20 5v6h-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <button class="ask-go" type="submit" aria-label="Send this to us on the contact page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </form>
+      <p class="ask-foot">Rather talk it through? <a class="" data-book href="https://calendly.com/joecallou" target="_blank" rel="noopener">Book a call<span class="sr-only"> (opens Calendly in a new tab)</span></a></p>
+    </div>
   </div>
 </section>
 
-<section class="reel" aria-label="Recent builds">
+<section class="lineup-sec" id="work">
   <div class="wrap">
-    <div class="reel-frame" data-reel>
-      <div class="reel-bar" aria-hidden="true"><span></span><span></span><span></span><p class="reel-url"><span class="on">rebuildmeconnect.org</span><span>QuickPOS · live demo</span><span>spanvo.com</span><span>thecarawburke.com</span><span>openpinna.ca</span><span>demandtrades.ca</span><span>theclearanceclub.ca</span></p></div>
-      <div class="reel-screens">
-        <a class="reel-slide on" href="work/rebuildmeconnect/">
-          <img src="assets/work/rebuildmeconnect-desktop-1440.webp" srcset="assets/work/rebuildmeconnect-desktop-800.webp 800w, assets/work/rebuildmeconnect-desktop-1440.webp 1440w" sizes="(min-width: 1360px) 1280px, 92vw" width="1440" height="900" alt="Screenshot of the RebuildMeConnect sign-in page" loading="eager" decoding="async" />
-          <span class="reel-cap"><span class="reel-cap-k">Consulting + web app</span><strong>RebuildMeConnect</strong></span>
-        </a>
-        <a class="reel-slide" href="work/quickpos/" tabindex="-1" aria-hidden="true">
-          <img src="assets/work/quickpos-desktop-1440.webp" srcset="assets/work/quickpos-desktop-800.webp 800w, assets/work/quickpos-desktop-1440.webp 1440w" sizes="(min-width: 1360px) 1280px, 92vw" width="1440" height="900" alt="Screenshot of the QuickPOS home page" loading="lazy" decoding="async" />
-          <span class="reel-cap"><span class="reel-cap-k">Custom software</span><strong>QuickPOS</strong></span>
-        </a>
-        <a class="reel-slide" href="work/spanvo/" tabindex="-1" aria-hidden="true">
-          <img src="assets/work/spanvo-desktop-1440.webp" srcset="assets/work/spanvo-desktop-800.webp 800w, assets/work/spanvo-desktop-1440.webp 1440w" sizes="(min-width: 1360px) 1280px, 92vw" width="1440" height="900" alt="Screenshot of the Spanvo home page" loading="lazy" decoding="async" />
-          <span class="reel-cap"><span class="reel-cap-k">Callou product</span><strong>Spanvo</strong></span>
-        </a>
-        <a class="reel-slide" href="work/cara-burke/" tabindex="-1" aria-hidden="true">
-          <img src="assets/work/cara-burke-desktop-1440.webp" srcset="assets/work/cara-burke-desktop-800.webp 800w, assets/work/cara-burke-desktop-1440.webp 1440w" sizes="(min-width: 1360px) 1280px, 92vw" width="1440" height="900" alt="Screenshot of Cara Burke’s home page" loading="lazy" decoding="async" />
-          <span class="reel-cap"><span class="reel-cap-k">Website</span><strong>Cara Burke</strong></span>
-        </a>
-        <a class="reel-slide" href="work/openpinna/" tabindex="-1" aria-hidden="true">
-          <img src="assets/work/openpinna-desktop-1440.webp" srcset="assets/work/openpinna-desktop-800.webp 800w, assets/work/openpinna-desktop-1440.webp 1440w" sizes="(min-width: 1360px) 1280px, 92vw" width="1440" height="900" alt="Screenshot of the OpenPinna home page" loading="lazy" decoding="async" />
-          <span class="reel-cap"><span class="reel-cap-k">Founder venture</span><strong>OpenPinna</strong></span>
-        </a>
-        <a class="reel-slide" href="work/demand-trades/" tabindex="-1" aria-hidden="true">
-          <img src="assets/work/demand-trades-desktop-1440.webp" srcset="assets/work/demand-trades-desktop-800.webp 800w, assets/work/demand-trades-desktop-1440.webp 1440w" sizes="(min-width: 1360px) 1280px, 92vw" width="1440" height="900" alt="Screenshot of the Demand Trades home page" loading="lazy" decoding="async" />
-          <span class="reel-cap"><span class="reel-cap-k">Callou division</span><strong>Demand Trades</strong></span>
-        </a>
-        <a class="reel-slide" href="work/clearance-club/" tabindex="-1" aria-hidden="true">
-          <img src="assets/work/clearance-club-desktop-1440.webp" srcset="assets/work/clearance-club-desktop-800.webp 800w, assets/work/clearance-club-desktop-1440.webp 1440w" sizes="(min-width: 1360px) 1280px, 92vw" width="1440" height="900" alt="Screenshot of The Clearance Club members store" loading="lazy" decoding="async" />
-          <span class="reel-cap"><span class="reel-cap-k">Founder venture</span><strong>The Clearance Club</strong></span>
-        </a>
-      </div>
-      <div class="reel-dots" role="group" aria-label="Choose a build"><button type="button" aria-label="RebuildMeConnect" aria-current="true"><span></span></button><button type="button" aria-label="QuickPOS"><span></span></button><button type="button" aria-label="Spanvo"><span></span></button><button type="button" aria-label="Cara Burke"><span></span></button><button type="button" aria-label="OpenPinna"><span></span></button><button type="button" aria-label="Demand Trades"><span></span></button><button type="button" aria-label="The Clearance Club"><span></span></button></div>
-    </div>
+    <div class="sec-head rv"><h2 class="h2">Work you <em>can open.</em></h2><p class="sec-sub">Client builds, our own products and Joel’s ventures. Pick any one to look closer.</p></div>
+    <ul class="lineup">
+      <li class="rv" style="--d:0"><a href="work/demand-trades/">
+        <span class="phone" style="--top:#080a0b"><img src="assets/work/demand-trades-phone-600.webp" srcset="assets/work/demand-trades-phone-300.webp 300w, assets/work/demand-trades-phone-600.webp 600w" sizes="(min-width: 1280px) 165px, 250px" width="600" height="1022" alt="Screenshot of the Demand Trades home page on a phone" loading="lazy" decoding="async" /></span>
+        <span class="lu-name">Demand Trades</span>
+        <span class="lu-line">Licensed trades for data centres</span>
+      </a></li>
+      <li class="rv" style="--d:1"><a href="work/openpinna/">
+        <span class="phone" style="--top:#e6e7e5"><img src="assets/work/openpinna-phone-600.webp" srcset="assets/work/openpinna-phone-300.webp 300w, assets/work/openpinna-phone-600.webp 600w" sizes="(min-width: 1280px) 165px, 250px" width="600" height="1022" alt="Screenshot of the OpenPinna home page on a phone" loading="lazy" decoding="async" /></span>
+        <span class="lu-name">OpenPinna</span>
+        <span class="lu-line">AI guidance for public safety</span>
+      </a></li>
+      <li class="rv" style="--d:2"><a href="work/cara-burke/">
+        <span class="phone" style="--top:#6b0d2c"><img src="assets/work/cara-burke-phone-600.webp" srcset="assets/work/cara-burke-phone-300.webp 300w, assets/work/cara-burke-phone-600.webp 600w" sizes="(min-width: 1280px) 165px, 250px" width="600" height="1022" alt="Screenshot of Cara Burke’s home page on a phone" loading="lazy" decoding="async" /></span>
+        <span class="lu-name">Cara Burke</span>
+        <span class="lu-line">Site for an entertainment consultant</span>
+      </a></li>
+      <li class="rv" style="--d:3"><a href="work/quickpos/">
+        <span class="phone" style="--top:#f5f3ef"><img src="assets/work/quickpos-phone-600.webp" srcset="assets/work/quickpos-phone-300.webp 300w, assets/work/quickpos-phone-600.webp 600w" sizes="(min-width: 1280px) 165px, 250px" width="600" height="1022" alt="Screenshot of the QuickPOS home page on a phone" loading="lazy" decoding="async" /></span>
+        <span class="lu-name">QuickPOS</span>
+        <span class="lu-line">Point of sale for a growing retailer</span>
+      </a></li>
+      <li class="rv" style="--d:4"><a href="work/rebuildmeconnect/">
+        <span class="phone" style="--top:#fbfdfd"><img src="assets/work/rebuildmeconnect-phone-600.webp" srcset="assets/work/rebuildmeconnect-phone-300.webp 300w, assets/work/rebuildmeconnect-phone-600.webp 600w" sizes="(min-width: 1280px) 165px, 250px" width="600" height="1022" alt="Screenshot of the RebuildMeConnect sign-in page on a phone" loading="lazy" decoding="async" /></span>
+        <span class="lu-name">RebuildMeConnect</span>
+        <span class="lu-line">Case files for a youth nonprofit</span>
+      </a></li>
+      <li class="rv" style="--d:5"><a href="work/spanvo/">
+        <span class="phone" style="--top:#fbf9f5"><img src="assets/work/spanvo-phone-600.webp" srcset="assets/work/spanvo-phone-300.webp 300w, assets/work/spanvo-phone-600.webp 600w" sizes="(min-width: 1280px) 165px, 250px" width="600" height="1022" alt="Screenshot of the Spanvo home page on a phone" loading="lazy" decoding="async" /></span>
+        <span class="lu-name">Spanvo</span>
+        <span class="lu-line">Back office for trades shops</span>
+      </a></li>
+      <li class="rv" style="--d:6"><a href="work/clearance-club/">
+        <span class="phone" style="--top:#f3efe9"><img src="assets/work/clearance-club-phone-600.webp" srcset="assets/work/clearance-club-phone-300.webp 300w, assets/work/clearance-club-phone-600.webp 600w" sizes="(min-width: 1280px) 165px, 250px" width="600" height="1022" alt="Screenshot of The Clearance Club members store on a phone" loading="lazy" decoding="async" /></span>
+        <span class="lu-name">The Clearance Club</span>
+        <span class="lu-line">Members-only overstock store</span>
+      </a></li>
+    </ul>
+    <p class="more-link rv"><a href="work/">The story behind each one <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
   </div>
 </section>
 
@@ -364,14 +378,30 @@
   <ul class="proof-row wrap"><li class="mq-logo" title="RebuildMeConnect, for Re-Build Me Inc."><img src="assets/logos/orgs/rebuildmeconnect.webp" width="718" height="62" style="--h:26px" alt="RebuildMeConnect, for Re-Build Me Inc." loading="lazy" decoding="async" /></li><li class="mq-logo" title="Grenade Grade Herb House"><img src="assets/logos/orgs/grenade-grade.webp" width="520" height="175" style="--h:50px" alt="Grenade Grade Herb House" loading="lazy" decoding="async" /></li><li class="mq-logo" title="Jays Care Foundation"><img src="assets/logos/orgs/jays-care.jpg" width="207" height="83" style="--h:62px" alt="Jays Care Foundation" loading="lazy" decoding="async" class="is-flat" /></li><li class="mq-logo" title="York Region District School Board"><img src="assets/logos/orgs/yrdsb.svg" width="170" height="88" style="--h:54px" alt="York Region District School Board" loading="lazy" decoding="async" /></li><li class="mq-serif" title="Newmarket African Caribbean Canadian Association">NACCA</li><li class="mq-logo" title="League of Innovators"><img src="assets/logos/orgs/league-of-innovators.webp" width="690" height="129" style="--h:38px" alt="League of Innovators" loading="lazy" decoding="async" /></li><li class="mq-logo" title="Osgoode Hall Law School, IP Innovation Clinic"><img src="assets/logos/orgs/osgoode.svg" width="126" height="34" style="--h:40px" alt="Osgoode Hall Law School, IP Innovation Clinic" loading="lazy" decoding="async" /></li><li class="mq-logo" title="Obsidi by BPTN"><img src="assets/logos/orgs/obsidi.png" width="800" height="153" style="--h:30px" alt="Obsidi by BPTN" loading="lazy" decoding="async" class="is-white" /></li><li class="mq-logo" title="SkillHat"><img src="assets/logos/orgs/skillhat.png" width="184" height="33" style="--h:30px" alt="SkillHat" loading="lazy" decoding="async" /></li><li class="mq-logo" title="Touch of Class Soccer"><img src="assets/logos/orgs/touch-of-class.webp" width="335" height="400" style="--h:76px" alt="Touch of Class Soccer" loading="lazy" decoding="async" class="is-flat" /></li><li class="mq-logo" title="Showtime Services"><img src="assets/logos/orgs/showtime-services.webp" width="377" height="95" style="--h:40px" alt="Showtime Services" loading="lazy" decoding="async" class="is-flat" /></li><li class="mq-logo mq-mark mq-serif"><img src="assets/logos/cara-burke.svg" width="128" height="128" style="--h:40px" alt="" loading="lazy" decoding="async" /><span>Cara Burke</span></li></ul>
 </section>
 
-<section class="sec stats-sec" aria-label="In numbers">
-  <div class="wrap">
-    <dl class="stats">
-      <div class="stat rv" style="--d:0"><dt>Client and product builds shipped in 2026</dt><dd><span data-count="4">4</span></dd></div>
-      <div class="stat rv" style="--d:1"><dt>Youth staff in the room at one Jays Care summit</dt><dd><span data-count="700">700</span></dd></div>
-      <div class="stat rv" style="--d:2"><dt>Discovery interviews behind OpenPinna</dt><dd><span data-count="90">90</span>+</dd></div>
-      <div class="stat rv" style="--d:3"><dt>Talks for Jays Care, YRDSB and NACCA</dt><dd><span data-count="5">5</span></dd></div>
-    </dl>
+<section class="sec facts-sec" aria-label="Proof">
+  <div class="wrap facts-grid">
+    <div class="fact fact-room rv">
+      <div class="fact-copy">
+        <p class="fact-n"><span data-count="1250">1,250</span></p>
+        <h2 class="fact-h">people in the room, across two talks</h2>
+        <p>Joel spoke to 700 youth staff at a Jays Care Foundation summit, then gave the keynote to about 550 students, parents and educators at a York Region District School Board awards night.</p>
+        <p><a class="text-link" href="speaking/">See the talks <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      </div>
+      <div class="fact-crowd">
+        <svg class="crowd is-a" viewBox="0 0 400 112" aria-hidden="true"><path d="M4 4h396M4 12h396M4 20h396M4 28h396M4 36h396M4 44h396M4 52h396M4 60h396M4 68h396M4 76h396M4 84h396M4 92h396M4 100h396M4 108h396"/></svg><p>Jays Care staff summit</p>
+        <svg class="crowd is-b" viewBox="0 0 400 88" aria-hidden="true"><path d="M4 4h396M4 12h396M4 20h396M4 28h396M4 36h396M4 44h396M4 52h396M4 60h396M4 68h396M4 76h396M4 84h396"/></svg><p>YRDSB keynote</p>
+      </div>
+    </div>
+    <a class="fact rv" href="work/openpinna/">
+      <span class="fact-n"><span data-count="90">90</span>+</span>
+      <span class="fact-h">interviews and surveys before the build</span>
+      <span class="fact-p">OpenPinna began by listening to officers and departments. We start every job the same way, with the people who do the work.</span>
+    </a>
+    <a class="fact rv" style="--d:1" href="work/quickpos/">
+      <span class="fact-n fact-w">Toronto to Jamaica</span>
+      <span class="fact-h">one system for every store</span>
+      <span class="fact-p">QuickPOS gives a growing Jamaican retailer the same sales, stock and staff rules in each location, plus a storefront for customers.</span>
+    </a>
   </div>
 </section>
 
@@ -426,7 +456,7 @@
 <section class="sec" id="services">
   <div class="wrap">
     <div class="sec-head rv"><h2 class="h2">Four ways we help, <em>in the order they usually happen.</em></h2><p class="sec-sub">Consulting first. The technology is how the fix gets delivered, never the other way around.</p></div>
-    <ol class="svc-cards">
+    <div class="rail"><ol class="svc-cards">
       <li class="rv" style="--d:0">
         <a class="svc-card" href="services/business-consulting/">
           <span class="sc-top"><span class="pill">The core offer</span></span>
@@ -459,68 +489,7 @@
           <span class="sc-go">How it works <span class="sc-arrow" aria-hidden="true"><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </a>
       </li>
-    </ol>
-  </div>
-</section>
-
-<section class="sec sec-panel work-sec" id="work">
-  <div class="wrap">
-    <div class="sec-head rv"><h2 class="h2">Work you <em>can check.</em></h2><p class="sec-sub">Real builds for real teams. Click through and see for yourself. No invented numbers, no borrowed results.</p></div>
-    <ol class="work-cards">
-      <li class="rv" style="--d:0">
-        <a class="work-card-h" href="work/rebuildmeconnect/">
-          <span class="stk-body">
-            <span class="stk-meta"><span>Re-Build Me Inc.</span><span>Brampton and Toronto</span></span>
-            <span class="stk-title"><span>RebuildMeConnect</span></span>
-            <span class="stk-sum">A case management portal for a nonprofit serving young people in Brampton and Toronto. The consulting came first. The portal is what it turned into.</span>
-            <span class="stk-tags"><span>Business consulting</span><span>Custom software</span><span>AI and data</span></span>
-            <span class="stk-more">Read the case study <span class="sc-arrow" aria-hidden="true"><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-          </span>
-          <span class="stk-cover has-shot"><img class="cover-shot" src="assets/work/rebuildmeconnect-card-640.webp" srcset="assets/work/rebuildmeconnect-card-640.webp 640w, assets/work/rebuildmeconnect-card-1280.webp 1280w" sizes="(min-width: 960px) 46vw, 92vw" width="1280" height="853" alt="Screenshot of the RebuildMeConnect sign-in page" loading="lazy" decoding="async" /></span>
-        </a>
-      </li>
-      <li class="rv" style="--d:1">
-        <a class="work-card-h" href="work/quickpos/">
-          <span class="stk-body">
-            <span class="stk-meta"><span>Grenade Grade Herb House</span><span>Jamaica</span></span>
-            <span class="stk-title"><img class="brand-logo" src="assets/logos/quickpos.svg" width="64" height="64" alt="" loading="lazy" decoding="async" /><span>QuickPOS</span></span>
-            <span class="stk-sum">A multi store point of sale for a licensed retailer growing past one counter, with a customer storefront.</span>
-            <span class="stk-tags"><span>Custom software</span><span>Websites and apps</span></span>
-            <span class="stk-more">Read the case study <span class="sc-arrow" aria-hidden="true"><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-          </span>
-          <span class="stk-cover has-shot"><img class="cover-shot" src="assets/work/quickpos-card-640.webp" srcset="assets/work/quickpos-card-640.webp 640w, assets/work/quickpos-card-1280.webp 1280w" sizes="(min-width: 960px) 46vw, 92vw" width="1280" height="853" alt="Screenshot of the QuickPOS home page" loading="lazy" decoding="async" /></span>
-        </a>
-      </li>
-      <li class="rv" style="--d:0">
-        <a class="work-card-h" href="work/spanvo/">
-          <span class="stk-body">
-            <span class="stk-meta"><span>A Callou Consulting product</span><span>Greater Toronto Area</span></span>
-            <span class="stk-title"><img class="brand-logo" src="assets/logos/spanvo.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span>Spanvo</span></span>
-            <span class="stk-sum">Our own product, not a client build: a back office for small GTA trades shops, from booking request to invoice and review request.</span>
-            <span class="stk-tags"><span>Custom software</span><span>AI and data</span></span>
-            <span class="stk-more">Read the case study <span class="sc-arrow" aria-hidden="true"><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-          </span>
-          <span class="stk-cover has-shot"><img class="cover-shot" src="assets/work/spanvo-card-640.webp" srcset="assets/work/spanvo-card-640.webp 640w, assets/work/spanvo-card-1280.webp 1280w" sizes="(min-width: 960px) 46vw, 92vw" width="1280" height="853" alt="Screenshot of the Spanvo home page" loading="lazy" decoding="async" /></span>
-        </a>
-      </li>
-      <li class="rv" style="--d:1">
-        <a class="work-card-h" href="work/cara-burke/">
-          <span class="stk-body">
-            <span class="stk-meta"><span>Cara Burke</span><span>thecarawburke.com</span></span>
-            <span class="stk-title"><img class="brand-logo" src="assets/logos/cara-burke.svg" width="128" height="128" alt="" loading="lazy" decoding="async" /><span>Cara Burke</span></span>
-            <span class="stk-sum">A six page site with booking forms and her own domain mailbox for an entertainment consultant.</span>
-            <span class="stk-tags"><span>Websites and apps</span></span>
-            <span class="stk-more">Read the case study <span class="sc-arrow" aria-hidden="true"><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-          </span>
-          <span class="stk-cover has-shot"><img class="cover-shot" src="assets/work/cara-burke-card-640.webp" srcset="assets/work/cara-burke-card-640.webp 640w, assets/work/cara-burke-card-1280.webp 1280w" sizes="(min-width: 960px) 46vw, 92vw" width="1280" height="853" alt="Screenshot of Cara Burke’s home page" loading="lazy" decoding="async" /></span>
-        </a>
-      </li>
-    </ol>
-    <div class="ventures panel rv">
-      <p class="ideas-h">Also building</p>
-      <ul><li><a href="work/openpinna/"><span>Founder venture · Since January 2024</span><strong><img class="brand-logo is-word" src="assets/logos/openpinna-640.webp" srcset="assets/logos/openpinna-320.webp 320w, assets/logos/openpinna-640.webp 640w" sizes="200px" width="640" height="97" alt="" loading="lazy" decoding="async" /><span class="sr-only">OpenPinna</span></strong> The AI startup Joel founded: a real-time assistant that gives officers guidance grounded in law, policy and rights, built to support their judgment, not replace it.</a></li><li><a href="work/demand-trades/"><span>Callou division · Since September 2026</span><strong><span>Demand Trades</span></strong> A Callou Consulting division connecting licensed mechanical, electrical and controls trades with GTA data centre operators, contractors and facility teams.</a></li><li><a href="work/clearance-club/"><span>Founder venture · Since December 2026</span><strong><span>The Clearance Club</span></strong> A members-only online store Joel runs for brand-name winter overstock at 40 to 70 percent off retail, with Brampton pickup and GTA delivery.</a></li></ul>
-    </div>
-    <p class="more-link rv"><a href="work/">All work, and how each one connects <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    </ol></div>
   </div>
 </section>
 
@@ -534,7 +503,7 @@
 <section class="sec" id="tools">
   <div class="wrap">
     <div class="sec-head rv"><h2 class="h2">Not ready to talk? <em>Check where you stand.</em></h2><p class="sec-sub">Quick self-checks built from the questions we ask in a first conversation. A result on the page in a few minutes, free, no sign-up.</p></div>
-    <ol class="svc-cards tool-cards">
+    <div class="rail"><ol class="svc-cards tool-cards">
       <li class="rv" style="--d:0">
         <a class="svc-card tool-card" href="tools/operations-check/">
           <span class="sc-name">Operations health check</span>
@@ -563,7 +532,7 @@
           <span class="sc-go">Start the check <span class="sc-arrow" aria-hidden="true"><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </a>
       </li>
-    </ol>
+    </ol></div>
   </div>
 </section>
 
@@ -663,6 +632,7 @@
 </dialog>
 
 <script>window.SITE={"bookingUrl":"https://calendly.com/joecallou","email":"joecallou@gmail.com","formEndpoint":"https://formsubmit.co/ajax/5ece9387005f96de6fe8e24c724f4711"}</script>
-<script src="assets/site.js?v=b58245e4bb" defer></script>
+<script src="assets/site.js?v=3ba19925ed" defer></script>
+<script src="assets/home.js?v=3e20cc224a" defer></script>
 </body>
 </html>
