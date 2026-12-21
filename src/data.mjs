@@ -172,7 +172,7 @@ export const SERVICES = [
 export const WORK = [
   {
     slug: 'rebuildmeconnect',
-    shot: 'the RebuildMeConnect sign-in page',
+    shot: 'the RebuildMeConnect home page',
     name: 'RebuildMeConnect',
     client: 'Re-Build Me Inc.',
     sector: 'Nonprofit',
