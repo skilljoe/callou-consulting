@@ -62,7 +62,6 @@ const nf = render({
   description: 'That page has moved or never existed.',
   noindex: true,
   body: `<section class="hero hero-404"><div class="wrap hero-grid"><div class="hero-main">
-    <p class="hero-k"><span>404</span><span>Lost the thread</span></p>
     <h1 class="hero-h"><span class="line"><span>This page</span></span> <span class="line"><span style="--i:1"><em>has moved on.</em></span></span></h1>
     <p class="hero-lede">The address may be from the old one-page site. Everything is still here, just better organized.</p>
     <div class="cta-row"><a class="btn btn-primary btn-lg" href="./">Back to the start</a><a class="btn btn-line on-panel" href="services/">Services</a><a class="btn btn-line on-panel" href="work/">Work</a></div>

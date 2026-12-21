@@ -45,9 +45,6 @@ export { ARROW, ARROW_OUT };
 export const book = (label = 'Book a call', cls = 'btn btn-primary') =>
   `<a class="${cls}" data-book href="${SITE.bookingUrl}" target="_blank" rel="noopener">${label}<span class="sr-only"> (opens Calendly in a new tab)</span></a>`;
 
-export const kicker = (n, label) =>
-  `<p class="kicker"><span class="k-n">${n}</span><span class="k-l">${label}</span></p>`;
-
 // ---------- Structured data ----------
 const ID = {
   business: () => abs('#business'),
@@ -219,8 +216,8 @@ ${schema(page)}
   <div class="wrap menu-inner">
     <nav aria-label="Menu">
       <ol class="menu-list">
-        <li><a href="${L('')}"><span class="m-n">00</span>Home</a></li>
-        ${NAV.map(([n, p], i) => `<li><a href="${L(p)}"${cur(p)}><span class="m-n">0${i + 1}</span>${n}</a></li>`).join('\n        ')}
+        <li><a href="${L('')}">Home</a></li>
+        ${NAV.map(([n, p], i) => `<li><a href="${L(p)}"${cur(p)}>${n}</a></li>`).join('\n        ')}
       </ol>
     </nav>
     <div class="menu-side">
@@ -248,9 +245,9 @@ ${footer(L)}
     <svg width="52" height="52" viewBox="0 0 48 48" fill="none" aria-hidden="true" class="sheet-icon"><rect x="2" y="2" width="44" height="44" rx="11" fill="#1c1a17"/><circle cx="20" cy="24" r="10" stroke="#d9a94a" stroke-width="2.2"/><circle cx="28" cy="24" r="10" stroke="#f5efe3" stroke-width="2.2" opacity=".9"/></svg>
     <h2 id="app-title">Get the Callou Consulting app</h2>
     <ol class="app-steps">
-      <li><span class="n">1</span><span>Tap <strong>Share</strong> in your browser's toolbar. On newer iPhones, tap <strong>&middot;&middot;&middot;</strong> next to the address first, then <strong>Share</strong>.</span></li>
-      <li><span class="n">2</span><span>Scroll down and tap <strong>Add to Home Screen</strong>. If you don't see it, tap <strong>View More</strong>.</span></li>
-      <li><span class="n">3</span><span>Tap <strong>Add</strong>. The Callou Consulting icon appears on your home screen.</span></li>
+      <li><span>Tap <strong>Share</strong> in your browser's toolbar. On newer iPhones, tap <strong>&middot;&middot;&middot;</strong> next to the address first, then <strong>Share</strong>.</span></li>
+      <li><span>Scroll down and tap <strong>Add to Home Screen</strong>. If you don't see it, tap <strong>View More</strong>.</span></li>
+      <li><span>Tap <strong>Add</strong>. The Callou Consulting icon appears on your home screen.</span></li>
     </ol>
     <button class="btn btn-primary" type="button" data-close-sheet>Got it</button>
   </div>
@@ -263,11 +260,11 @@ ${footer(L)}
 `;
 }
 
-function nextChapter(L, [label, path, note]) {
+function nextChapter(L, [label, path]) {
   return `<nav class="next-chapter" aria-label="Next page">
   <a class="nc-link" href="${L(path)}">
     <span class="wrap nc-inner">
-      <span class="nc-top"><span class="nc-k">Next</span>${note ? `<span class="nc-note">${esc(note)}</span>` : ''}</span>
+      <span class="nc-top"><span class="nc-k">Next</span></span>
       <span class="nc-title"><span class="nc-label">${esc(label)}</span><span class="nc-arrow" aria-hidden="true">${ARROW}</span></span>
     </span>
   </a>
