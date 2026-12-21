@@ -242,7 +242,7 @@ export function home() {
 
 <section class="lineup-sec" id="work">
   <div class="wrap">
-    ${sectionHead('Work you <em>can open.</em>', 'Client builds, our own products and Joel’s ventures. Pick any one to look closer.')}
+    ${sectionHead('What we <em>have built.</em>', 'Client builds, our own products and Joel’s ventures. Pick any one to look closer.')}
     ${lineup(L)}
     <p class="more-link rv"><a href="${L('work/')}">The story behind each one ${ARROW}</a></p>
   </div>
@@ -573,7 +573,7 @@ export function workPage() {
   const L = linker(path);
   const body = `
 ${hero(L, {
-    title: lines(['Work you', '<em>can check.</em>']),
+    title: lines(['The work,', '<em>up close.</em>']),
     lede: 'A youth nonprofit running on a portal we built. A retailer in Jamaica selling through a point of sale we built. An entertainment consultant’s site. Our own product for trades shops, our founder’s AI startup, and his members-only online store. Every one is real, and most you can open right now.',
     actions: book('Book a call', 'btn btn-primary btn-lg'),
     aside: rings('hero-rings'),
@@ -1003,7 +1003,7 @@ ${hero(L, {
 </section>
 <section class="sec">
   <div class="wrap">
-    ${sectionHead('Work <em>you can check.</em>')}
+    ${sectionHead('What else <em>we have built.</em>')}
     <div class="work-grid">${WORK.filter((w) => w.services.includes('websites')).map((w, j) => workCard(L, w, j)).join('')}</div>
   </div>
 </section>`;
