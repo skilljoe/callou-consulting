@@ -119,3 +119,6 @@ export const TOOLS = [
 ];
 
 export const toolFor = (serviceSlug) => TOOLS.find((t) => t.service === serviceSlug);
+
+// "Try the free operations check": the link text used wherever a tool is offered in passing.
+export const tryTool = (t) => `Try the free ${t.short.toLowerCase()}${/check|estimat/i.test(t.short) ? '' : t.kind === 'hours' ? ' estimate' : ' check'}`;

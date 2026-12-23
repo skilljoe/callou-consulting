@@ -123,7 +123,6 @@ body.menu-open{overflow:hidden}
 .text-link,.more-link a{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--gold-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:color-mix(in srgb, currentColor 35%, transparent);transition:text-decoration-color .3s ease}
 .text-link:hover,.more-link a:hover{text-decoration-color:currentColor}
 .more-link{margin:36px 0 0}
-.pill{display:inline-block;vertical-align:middle;font:500 13px/1 var(--mono);letter-spacing:.01em;color:var(--gold-ink);border:1px solid currentColor;border-radius:999px;padding:5px 9px;margin-left:8px;transform:translateY(-3px)}
 
 /* ---------- Breadcrumbs ---------- */
 .crumbs{position:absolute;z-index:3;left:0;right:0;top:calc(var(--header-h) + 14px);pointer-events:none}
@@ -230,9 +229,17 @@ body.menu-open{overflow:hidden}
 .sel-tag a{color:var(--gold)}
 .sel-proof{margin:24px 0 28px;padding-top:20px;border-top:1px solid var(--panel-line);font-size:15px!important}
 .sel-proof span{font:500 13px var(--mono);letter-spacing:.01em;color:var(--gold);margin-right:8px}
-.sel-proof a{display:inline-flex;align-items:center;gap:6px;color:var(--on-panel);font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--line-2)}
+.sel-proof a{display:flex;width:fit-content;margin-top:8px;align-items:center;gap:6px;color:var(--on-panel);font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--line-2)}
 .sel-tool{margin:22px 0 0;font-size:15px!important}
 .sel-tool a{display:inline;color:var(--on-panel);font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--line-2)}
+
+.sel-nav{display:none}
+.sel-dots{display:flex;gap:7px;margin-right:auto}
+.sel-dots i{width:8px;height:8px;border-radius:99px;background:var(--line-2);transition:width .4s var(--ease),background-color .2s ease}
+.sel-dots i.on{width:26px;background:var(--gold)}
+.sel-nav button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-2);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;transition:opacity .2s ease}
+.sel-nav button[data-step="-1"] svg{transform:scaleX(-1)}
+.sel-nav button:disabled{opacity:.35;cursor:default}
 
 /* ---------- Connection map ---------- */
 .cmap{position:relative;display:grid;gap:44px}
@@ -436,7 +443,6 @@ a.nt-row:hover .nt-title{color:var(--gold-ink)}
 @media (min-width:960px){ .contact-grid{grid-template-columns:1fr 1fr;gap:80px} }
 .mini-steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .mini-steps li{display:flex;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
-.mini-steps span{font:500 12px var(--mono);color:var(--gold-ink);padding-top:6px}
 .mini-steps p{margin:0;font:400 clamp(20px,1.8vw,24px)/1.35 var(--serif)}
 .cform{display:grid;gap:8px;align-content:start;background:var(--card);color:var(--on-panel);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);padding:clamp(26px,4vw,44px)}
 .cform-h{font:400 clamp(28px,2.8vw,36px)/1.15 var(--serif);margin:0 0 18px;letter-spacing:-.02em}
@@ -472,13 +478,19 @@ a.nt-row:hover .nt-title{color:var(--gold-ink)}
 .f-cta-row{display:flex;flex-wrap:wrap;gap:12px}
 .f-cols{display:grid;gap:32px;grid-template-columns:1fr 1fr;padding:48px 0}
 @media (min-width:900px){ .f-cols{grid-template-columns:repeat(3,1fr) 1.4fr} }
+.f-reach .btn{margin-top:14px}
+.f-phone{display:none}
+@media (max-width:699px){
+  .f-work{display:none} .f-phone{display:block}
+  .f-cols{padding:36px 0;gap:32px 20px} .f-cols li a{font-size:16px;white-space:nowrap}
+  .f-reach{grid-column:1/-1}
+  .f-base{font-size:13px}
+}
 .f-h{font:600 13px var(--mono);letter-spacing:.01em;color:var(--ink);margin:0 0 14px}
 .f-cols ul{list-style:none;margin:0;padding:0}
 .f-cols li a{display:inline-block;padding:6px 0;text-decoration:none;color:var(--on-panel-muted);transition:color .2s}
 .f-cols li a{transition:color .2s ease}
 .f-cols li a:hover{color:var(--on-panel)}
-.f-small{font-size:15px;color:var(--on-panel-muted)}
-.f-small a{color:var(--on-panel);text-underline-offset:3px}
 .f-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:22px 0;border-top:1px solid var(--panel-line);font-size:13.5px;color:var(--on-panel-muted)}
 .f-base p{margin:0}
 .f-credit a{color:var(--on-panel);text-underline-offset:3px}
@@ -619,18 +631,27 @@ dialog.sheet[open]{animation:sheetUp .6s var(--ease)}
 .ask-go:hover{background:var(--ink-2)}
 .ask.is-empty .ask-go{opacity:.3}
 /* One answer at a time, in one place. The others wait underneath, out of the tab order. */
-.ans-box{display:flex;align-items:center;gap:2px;min-width:0}
-.ans-stack{display:grid;justify-items:start;min-width:0}
-.ans{grid-area:1/1;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--paper-2);color:var(--ink-2);font:500 14px/1.2 var(--sans);text-decoration:none;white-space:nowrap;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .35s ease,transform .6s var(--ease),visibility 0s .35s,background-color .2s ease}
+.ans-box{flex:1;min-width:0}
+.ans-stack{display:grid}
+.ans{grid-area:1/1;min-width:0;min-height:44px;padding:0 14px;border:0;text-align:left;cursor:pointer;border-radius:12px;background:var(--paper-2);color:var(--ink-2);font:500 14px/1.2 var(--sans);text-decoration:none;white-space:nowrap;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .35s ease,transform .6s var(--ease),visibility 0s .35s,background-color .2s ease}
 .ans.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s .2s ease,transform .6s .2s var(--ease),visibility 0s .2s,background-color .2s ease}
 .ans:hover{background:var(--line)}
-.ans svg{flex:none;width:14px;height:14px}
-.ans-next{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:var(--muted);cursor:pointer;transition:color .2s ease,background-color .2s ease}
-.ans-next:hover{color:var(--ink);background:var(--paper-2)}
-.no-js .ans-next,.no-js .hh-art{display:none}
+.no-js .ans-box,.no-js .hh-art{display:none}
 .no-js .page-home .hero{padding-top:calc(var(--header-h) + 40px)}
-@media (max-width:420px){ .ans{font-size:13px;padding:0 11px;gap:6px} .ans-next{width:36px} .ask-row{gap:2px} }
-@media (max-width:350px){ .ans-next,.ans svg{display:none} .page-home .hero-h{font-size:34px} }
+@media (max-width:350px){ .page-home .hero-h{font-size:34px} }
+.ask-form[hidden],.ask-chat[hidden],.ask-mail[hidden]{display:none}
+.ask-chat{display:grid;gap:14px;padding:4px 6px 6px 0;animation:fadeIn .45s ease both}
+.ask-chat p{margin:0}
+.ask-said{justify-self:end;max-width:85%;max-height:7.5em;overflow:auto;padding:10px 14px;border-radius:14px 14px 4px 14px;background:var(--paper-2);font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.ask-reply{font-size:16.5px;line-height:1.5;outline:none}
+.ask-reply a{display:inline-block;margin-top:8px;font-weight:600;font-size:15px;color:var(--gold-ink);text-underline-offset:5px}
+.ask-mail{border-top:1px solid var(--line);padding-top:12px}
+.ask-mail-row{display:flex;gap:8px;margin-top:6px}
+.ask-mail input{flex:1;min-width:0;min-height:44px;padding:0 14px;border:1px solid var(--line-2);border-radius:12px;background:var(--paper);color:var(--ink);font:400 16px var(--sans)}
+.ask-mail input[aria-invalid="true"]{border-color:var(--err)}
+.ask-status{font-size:14px;color:var(--muted)}
+.ask-status:empty{display:none}
+.ask-status a{color:var(--ink)}
 .ask-foot{margin:18px 0 0;font-size:14.5px;color:var(--muted)}
 .ask-foot a{color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--line-2);transition:text-decoration-color .2s ease}
 .ask-foot a:hover{text-decoration-color:currentColor}
@@ -660,13 +681,20 @@ dialog.sheet[open]{animation:sheetUp .6s var(--ease)}
 /* ---------- Card rails: on a phone the cards sit side by side and swipe ---------- */
 @media (max-width:819px){
   .rail{margin-inline:calc(var(--gutter) * -1)}
-  .rail>.svc-cards{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);padding:4px var(--gutter) 12px;scrollbar-width:none}
+  .rail>.svc-cards{display:grid;grid-auto-flow:column;grid-auto-columns:min(80%,340px);grid-template-rows:auto 1fr auto;gap:0 12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);padding:4px var(--gutter) 12px;scrollbar-width:none}
   .rail>.svc-cards::-webkit-scrollbar{display:none}
-  .rail>.svc-cards>li{flex:0 0 min(80%,340px);scroll-snap-align:start}
-  .page-home .sel-tabs{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none}
+  .rail>.svc-cards>li{scroll-snap-align:start}
+  .rail .sc-name{font-size:25px}
+  /* The problems are a row of cards you swipe. The picked one is filled, its neighbour runs off the screen edge. */
+  .page-home .selector{display:block;border:0;border-radius:0;background:none;overflow:visible}
+  .page-home .sel-tabs{display:flex;gap:10px;margin-inline:calc(var(--gutter) * -1);padding:0 var(--gutter);border:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none}
   .page-home .sel-tabs::-webkit-scrollbar{display:none}
-  .page-home .sel-tabs button{flex:0 0 64%;scroll-snap-align:start;border-bottom:0;border-right:1px solid var(--panel-line);padding:18px 20px;font-size:15.5px}
-  .page-home .sel-tabs button::before{top:auto;right:0;width:auto;height:2px}
+  .page-home .sel-tabs button{flex:0 0 min(76%,320px);scroll-snap-align:start;align-items:center;min-height:92px;padding:18px 20px;border:1px solid var(--line-2);border-radius:var(--radius);background:var(--card);color:var(--ink);font-size:17px;text-wrap:balance}
+  .page-home .sel-tabs button::before{display:none}
+  .page-home .sel-tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .page-home .sel-nav{display:flex;align-items:center;gap:8px;margin:14px 0 18px}
+  .page-home .sel-panel .cta-row{gap:8px} .page-home .sel-panel .btn{padding-inline:12px;white-space:nowrap}
+  .page-home .sel-panels{border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--panel)}
 }
 
 /* ---------- Proof strip: the logos sit still, small, together ---------- */
@@ -709,14 +737,17 @@ a.fact:hover{border-color:var(--line-2);box-shadow:var(--shadow-soft)}
 .svc-cards{list-style:none;margin:0;padding:0;display:grid;gap:clamp(14px,1.6vw,20px)}
 @media (min-width:820px){ .svc-cards{grid-template-columns:1fr 1fr} }
 .svc-cards>li{display:flex}
+/* Names start at the top of every card. Cards in the same row share their lines, so the text under the names and the links line up too. */
+@supports (grid-template-rows:subgrid){
+  .svc-cards>li,.svc-cards>li>.svc-card{display:grid;grid-template-rows:subgrid;grid-row:span 3}
+  .svc-cards>li{row-gap:0}
+}
 .svc-card{position:relative;display:flex;flex-direction:column;gap:18px;width:100%;min-height:clamp(280px,26vw,360px);padding:clamp(26px,3vw,40px);border-radius:var(--radius);background:var(--card);border:1px solid var(--line);text-decoration:none;transition:border-color .2s ease,box-shadow .3s ease}
 .svc-card:hover{border-color:var(--line-2);box-shadow:var(--shadow-soft)}
 .tool-card{min-height:clamp(240px,22vw,300px)}
-.sc-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.svc-card .pill{margin:0;transform:none}
-.sc-name{font:400 clamp(28px,2.6vw,38px)/1.08 var(--serif);letter-spacing:-.015em;margin-top:auto;max-width:13em}
-.sc-desc{color:var(--muted);font-size:16.5px;max-width:30em}
-.sc-go{display:inline-flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
+.sc-name{font:400 clamp(28px,2.6vw,38px)/1.08 var(--serif);letter-spacing:-.015em;text-wrap:balance}
+.sc-desc{text-wrap:pretty;color:var(--muted);font-size:16.5px;max-width:30em}
+.sc-go{margin-top:auto;align-self:end;display:inline-flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
 .sc-arrow{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--paper-2);color:var(--ink);transition:background-color .2s ease,color .2s ease}
 .svc-card:hover .sc-arrow{background:var(--ink);color:var(--paper)}
 

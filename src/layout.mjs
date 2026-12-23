@@ -307,7 +307,7 @@ function footer(L) {
         <p class="f-h">Services</p>
         <ul>${SERVICES.map((s) => `<li><a href="${L(`services/${s.slug}/`)}">${esc(s.short)}</a></li>`).join('')}</ul>
       </div>
-      <div>
+      <div class="f-work">
         <p class="f-h">Work</p>
         <ul>${WORK.map((w) => `<li><a href="${L(`work/${w.slug}/`)}">${esc(w.name)}</a></li>`).join('')}</ul>
       </div>
@@ -315,18 +315,20 @@ function footer(L) {
         <p class="f-h">Callou</p>
         <ul>
           <li><a href="${L('about/')}">About Joel</a></li>
+          <li class="f-phone"><a href="${L('work/')}">Work</a></li>
           <li><a href="${L('speaking/')}">Speaking</a></li>
           <li><a href="${L('tools/')}">Free tools</a></li>
           <li><a href="${L('insights/')}">Insights</a></li>
           <li><a href="${L('contact/')}">Contact</a></li>
-          <li><a href="${L('contact/')}#faq">Questions</a></li>
-          ${SITE.linkedinUrl ? `<li><a href="${SITE.linkedinUrl}" target="_blank" rel="noopener me">LinkedIn</a></li>` : ''}
         </ul>
       </div>
-      <div>
-        <p class="f-h">Toronto</p>
-        <p class="f-small">Small businesses and nonprofits across the GTA and the Caribbean, and anywhere a call can reach. Speaker for <a href="${L('speaking/')}">Jays Care Foundation, YRDSB and NACCA</a>. Writes <a href="${SITE.newsletter.substack}" target="_blank" rel="noopener">${SITE.newsletter.name}</a>.</p>
-        <p class="f-small"><a href="mailto:${SITE.email}">${SITE.email}</a></p>
+      <div class="f-reach">
+        <p class="f-h">Toronto and the Caribbean</p>
+        <ul>
+          <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
+          ${SITE.linkedinUrl ? `<li><a href="${SITE.linkedinUrl}" target="_blank" rel="noopener me">LinkedIn</a></li>` : ''}
+          <li><a href="${SITE.newsletter.substack}" target="_blank" rel="noopener">${SITE.newsletter.name}</a></li>
+        </ul>
         <button class="btn btn-line on-panel btn-sm" type="button" data-open-app>Get the app</button>
       </div>
     </div>
