@@ -3,9 +3,9 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // The question box offers one common answer at a time. It moves on by itself until someone
-  // points at it, focuses it, or starts typing. The round button shows the next one straight away.
+  // points at it, focuses it, or starts typing. site.js puts a tapped answer in the box.
   Array.prototype.forEach.call(document.querySelectorAll('[data-answers]'), function (box) {
-    var items = Array.prototype.slice.call(box.querySelectorAll('.ans')), next = box.querySelector('.ans-next');
+    var items = Array.prototype.slice.call(box.querySelectorAll('.ans'));
     var field = box.closest('form').querySelector('textarea'), i = 0, hold = false;
     function go(n) {
       items[i].classList.remove('on');
@@ -14,7 +14,6 @@
     }
     box.addEventListener('pointerenter', function () { hold = true; });
     box.addEventListener('pointerleave', function () { hold = false; });
-    next.addEventListener('click', function () { go(i + 1); });
     setInterval(function () {
       if (hold || document.hidden || field.value || box.contains(document.activeElement)) return;
       go(i + 1);

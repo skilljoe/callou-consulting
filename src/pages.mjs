@@ -1,6 +1,6 @@
 // Page bodies. Each function returns a page object for layout.render().
 import { SITE, SERVICES, WORK, VENTURES, ARTICLES, FAQ, CAREER, TALKS, SPEAKING_INTRO, SPEAKING_TOPICS, NONPROFITS, FORM } from './data.mjs';
-import { TOOLS, ANSWERS, toolFor } from './tools.mjs';
+import { TOOLS, ANSWERS, toolFor, tryTool } from './tools.mjs';
 import { esc, linker, abs, svc, wrk, book, cover, caseShots, ARROW, ARROW_OUT, faqNode, businessNode, personNode, websiteNode } from './layout.mjs';
 
 // Drafts never reach a page: every list of articles goes through this.
@@ -38,7 +38,7 @@ function hero(L, { title, lede, actions = '', aside = '', cls = '' }) {
 </section>`;
 }
 
-const PRIVACY_UPDATED = '2026-12-17';
+const PRIVACY_UPDATED = '2026-12-23';
 const lines = (arr) => arr.map((t, i) => `<span class="line"><span style="--i:${i}">${t}</span></span>`).join(' ');
 
 // The atom in the page heroes. The markup is a still drawing (three orbits around a nucleus), so it
@@ -76,13 +76,12 @@ function faqList(items, id = 'faq') {
 </div>`;
 }
 
-// The four services as cards: number, name, one line answer. Used on home and on /services/.
+// The four services as cards: name, one line answer, link. Used on home and on /services/.
 function serviceCards(L) {
   return `<ol class="svc-cards">
       ${SERVICES.map((s, i) => `<li class="rv" style="--d:${i % 2}">
         <a class="svc-card" href="${L(`services/${s.slug}/`)}">
-          ${s.tag ? `<span class="sc-top"><span class="pill">${esc(s.tag)}</span></span>` : ''}
-          <span class="sc-name">${esc(s.name)}</span>
+          <span class="sc-name">${esc(s.short)}</span>
           <span class="sc-desc">${esc(s.answer)}</span>
           <span class="sc-go">How it works <span class="sc-arrow" aria-hidden="true">${ARROW}</span></span>
         </a>
@@ -174,14 +173,20 @@ export function home() {
     ['website', 'Our website does not bring work in', 'websites', 'A website that earns its keep', 'A good site has one clear job on every page and loads fast on a phone. We build that, then add the installable app, so your business sits on your customer’s home screen with no App Store in between.', 'cara-burke', 'The Cara Burke site is live at her own domain with booking forms and a working contact path.'],
   ];
 
-  // The question box in the hero: four common answers, shown one at a time inside the box, each one
-  // linked to the free check that fits.
+  // The question box in the hero. Four common answers take turns inside it: tapping one puts it in the box.
+  // Sending emails the words to us and shows the matching reply in place (assets/home.js). `words` is the
+  // pattern that picks a reply: the entry with the most matches wins, and ASK_ELSE answers everything else.
   const ASK = [
-    ['It all runs through one person', 'operations-check'],
-    ['Our spreadsheet is breaking', 'spreadsheet-or-system'],
-    ['Same tasks, every single week', 'hours-back'],
-    ['Our website brings in nothing', 'website-check'],
+    { say: 'It all runs through one person', tool: 'operations-check', words: 'one person|mess|process|staff|team|hir(e|ing)|overwhelm|busy|organi[sz]|through me|on my own|handoff|communicat', reply: 'That usually starts with how the work moves, not with software. We would map where it waits on one person, then agree who can decide what.' },
+    { say: 'Our spreadsheet is breaking', tool: 'spreadsheet-or-system', words: 'spreadsheets?|excel|google sheets?|apps?\\b|software|system|book(ing|ings|s)?\\b|inventory|stock|point of sale|portal|database|crm|tools?\\b', reply: 'That is often the point where a team has outgrown its tools. We would look at how the work flows first, then decide whether a system is worth building.' },
+    { say: 'Same tasks, every single week', tool: 'hours-back', words: 'ai\\b|automat|repetit|same tasks?|every (single )?(day|week|month)|manual|by hand|data|reports?\\b|paperwork|admin|hours', reply: 'Repeated work is a good place to look for hours. We would list what gets done by hand each week, then see what could run on its own.' },
+    { say: 'Our website brings in nothing', tool: 'website-check', words: 'web ?sites?|sites?\\b|seo\\b|google|online|leads?\\b|landing page|customers|marketing|visitors', reply: 'We would start with the one job your website has to do, then look at where visitors lose interest.' },
   ];
+  const ASK_ELSE = 'Good place to start. We would listen to how the work runs today, then agree on what to change first.';
+  const askReplies = JSON.stringify([
+    ...ASK.map((a) => ({ words: a.words, reply: a.reply, href: L(`tools/${a.tool}/`), link: tryTool(TOOLS.find((t) => t.slug === a.tool)) })),
+    { words: '', reply: ASK_ELSE, href: L('tools/'), link: 'Try a free check' },
+  ]);
   // Proof strip: real clients, stages and programs. Each logo is the organization's own file, downloaded
   // from its own site (Dec 2026), never redrawn: YRDSB www2.yrdsb.ca, Osgoode www.osgoode.yorku.ca,
   // Obsidi obsidi.com, SkillHat skillhat.ca, Jays Care from its page on mlb.com (jayscare.com redirects there).
@@ -224,17 +229,28 @@ export function home() {
     <div class="hh-main">
       <h1 class="hero-h"><span class="line">Your partner for</span> <span class="line"><em><span class="swap" data-swap="4800">${['the plan.', 'the systems.', 'the software.', 'what comes next.'].map((t, i, a) => `<span${i === a.length - 1 ? ' class="on"' : ' aria-hidden="true"'}>${t}</span>`).join('')}</span></em></span></h1>
       <p class="hero-lede">Ready for more customers, a bigger team or a second location? We sort out how the business runs, then build the software and AI tools that get it there.</p>
-      <form class="ask" action="${L('contact/')}" method="get" data-ask>
+      <div class="ask" data-ask data-replies="${esc(askReplies)}" data-contact="${L('contact/')}">
+      <form class="ask-form" action="${L('contact/')}" method="get">
         <label for="ask-t">What is slowing your business down?</label>
         <textarea id="ask-t" name="message" rows="1" maxlength="5000" placeholder="Tell us in your own words"></textarea>
         <div class="ask-row">
           <div class="ans-box" data-answers role="group" aria-label="Or start from a common answer">
-            <div class="ans-stack">${ASK.map(([label, slug], i) => `<a class="ans${i ? '' : ' on'}" href="${L(`tools/${slug}/`)}">${esc(label)}<span class="sr-only">: take the free check</span>${ARROW}</a>`).join('')}</div>
-            <button class="ans-next" type="button" aria-label="Show another answer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.2M20 5v6h-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="ans-stack">${ASK.map((a, i) => `<button class="ans${i ? '' : ' on'}" type="button">${esc(a.say)}</button>`).join('')}</div>
           </div>
-          <button class="ask-go" type="submit" aria-label="Send this to us on the contact page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="ask-go" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
+        <div class="cf-hp" aria-hidden="true"><label for="ask-hp">Leave this empty</label><input type="text" id="ask-hp" tabindex="-1" autocomplete="off" /></div>
       </form>
+      <div class="ask-chat" hidden>
+        <p class="ask-said"></p>
+        <div class="ask-reply" tabindex="-1"><p></p><a href="${L('tools/')}"></a></div>
+        <form class="ask-mail" novalidate>
+          <label for="ask-e">Where should Joel reply?</label>
+          <div class="ask-mail-row"><input type="email" id="ask-e" autocomplete="email" placeholder="you@yourbusiness.com" maxlength="200" aria-describedby="ask-status" /><button class="btn btn-primary btn-sm" type="submit">Send</button></div>
+        </form>
+        <p class="ask-status" id="ask-status" role="status" aria-live="polite"></p>
+      </div>
+      </div>
       <p class="ask-foot">Rather talk it through? ${book('Book a call', '')}</p>
     </div>
   </div>
@@ -287,14 +303,19 @@ export function home() {
       <div class="sel-tabs" role="tablist" aria-label="Choose your problem">
         ${problems.map(([id, label], i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span>${esc(label)}</span></button>`).join('\n        ')}
       </div>
+      <div class="sel-nav">
+        <span class="sel-dots" aria-hidden="true">${problems.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span>
+        <button type="button" data-step="-1" aria-label="Previous problem">${ARROW}</button>
+        <button type="button" data-step="1" aria-label="Next problem">${ARROW}</button>
+      </div>
       <div class="sel-panels">
         ${problems.map(([id, , s, h, p, w, proof], i) => `<div class="sel-panel" role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}"${i ? ' hidden' : ''}>
-          <p class="sel-tag">Start with · <a href="${L(`services/${s}/`)}">${esc(svc(s).name)}</a></p>
+          <p class="sel-tag">Start with · <a href="${L(`services/${s}/`)}">${esc(svc(s).short)}</a></p>
           <h3>${esc(h)}</h3>
           <p>${esc(p)}</p>
           <p class="sel-proof"><span>Proof</span> ${esc(proof)} <a href="${L(`work/${w}/`)}">${esc(wrk(w).name)} case study ${ARROW}</a></p>
           <div class="cta-row">${book('Book a call about this', 'btn btn-primary btn-sm')}<a class="btn btn-line on-panel btn-sm" href="${L(`services/${s}/`)}">How we do it</a></div>
-          ${toolFor(s) ? `<p class="sel-tool">Not ready to talk? <a href="${L(`tools/${toolFor(s).slug}/`)}">Try the free ${esc(toolFor(s).short.toLowerCase())}</a></p>` : ''}
+          ${toolFor(s) ? `<p class="sel-tool"><a href="${L(`tools/${toolFor(s).slug}/`)}">${esc(tryTool(toolFor(s)))}</a></p>` : ''}
         </div>`).join('\n        ')}
       </div>
     </div>
@@ -1038,8 +1059,9 @@ ${block('Who we are', 'One business, <em>one inbox.</em>', `
       <p class="lead">This site belongs to Callou Consulting, run by Joel Callou in Toronto, Ontario.</p>
       <p>Joel is responsible for any personal information the site collects. Questions about this policy go to <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>`)}
 ${block('What we collect', 'Only what <em>you send us.</em>', `
-      <p class="lead">We collect personal information in two places, and only when you press send.</p>
+      <p class="lead">We collect personal information in three places, and only when you press send.</p>
       <ul>
+        <li><strong>The question box</strong> on the <a href="${L('')}">home page</a>: the words you send, and your email address if you add it for a reply.</li>
         <li><strong>The contact form</strong> on the <a href="${L('contact/')}">contact page</a>: your name, your email address and your message.</li>
         <li><strong>The free tools</strong> on the <a href="${L('tools/')}">tools pages</a>: if you choose to send your result, your name, your email, your organization if you add it, your answers and result, and the page you sent it from. If you only use a tool and do not send the result, your answers stay in your browser and never reach us.</li>
       </ul>
@@ -1091,9 +1113,9 @@ ${hero(L, {
     <div>
       ${sectionHead('What happens <em>when you book.</em>')}
       <ol class="mini-steps">
-        <li class="rv"><span>01</span><p>You tell us what is not working, in plain language.</p></li>
-        <li class="rv"><span>02</span><p>We talk through whether it is a process problem, a tools problem, or both.</p></li>
-        <li class="rv"><span>03</span><p>You leave with a clear next step, whether or not it involves us.</p></li>
+        <li class="rv"><p>You tell us what is not working, in plain language.</p></li>
+        <li class="rv"><p>We talk through whether it is a process problem, a tools problem, or both.</p></li>
+        <li class="rv"><p>You leave with a clear next step, whether or not it involves us.</p></li>
       </ol>
     </div>
     <form class="cform rv" id="cform" action="${esc(FORM.endpoint)}" method="post" data-endpoint="${esc(FORM.endpoint)}" novalidate>${FORM.key ? `

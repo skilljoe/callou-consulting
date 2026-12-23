@@ -7,7 +7,7 @@
     var body = {}, k;
     for (k in fields) body[k] = fields[k];
     if (S.formKey) {
-      body.access_key = S.formKey; body.subject = subject; body.from_name = 'joelcallou.com'; body.replyto = replyTo;
+      body.access_key = S.formKey; body.subject = subject; body.from_name = 'joelcallou.com'; if (replyTo) body.replyto = replyTo;
     } else {
       body._subject = subject; body._replyto = replyTo; body._template = 'table'; body._captcha = 'false'; body._honey = '';
     }
@@ -127,13 +127,79 @@
 
   }
 
-  // The home question box. Sending goes to the contact page with the words carried over.
-  $$('[data-ask]').forEach(function (form) {
-    var t = form.querySelector('textarea');
-    var empty = function () { form.classList.toggle('is-empty', !t.value.trim()); };
-    t.addEventListener('input', function () { empty(); t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; });
-    t.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.submit(); } });
-    form.addEventListener('submit', function (e) { if (!t.value.trim()) { e.preventDefault(); t.focus(); } });
+  // Sends one message to the form service. Resolves when it is accepted, rejects when it is not or takes too long.
+  S.send = function (fields, subject, replyTo) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 45000);
+    return fetch(S.formEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: S.formBody(fields, subject, replyTo),
+      signal: ctl ? ctl.signal : undefined,
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || 'Request failed');
+      });
+    }).then(function () { clearTimeout(timer); }, function (e) { clearTimeout(timer); throw e; });
+  };
+
+  // The home question box. Sending emails the words to us, answers on the spot and asks where to reply.
+  // Nothing leaves the page, and if a send fails the words are one tap away on the contact form.
+  $$('[data-ask]').forEach(function (box) {
+    var form = box.querySelector('.ask-form'), t = form.querySelector('textarea'), chat = box.querySelector('.ask-chat');
+    var mail = box.querySelector('.ask-mail'), email = mail.querySelector('input'), status = box.querySelector('.ask-status');
+    var replies = JSON.parse(box.dataset.replies), words = '';
+    var pick = function (text) {
+      var best = replies[replies.length - 1], most = 0;
+      replies.forEach(function (r) {
+        var n = r.words ? (text.match(new RegExp('\\b(' + r.words + ')', 'gi')) || []).length : 0;
+        if (n > most) { most = n; best = r; }
+      });
+      return best;
+    };
+    var say = function (text) { status.textContent = text; };
+    var failed = function () {
+      status.textContent = 'That did not send. ';
+      var a = document.createElement('a');
+      a.href = box.dataset.contact + '?message=' + encodeURIComponent(words);
+      a.textContent = 'Use the contact form';
+      status.appendChild(a);
+    };
+    var empty = function () { box.classList.toggle('is-empty', !t.value.trim()); };
+    var fit = function () { empty(); t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
+    t.addEventListener('input', fit);
+    $$('.ans', form).forEach(function (b) { b.addEventListener('click', function () { t.value = b.textContent; fit(); form.querySelector('.ask-go').focus(); }); });
+    t.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.querySelector('.ask-go').click(); } });
+    form.addEventListener('submit', function (e) {
+      words = t.value.trim();
+      if (!words) { e.preventDefault(); t.focus(); return; }
+      if (!window.fetch || !S.formEndpoint) return; // very old browsers go to the contact form instead
+      e.preventDefault();
+      if (form.querySelector('.cf-hp input').value) return; // a bot filled the hidden field
+      var r = pick(words), reply = chat.querySelector('.ask-reply'), link = reply.querySelector('a');
+      chat.querySelector('.ask-said').textContent = words;
+      reply.querySelector('p').textContent = r.reply;
+      link.href = r.href; link.textContent = r.link;
+      form.hidden = true; chat.hidden = false;
+      reply.focus({ preventScroll: true });
+      say('Sending to Joel…');
+      S.send({ message: words, page: 'Home page question box' }, 'Website question: ' + words.replace(/\s+/g, ' ').slice(0, 70)).then(function () {
+        if (!mail.dataset.used) say('Joel has your message.');
+      }, function () { if (!mail.dataset.used) failed(); });
+    });
+    mail.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var to = email.value.trim(), btn = mail.querySelector('button');
+      var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(to);
+      email.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (!ok) { say('Please add an email address we can reply to.'); email.focus(); return; }
+      mail.dataset.used = '1'; btn.disabled = true;
+      say('Sending…');
+      S.send({ email: to, message: words, page: 'Home page question box' }, 'Reply requested by ' + to, to).then(function () {
+        mail.hidden = true;
+        say('Thanks. Joel will reply to ' + to + '.');
+      }, function () { btn.disabled = false; failed(); });
+    });
     empty();
   });
 
@@ -295,14 +361,37 @@
 
   // Problem selector (tabs)
   var tabs = $$('.sel-tabs [role="tab"]');
-  function select(t, focus) {
+  // On a phone the tabs are a row of cards: swiping to one picks it, and the dots and arrows follow.
+  var strip = document.querySelector('.sel-tabs'), nav = document.querySelector('.sel-nav');
+  var slides = function () { return strip.scrollWidth > strip.clientWidth + 4; };
+  var spot = function (t) { return Math.min(t.offsetLeft - tabs[0].offsetLeft, strip.scrollWidth - strip.clientWidth); };
+  function select(t, focus, stay) {
+    if (nav) {
+      $$('.sel-dots i', nav).forEach(function (d, i) { d.classList.toggle('on', tabs[i] === t); });
+      $$('[data-step]', nav).forEach(function (b) { b.disabled = !tabs[tabs.indexOf(t) + (+b.dataset.step)]; });
+    }
+    if (!stay && slides()) strip.scrollTo({ left: spot(t), behavior: reduce ? 'auto' : 'smooth' });
     tabs.forEach(function (x) {
       var on = x === t;
       x.setAttribute('aria-selected', on ? 'true' : 'false');
       x.tabIndex = on ? 0 : -1;
       document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
     });
-    if (focus) t.focus();
+    if (focus) t.focus({ preventScroll: slides() });
+  }
+  if (strip && nav && tabs.length) {
+    var current = function () { return tabs.filter(function (x) { return x.getAttribute('aria-selected') === 'true'; })[0]; };
+    var settle;
+    strip.addEventListener('scroll', function () {
+      clearTimeout(settle);
+      settle = setTimeout(function () {
+        if (!slides()) return;
+        var near = tabs.reduce(function (a, b) { return Math.abs(spot(b) - strip.scrollLeft) < Math.abs(spot(a) - strip.scrollLeft) ? b : a; });
+        if (near !== current()) select(near, false, true);
+      }, 120);
+    }, { passive: true });
+    $$('[data-step]', nav).forEach(function (b) { b.addEventListener('click', function () { var n = tabs[tabs.indexOf(current()) + (+b.dataset.step)]; if (n) select(n); }); });
+    nav.querySelector('[data-step="-1"]').disabled = true;
   }
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { select(t); });
