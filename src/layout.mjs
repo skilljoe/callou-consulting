@@ -13,7 +13,7 @@ const VER = { css: ver('site.css'), js: ver('site.js'), tcss: ver('tools.css'), 
 // so any script injected into a page is refused. The form posts only to the form service.
 const INLINE = {
   js: "document.documentElement.classList.replace('no-js','js')",
-  rules: '{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}',
+  rules: '{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*"}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}',
   site: `window.SITE=${JSON.stringify({ bookingUrl: SITE.bookingUrl, email: SITE.email, formEndpoint: FORM.endpoint, formKey: FORM.key })}`,
 };
 const sha = (t) => `'sha256-${createHash('sha256').update(t).digest('base64')}'`;
