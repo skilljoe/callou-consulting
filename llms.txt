@@ -52,6 +52,7 @@
 - [Five signs your small business has outgrown spreadsheets](https://joelcallou.com/insights/outgrown-spreadsheets/): The spreadsheet is not the problem. The problem is when three people edit it, nobody trusts it, and the business runs on whoever remembers what changed.
 - [How a Toronto nonprofit can use AI without losing the human touch](https://joelcallou.com/insights/ai-for-toronto-nonprofits/): The best use of AI in a small organization is boring on purpose: the summary written, the follow up sent, the number found. Your people keep the judgment.
 - [Your nonprofit already uses AI. Here is the policy it needs.](https://joelcallou.com/insights/nonprofit-ai-policy/): Most Canadian nonprofits use AI, and most of those have no rules for it. A good policy fits on two pages and answers seven plain questions.
+- [AI use in Canadian business, 2026: the Statistics Canada numbers](https://joelcallou.com/insights/ai-adoption-canada/): In spring 2026, 19.2% of Canadian businesses used AI to make products or deliver services, up from 6.1% in 2024. The figures by industry, size and kind of AI, from Statistics Canada.
 
 ## Contact
 

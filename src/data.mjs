@@ -579,6 +579,108 @@ export const ARTICLES = [
 <p>It is a starting point, not legal advice. If you hold health, child welfare or immigration records, have a lawyer or a privacy officer read it before you adopt it.</p>`,
   },
   {
+    slug: 'ai-adoption-canada',
+    title: 'AI use in Canadian business, 2026: the Statistics Canada numbers',
+    question: 'How many Canadian businesses actually use AI?',
+    teaser: 'In spring 2026, 19.2% of Canadian businesses used AI to make products or deliver services, up from 6.1% in 2024. The figures by industry, size and kind of AI, from Statistics Canada.',
+    topic: 'Data',
+    services: ['ai-and-data', 'business-consulting'],
+    work: [],
+    status: 'published',
+    date: '2026-12-29',
+    body: `<p>About one in five. In spring 2026, <strong>19.2%</strong> of Canadian businesses said they had used AI to make products or deliver services in the past 12 months. That is up from 12.2% a year earlier and 6.1% in 2024. A quarter of businesses, <strong>25.2%</strong>, plan to use it in the next 12 months.</p>
+<p>Every figure on this page comes from Statistics Canada's Canadian Survey on Business Conditions. Sources and survey dates are at the bottom. We update the page when Statistics Canada publishes a new quarter.</p>
+<h2>AI use over three years</h2>
+<div class="table-wrap"><table>
+<caption>Share of businesses in Canada</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">2026</th></tr></thead>
+<tbody>
+<tr><th scope="row">Used AI in the past 12 months (second quarter)</th><td class="num">6.1%</td><td class="num">12.2%</td><td class="num">19.2%</td></tr>
+<tr><th scope="row">Plan to use AI in the next 12 months (third quarter)</th><td class="num">10.6%</td><td class="num">14.5%</td><td class="num">25.2%</td></tr>
+<tr><th scope="row">Not planning to use AI (third quarter)</th><td class="num">71.8%</td><td class="num">66.7%</td><td class="num">52.7%</td></tr>
+<tr><th scope="row">Unsure (third quarter)</th><td class="num">17.6%</td><td class="num">18.9%</td><td class="num">22.1%</td></tr>
+</tbody>
+</table></div>
+<p>City businesses are about twice as likely to use AI as rural ones: 21.0% against 9.9% in 2026. In 2026, 40.0% of businesses said AI is not relevant to them.</p>
+<h2>Which industries use it</h2>
+<p>Information and cultural industries lead at 42.3%, then finance and insurance at 40.4%, and professional, scientific and technical services at 32.4%. The lowest are agriculture, forestry, fishing and hunting at 4.5%, wholesale trade at 7.9% and construction at 9.2%. These are second-quarter 2026 figures.</p>
+<p>Plans are rising fastest in industries that barely used AI before. Construction went from 3.2% planning to use it in 2024 to 18.3% in 2026.</p>
+<div class="table-wrap"><table>
+<caption>Plan to use AI in the next 12 months, by industry (third quarter)</caption>
+<thead><tr><th scope="col">Industry</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">2026</th></tr></thead>
+<tbody>
+<tr><th scope="row">Professional, scientific and technical services</th><td class="num">24.6%</td><td class="num">26.3%</td><td class="num">54.8%</td></tr>
+<tr><th scope="row">Information and cultural industries</th><td class="num">29.7%</td><td class="num">38.6%</td><td class="num">48.0%</td></tr>
+<tr><th scope="row">Finance and insurance</th><td class="num">17.9%</td><td class="num">31.5%</td><td class="num">35.5%</td></tr>
+<tr><th scope="row">Health care and social assistance</th><td class="num">11.4%</td><td class="num">23.2%</td><td class="num">33.8%</td></tr>
+<tr><th scope="row">Arts, entertainment and recreation</th><td class="num">18.5%</td><td class="num">15.2%</td><td class="num">24.5%</td></tr>
+<tr><th scope="row">Manufacturing</th><td class="num">13.1%</td><td class="num">7.2%</td><td class="num">24.4%</td></tr>
+<tr><th scope="row">Real estate and rental and leasing</th><td class="num">13.0%</td><td class="num">24.4%</td><td class="num">23.6%</td></tr>
+<tr><th scope="row">Administrative and support, waste management and remediation</th><td class="num">12.7%</td><td class="num">11.6%</td><td class="num">19.6%</td></tr>
+<tr><th scope="row">Construction</th><td class="num">3.2%</td><td class="num">9.2%</td><td class="num">18.3%</td></tr>
+<tr><th scope="row">Accommodation and food services</th><td class="num">6.0%</td><td class="num">14.8%</td><td class="num">17.4%</td></tr>
+<tr><th scope="row">Wholesale trade</th><td class="num">12.2%</td><td class="num">7.8%</td><td class="num">16.8%</td></tr>
+<tr><th scope="row">Other services (except public administration)</th><td class="num">6.5%</td><td class="num">8.7%</td><td class="num">16.7%</td></tr>
+<tr><th scope="row">Retail trade</th><td class="num">5.1%</td><td class="num">5.7%</td><td class="num">16.0%</td></tr>
+<tr><th scope="row">Mining, quarrying, and oil and gas extraction</th><td class="num">4.6%</td><td class="num">3.4%</td><td class="num">14.8%</td></tr>
+<tr><th scope="row">Agriculture, forestry, fishing and hunting</th><td class="num">4.8%</td><td class="num">4.9%</td><td class="num">13.2%</td></tr>
+<tr><th scope="row">Transportation and warehousing</th><td class="num">4.2%</td><td class="num">6.6%</td><td class="num">8.0%</td></tr>
+</tbody>
+</table></div>
+<h2>Small businesses and large ones</h2>
+<p>In 2026, 27.8% of businesses with 100 or more employees used AI, against 19.9% of businesses with 1 to 4 employees. The smallest businesses were also the most likely to call AI not relevant: 41.4%, against 21.3% of the largest.</p>
+<div class="table-wrap"><table>
+<caption>Plan to use AI in the next 12 months, by number of employees (third quarter)</caption>
+<thead><tr><th scope="col">Employees</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">2026</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 to 4</th><td class="num">10.2%</td><td class="num">14.2%</td><td class="num">25.6%</td></tr>
+<tr><th scope="row">5 to 19</th><td class="num">10.0%</td><td class="num">14.4%</td><td class="num">21.0%</td></tr>
+<tr><th scope="row">20 to 99</th><td class="num">12.6%</td><td class="num">15.0%</td><td class="num">32.8%</td></tr>
+<tr><th scope="row">100 or more</th><td class="num">20.0%</td><td class="num">20.5%</td><td class="num">37.5%</td></tr>
+</tbody>
+</table></div>
+<p>Younger businesses use AI more. Businesses 3 to 10 years old led at 25.0%, and businesses more than 20 years old were lowest at 15.0%.</p>
+<h2>What they use it for</h2>
+<div class="table-wrap"><table>
+<caption>Kind of AI used, among businesses that used AI (second quarter)</caption>
+<thead><tr><th scope="col">Kind of AI</th><th scope="col">2025</th><th scope="col">2026</th></tr></thead>
+<tbody>
+<tr><th scope="row">Data analytics</th><td class="num">26.4%</td><td class="num">36.6%</td></tr>
+<tr><th scope="row">Text analytics</th><td class="num">35.7%</td><td class="num">34.5%</td></tr>
+<tr><th scope="row">Virtual agents or chat bots</th><td class="num">24.8%</td><td class="num">28.2%</td></tr>
+<tr><th scope="row">Natural language processing</th><td class="num">23.1%</td><td class="num">27.0%</td></tr>
+<tr><th scope="row">Large language models</th><td class="num">19.1%</td><td class="num">24.8%</td></tr>
+<tr><th scope="row">Speech or voice recognition</th><td class="num">20.0%</td><td class="num">20.6%</td></tr>
+<tr><th scope="row">Marketing automation</th><td class="num">23.1%</td><td class="num">19.8%</td></tr>
+<tr><th scope="row">Machine learning</th><td class="num">18.6%</td><td class="num">18.2%</td></tr>
+<tr><th scope="row">Recommendation systems</th><td class="num">14.0%</td><td class="num">17.9%</td></tr>
+<tr><th scope="row">Decision-making systems based on AI</th><td class="num">5.7%</td><td class="num">13.7%</td></tr>
+</tbody>
+</table></div>
+<p>Among businesses planning to use AI in the next year, large language models jumped from 9.3% in 2024 to 39.3% in 2026, close behind data analytics at 41.7%.</p>
+<h2>What holds businesses back</h2>
+<ul>
+<li><strong>Cybersecurity or privacy:</strong> the top barrier, named by 13.4% of businesses, and by 30.0% of businesses with 100 or more employees.</li>
+<li><strong>Cost:</strong> second, at 10.6%, and highest for businesses with 20 to 99 employees at 15.1%.</li>
+<li><strong>Training:</strong> 44.4% of businesses using AI changed how they train or staff. 32.0% trained existing employees. Among businesses with 1 to 4 employees, 24.0% did.</li>
+</ul>
+<h2>What this means for a small business</h2>
+<p>Most small businesses are still deciding. If you are one of them, you are not behind, but the gap is opening in your industry too. The useful first step is the same one we take with every client: pick one task that eats hours every week, try AI on that task alone, and measure the time it gives back. Our free <a href="../../tools/hours-back/">hours back estimator</a> does that sum for you.</p>
+<h2>How the survey works</h2>
+<ul>
+<li>The Canadian Survey on Business Conditions asks businesses each quarter about the conditions they face. AI questions are asked in the second quarter (use) and third quarter (plans).</li>
+<li>"Used AI" means used it to produce goods or deliver services in the 12 months before the survey.</li>
+<li>The 2026 second-quarter survey was collected from April 1 to May 6, 2026. The third-quarter survey was collected from July 2 to August 6, 2026, with 9,601 businesses and organizations responding.</li>
+<li>Figures are shares of businesses, not of workers or revenue.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li>Statistics Canada, <a href="https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026010-eng.htm" rel="noopener">Analysis on artificial intelligence use by businesses in Canada, second quarter of 2026</a>, released June 11, 2026.</li>
+<li>Statistics Canada, <a href="https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026013-eng.htm" rel="noopener">Analysis on planned use of artificial intelligence by businesses in Canada, third quarter of 2026</a>, released October 1, 2026.</li>
+</ul>
+<p>To cite this page: Callou Consulting, “AI use in Canadian business, 2026: the Statistics Canada numbers,” joelcallou.com, updated December 29, 2026.</p>`,
+  },
+  {
     slug: 'custom-web-app-cost-toronto',
     title: 'What a custom web app costs in Toronto, and when it is not worth it',
     question: 'How much should I budget?',

@@ -1,130 +1,134 @@
 {
   "": {
-    "hash": "8fdfe291fb535410",
+    "hash": "2a2c7112f7a7a126",
     "date": "2026-12-29"
   },
   "about/": {
-    "hash": "a452720825ffb5eb",
+    "hash": "5245fd96ecc21015",
     "date": "2026-12-29"
   },
   "contact/": {
-    "hash": "75a0ddcad3b8e589",
+    "hash": "2bb27c46ec5d7001",
     "date": "2026-12-29"
   },
   "insights/": {
-    "hash": "24abe47ebf6e5f7b",
+    "hash": "e67b8852b13c5d62",
+    "date": "2026-12-29"
+  },
+  "insights/ai-adoption-canada/": {
+    "hash": "b0df55622a8c2376",
     "date": "2026-12-29"
   },
   "insights/ai-for-toronto-nonprofits/": {
-    "hash": "decce0724fc619a7",
+    "hash": "dc0ca1d5a71cf733",
     "date": "2026-12-29"
   },
   "insights/nonprofit-ai-policy/": {
-    "hash": "75e64057bcd829ec",
+    "hash": "d95a41567db65fe4",
     "date": "2026-12-29"
   },
   "insights/outgrown-spreadsheets/": {
-    "hash": "04215f6a1b4d38ee",
+    "hash": "7f6f6165519c45ba",
     "date": "2026-12-29"
   },
   "insights/the-process-was-the-product/": {
-    "hash": "42f11de1a9323bbd",
+    "hash": "9e6678cb2f13157e",
     "date": "2026-12-29"
   },
   "privacy/": {
-    "hash": "c1ea706a8253b1ac",
+    "hash": "3ea0f44eb7649151",
     "date": "2026-12-29"
   },
   "services/": {
-    "hash": "4148d196bf71ad52",
+    "hash": "b73a34b0efd20cb0",
     "date": "2026-12-29"
   },
   "services/ai-and-data/": {
-    "hash": "1eee40c43a9deb38",
+    "hash": "7991dea5f9a1f92d",
     "date": "2026-12-29"
   },
   "services/business-consulting/": {
-    "hash": "c6def087efc13624",
+    "hash": "51ed257794ae12ef",
     "date": "2026-12-29"
   },
   "services/custom-software/": {
-    "hash": "ba888a047ff1dec4",
+    "hash": "e453cc3ae17914fd",
     "date": "2026-12-29"
   },
   "services/nonprofits/": {
-    "hash": "b8620434d51e4fc6",
+    "hash": "6fda0bdccfbdbb9c",
     "date": "2026-12-29"
   },
   "services/websites/": {
-    "hash": "b417aa426a582174",
+    "hash": "47e3b189b0701b61",
     "date": "2026-12-29"
   },
   "speaking/": {
-    "hash": "9e0cbc047c7119c4",
+    "hash": "942b94bd1a0a82f9",
     "date": "2026-12-29"
   },
   "speaking/black-history-month/": {
-    "hash": "7d041c94ba2a494b",
+    "hash": "adbe4659ddc1628b",
     "date": "2026-12-29"
   },
   "tools/": {
-    "hash": "83a1e23b1c631176",
+    "hash": "84ecc8c27b0521e2",
     "date": "2026-12-29"
   },
   "tools/ai-policy/": {
-    "hash": "b3ce41914445cbd3",
+    "hash": "46b0364023c7aee9",
     "date": "2026-12-29"
   },
   "tools/hours-back/": {
-    "hash": "c4861a0da41744fc",
+    "hash": "f6400b3bcaf551d6",
     "date": "2026-12-29"
   },
   "tools/operations-check/": {
-    "hash": "8cd83e26a17a9346",
+    "hash": "053c6f1b423fba5c",
     "date": "2026-12-29"
   },
   "tools/spreadsheet-or-system/": {
-    "hash": "6cf6216a7efcd628",
+    "hash": "3ae559b64fb5e0ca",
     "date": "2026-12-29"
   },
   "tools/website-check/": {
-    "hash": "e2480056d9aee4d9",
+    "hash": "f93186fca34deb2d",
     "date": "2026-12-29"
   },
   "website-by-callou/": {
-    "hash": "52ec3ffc2ab5636d",
+    "hash": "8b6d5052e45db09e",
     "date": "2026-12-29"
   },
   "work/": {
-    "hash": "c0e508e9bb980d27",
+    "hash": "8fe2bc084015b03e",
     "date": "2026-12-29"
   },
   "work/cara-burke/": {
-    "hash": "9dd147396583162f",
+    "hash": "43c05ae23d0a927e",
     "date": "2026-12-29"
   },
   "work/clearance-club/": {
-    "hash": "e923960196217c64",
+    "hash": "db830e6d6664a232",
     "date": "2026-12-29"
   },
   "work/demand-trades/": {
-    "hash": "07347fa30844dfd0",
+    "hash": "dc21a34fe2d72e54",
     "date": "2026-12-29"
   },
   "work/openpinna/": {
-    "hash": "1251a09c9695d4c6",
+    "hash": "03796e020c76b0e2",
     "date": "2026-12-29"
   },
   "work/quickpos/": {
-    "hash": "5b9f09c5168d44e4",
+    "hash": "8103e143d39b32b5",
     "date": "2026-12-29"
   },
   "work/rebuildmeconnect/": {
-    "hash": "167743372d1c39aa",
+    "hash": "b9641a1d61b47aa5",
     "date": "2026-12-29"
   },
   "work/spanvo/": {
-    "hash": "8bc25471ab3afd5c",
+    "hash": "d8fc03b19b82d4bd",
     "date": "2026-12-29"
   }
 }

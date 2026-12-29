@@ -319,6 +319,7 @@ function footer(L) {
           <li><a href="${L('speaking/')}">Speaking</a></li>
           <li><a href="${L('tools/')}">Free tools</a></li>
           <li><a href="${L('insights/')}">Insights</a></li>
+          <li><a href="${L('insights/ai-adoption-canada/')}">AI adoption data</a></li>
           <li><a href="${L('contact/')}">Contact</a></li>
         </ul>
       </div>
