@@ -437,6 +437,13 @@ a.nt-row:hover .nt-title{color:var(--gold-ink)}
 .article{display:grid;gap:48px}
 @media (min-width:960px){ .article{grid-template-columns:minmax(0,1fr) 300px} }
 .article-body{max-width:38em;color:var(--ink)}
+.table-wrap{overflow-x:auto;margin:0 0 1.6em;-webkit-overflow-scrolling:touch}
+.prose table{width:100%;min-width:30em;border-collapse:collapse;font-size:16px;line-height:1.45;color:var(--ink)}
+.prose caption{caption-side:top;text-align:left;font:400 18px/1.35 var(--serif);color:var(--ink);padding:0 0 10px}
+.prose th,.prose td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.prose thead th{font-weight:600;color:var(--muted);border-bottom-color:var(--ink)}
+.prose tbody th{font-weight:400}
+.prose td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
 
 /* ---------- Contact ---------- */
 .contact-grid{display:grid;gap:48px}
