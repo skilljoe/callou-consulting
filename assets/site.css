@@ -598,6 +598,21 @@ dialog.sheet[open]{animation:sheetUp .6s var(--ease)}
 .cf-status a{color:var(--gold)}
 .cform.sent .cf-fields{display:none}
 
+/* Form feedback: a field or message that needs attention gives one short shake, a sending button gets a soft
+   sheen, and a sent note opens with a honey tick that draws itself. With reduced motion the tick simply appears. */
+.done-mark{display:block;width:40px;height:40px;margin:0 0 12px;fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.btn.is-sending{position:relative;overflow:hidden}
+@media (prefers-reduced-motion:no-preference){
+  .is-shaking{animation:shake .45s var(--ease)}
+  .btn.is-sending::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(250,248,243,.24) 50%,transparent 70%);transform:translateX(-100%);animation:sheen 1.4s ease-in-out infinite;pointer-events:none}
+  .done-mark circle{stroke-dasharray:152;stroke-dashoffset:152;animation:drawTick .6s var(--ease) forwards}
+  .done-mark path{stroke-dasharray:40;stroke-dashoffset:40;animation:drawTick .4s var(--ease) .45s forwards}
+  .cf-status.ok{animation:fadeUp .6s var(--ease) both}
+}
+@keyframes shake{0%,100%{transform:none}18%{transform:translateX(-6px)}36%{transform:translateX(5px)}54%{transform:translateX(-3px)}72%{transform:translateX(1.5px)}}
+@keyframes sheen{to{transform:translateX(100%)}}
+@keyframes drawTick{to{stroke-dashoffset:0}}
+
 /* =====================================================================
    Home: threads and question box, line-up of phones, proof strip, facts, service cards
    ===================================================================== */
