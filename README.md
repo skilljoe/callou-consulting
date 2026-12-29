@@ -15,7 +15,9 @@ Live: https://joelcallou.com/ (GitHub Pages, custom domain set by the `CNAME` fi
 | `/work/rebuildmeconnect/` and three more | One page per case study: problem, build, status, services behind it |
 | `/work/openpinna/`, `/work/demand-trades/`, `/work/clearance-club/` | Ventures: Joel's startup, a Callou Consulting division and his e-commerce store, with milestones |
 | `/about/` | Joel's story, career path, talks, how he works |
-| `/speaking/` | Jays Care Foundation, YRDSB and NACCA talks, topics, formats |
+| `/speaking/` | Jays Care Foundation, YRDSB and NACCA talks, topics, formats, and the organizer kit (`SPEAKER_KIT`) |
+| `/speaking/black-history-month/` | Talks for February events (`BHM` in `src/data.mjs`) |
+| `/tools/` and five more | The free tools, including the AI policy starter |
 | `/insights/` | The Count on Callou newsletter, plus articles once they are published. Drafts never appear on any page |
 | `/contact/` | Booking, the contact form, FAQ |
 | `404.html` | Catches old one-page links |
@@ -47,7 +49,7 @@ After GitHub Pages publishes a change, run `node indexnow.mjs` to tell Bing and 
 ## Things to fill in (search `src/data.mjs` for `TODO(Joel)`)
 
 - **Profiles**: add each new Callou Consulting profile (LinkedIn company page, Google Business Profile, Clutch) to `SITE.profiles` and rebuild. It feeds the business's `sameAs`, which tells AI engines those pages are the same firm.
-- **Domain**: change `SITE.url` and rebuild. Canonical tags, social cards, structured data, sitemap, robots and llms.txt all follow it. Switch `SITE.email` to the domain address at the same time.
+- **Domain**: change `SITE.url` and rebuild. Canonical tags, social cards, structured data, sitemap, robots and llms.txt all follow it. `SITE.email` is hello@joelcallou.com.
 - **LinkedIn**: `SITE.linkedinUrl` drives the LinkedIn links and structured data.
 - **Client quotes**: each case study has a commented-out quote block in `src/pages.mjs`.
 - **Articles**: to publish one, set its `status` to `'published'`, add `date` and `body`, rebuild. It gets its own page with article schema and joins the connection map and the "From the notebook" links.
@@ -60,6 +62,6 @@ Every page has its own title, description, canonical address and structured data
 
 ## Notes
 
-- Written in Joel's voice ("I"), because clients work with Joel directly.
+- Business pages say "we"; About, Speaking, the founder section and the newsletter say "I".
 - No invented testimonials, stats, prices or client results. Talks use only confirmed facts, with no contacts, fees or private quotes.
 - Respects Reduce Motion, works without JavaScript (all content is in the HTML), and passes WCAG AA contrast in light and dark mode.

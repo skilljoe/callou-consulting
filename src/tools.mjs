@@ -116,9 +116,50 @@ export const TOOLS = [
       [0, 'Not pulling its weight', 'Right now the site works more like a business card than a way to bring work in. The good news: the first steps are clear, and many cost nothing but time.'],
     ],
   },
+  {
+    slug: 'ai-policy',
+    service: 'ai-and-data',
+    kind: 'policy',
+    name: 'AI policy starter',
+    short: 'AI policy starter',
+    noun: 'draft',
+    time: 'About 3 minutes',
+    count: '6 questions',
+    title: 'Free AI policy starter for nonprofits',
+    description: 'Answer six questions and get a plain language AI use policy for your nonprofit or small team, ready to edit in Word. Free, no sign-up.',
+    hook: ['Your team already uses AI.', 'Write the rules down.'],
+    blurb: 'Six questions about how your nonprofit or small team works. You get a first draft of an AI use policy in plain language, ready to copy or open in Word, and yours to change.',
+    why: 'Imagine Canada surveyed 963 organizations in 2025. Eighty percent use AI in some way. Of those, 64 percent have no policy and are not working on one.',
+    whyLink: ['Read the Imagine Canada report', 'https://imaginecanada.ca/en/research/ai-report'],
+    // [id, label, the line it adds to the policy, an extra check it calls for]
+    uses: [
+      ['draft', 'Drafting emails, letters and posts', 'Drafting emails, letters and social posts', ''],
+      ['notes', 'Summarizing meetings or notes', 'Summarizing meetings and notes', 'Before a meeting is recorded or transcribed, everyone in it is told and can say no.'],
+      ['find', 'Finding and researching information', 'Finding information and early research', ''],
+      ['grants', 'Grant applications and reports', 'First drafts of grant applications and reports', 'We check each funder\u2019s rules on AI before we use it in an application.'],
+      ['translate', 'Translation', 'Translation', 'A fluent speaker reviews any translation about health, legal matters, safety or someone\u2019s rights.'],
+      ['images', 'Images and design', 'Images and design', 'We never present an AI image as a real person we serve or a real event.'],
+      ['public', 'Answering questions from the public', 'Answering common questions from the public', 'Anyone talking to an AI assistant is told so at the start, and can always reach a person.'],
+      ['match', 'Suggesting programs to clients', 'Suggesting programs or matches for staff to consider', 'AI may suggest a program or a match. A staff member reviews every suggestion and is free to set it aside.'],
+    ],
+    holds: [
+      ['names', 'Client names and contact details', 'Names, contact details or anything else that identifies the people we serve'],
+      ['case', 'Case notes or client files', 'Case notes and client files'],
+      ['health', 'Health information', 'Health information'],
+      ['youth', 'Information about children or youth', 'Information about children and youth'],
+      ['status', 'Immigration or legal status', 'Immigration or legal status'],
+      ['money', 'Donor or payment details', 'Donor and payment details'],
+      ['staff', 'Staff and volunteer records', 'Staff and volunteer records'],
+    ],
+    tools: [
+      ['approved', 'Only tools we have approved'],
+      ['open', 'Any, if nothing private goes in'],
+    ],
+    review: [['six months', 'Every six months'], ['year', 'Every year']],
+  },
 ];
 
 export const toolFor = (serviceSlug) => TOOLS.find((t) => t.service === serviceSlug);
 
 // "Try the free operations check": the link text used wherever a tool is offered in passing.
-export const tryTool = (t) => `Try the free ${t.short.toLowerCase()}${/check|estimat/i.test(t.short) ? '' : t.kind === 'hours' ? ' estimate' : ' check'}`;
+export const tryTool = (t) => `Try the free ${t.short.toLowerCase()}${t.kind === 'policy' || /check|estimat/i.test(t.short) ? '' : t.kind === 'hours' ? ' estimate' : ' check'}`;

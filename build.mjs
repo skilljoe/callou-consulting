@@ -4,7 +4,7 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, SERVICES, WORK, VENTURES, ARTICLES, TALKS, NONPROFITS } from './src/data.mjs';
+import { SITE, SERVICES, WORK, VENTURES, ARTICLES, TALKS, NONPROFITS, BHM } from './src/data.mjs';
 import { render, abs, esc } from './src/layout.mjs';
 import * as P from './src/pages.mjs';
 import { TOOLS } from './src/tools.mjs';
@@ -27,6 +27,7 @@ const pages = [
   ...[...WORK, ...VENTURES].map((w) => P.caseStudy(w)),
   P.aboutPage(),
   P.speakingPage(),
+  P.bhmPage(),
   P.insightsPage(),
   ...ARTICLES.filter((a) => a.status === 'published').map((a) => P.articlePage(a)),
   P.creditPage(),
@@ -116,6 +117,13 @@ ${VENTURES.map((v) => `- [${v.name}](${abs(`work/${v.slug}/`)}): ${v.summary} ${
 ## Speaking
 
 ${TALKS.map((t) => `- [${t.title}](${abs('speaking/#' + t.slug)}): ${t.role}, ${t.orgFull}, ${t.when}.${t.event ? ' ' + t.event + '.' : ''}`).join('\n')}
+
+- [Black History Month talks](${abs('speaking/black-history-month/')}): ${BHM.description}
+- [Bio, introduction and photo for organizers](${abs('speaking/#organizers')})
+
+## Articles
+
+${ARTICLES.filter((a) => a.status === 'published').map((a) => `- [${a.title}](${abs(`insights/${a.slug}/`)}): ${a.teaser}`).join('\n')}
 
 ## Contact
 
