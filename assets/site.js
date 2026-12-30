@@ -13,6 +13,18 @@
     }
     return JSON.stringify(body);
   };
+  // Form feedback, shared with tools.js: one short shake for a field or message that needs attention, and the
+  // honey tick that draws in above a sent note. site.css skips the movement with reduced motion.
+  S.shake = function (els) {
+    (els || []).forEach(function (el) {
+      if (!el) return;
+      el.classList.remove('is-shaking');
+      void el.offsetWidth;
+      el.classList.add('is-shaking');
+      el.addEventListener('animationend', function () { el.classList.remove('is-shaking'); }, { once: true });
+    });
+  };
+  S.doneMark = '<svg class="done-mark" viewBox="0 0 52 52" aria-hidden="true" focusable="false"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
@@ -192,7 +204,7 @@
       var to = email.value.trim(), btn = mail.querySelector('button');
       var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(to);
       email.setAttribute('aria-invalid', ok ? 'false' : 'true');
-      if (!ok) { say('Please add an email address we can reply to.'); email.focus(); return; }
+      if (!ok) { say('Please add an email address we can reply to.'); S.shake([email]); email.focus(); return; }
       mail.dataset.used = '1'; btn.disabled = true;
       say('Sending…');
       S.send({ email: to, message: words, page: 'Home page question box' }, 'Reply requested by ' + to, to).then(function () {
@@ -522,10 +534,10 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = checks.filter(function (c) { return !valid(c[0], c[1]); });
-      if (bad.length) { field(bad[0][0]).focus(); return; }
+      if (bad.length) { S.shake(bad.map(function (c) { return field(c[0]); })); field(bad[0][0]).focus(); return; }
       if (field('cf-hp').value) return; // a bot filled the hidden field
       var name = field('cf-name').value.trim(), email = field('cf-email').value.trim(), need = field('cf-need').value.trim();
-      submit.disabled = true; submit.textContent = 'Sending…';
+      submit.disabled = true; submit.textContent = 'Sending…'; submit.classList.add('is-sending');
       say('', 'Sending your message…');
       var ctl = window.AbortController ? new AbortController() : null;
       // The form service can take up to a minute to answer, so wait for it and tell the visitor why.
@@ -542,15 +554,16 @@
       }).then(function (res) {
         if (!res.ok || String(res.d.success) !== 'true') throw new Error(res.d.message || 'Request failed');
         form.classList.add('sent');
-        say('ok', '<strong>Thanks, ' + esc(name.split(' ')[0]) + '. Your message is on its way.</strong>I read every note myself and will reply to ' + esc(email) + '. If it is urgent, <a href="' + esc(S.bookingUrl || '#') + '">book a call</a>.');
+        say('ok', S.doneMark + '<strong>Thanks, ' + esc(name.split(' ')[0]) + '. Your message is on its way.</strong>I read every note myself and will reply to ' + esc(email) + '. If it is urgent, <a href="' + esc(S.bookingUrl || '#') + '">book a call</a>.');
       }).catch(function () {
         var mail = 'mailto:' + (S.email || '') + '?subject=' + encodeURIComponent('New enquiry for Callou Consulting from ' + name) + '&body=' + encodeURIComponent(need + '\n\n' + name + '\n' + email);
         say('err', timedOut
           ? '<strong>This is taking longer than it should.</strong>Your message may still arrive, and it is still in the form. To be sure it reaches us, <a href="' + mail + '">send it by email instead</a>, or <a href="' + esc(S.bookingUrl || '#') + '">book a call</a>.'
           : '<strong>That did not go through.</strong>Nothing was lost: your message is still in the form. Try again, <a href="' + mail + '">send it by email instead</a>, or <a href="' + esc(S.bookingUrl || '#') + '">book a call</a>.');
+        S.shake([status]);
       }).then(function () {
         clearTimeout(timer); clearTimeout(wait);
-        submit.disabled = false; submit.textContent = 'Send message';
+        submit.disabled = false; submit.textContent = 'Send message'; submit.classList.remove('is-sending');
       });
     });
   }

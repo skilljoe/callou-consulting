@@ -269,11 +269,11 @@
     cap.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = checks.filter(function (c) { return !valid(c); });
-      if (bad.length) { bad[0][0].focus(); return; }
+      if (bad.length) { if (S.shake) S.shake(bad.map(function (c) { return c[0]; })); bad[0][0].focus(); return; }
       if (f('.cf-hp input').value) return; // a bot filled the hidden field
       if (!window.fetch || !S.formEndpoint || !S.formBody) return;
       var name = nameIn.value.trim(), email = emailIn.value.trim(), org = orgIn.value.trim();
-      submit.disabled = true; submit.textContent = 'Sending…';
+      submit.disabled = true; submit.textContent = 'Sending…'; submit.classList.add('is-sending');
       say('', 'Sending your ' + noun + '…');
       var ctl = window.AbortController ? new AbortController() : null;
       // The form service can take up to a minute to answer, so wait for it and tell the visitor why.
@@ -290,15 +290,16 @@
       }).then(function (res) {
         if (!res.ok || String(res.d.success) !== 'true') throw new Error(res.d.message || 'Request failed');
         cap.classList.add('sent');
-        say('ok', '<strong>Thanks, ' + esc(name.split(' ')[0]) + '. Your ' + noun + ' is with Joel.</strong>He will reply to ' + esc(email) + ' with ' + (data.kind === 'policy' ? 'what he would change' : 'where he would start') + '. If you would rather talk it through, <a href="' + esc(S.bookingUrl || '#') + '" target="_blank" rel="noopener">book a call</a>.');
+        say('ok', (S.doneMark || '') + '<strong>Thanks, ' + esc(name.split(' ')[0]) + '. Your ' + noun + ' is with Joel.</strong>He will reply to ' + esc(email) + ' with ' + (data.kind === 'policy' ? 'what he would change' : 'where he would start') + '. If you would rather talk it through, <a href="' + esc(S.bookingUrl || '#') + '" target="_blank" rel="noopener">book a call</a>.');
       }).catch(function () {
         var mail = 'mailto:' + (S.email || '') + '?subject=' + encodeURIComponent('Free tool result: ' + data.name + ' from ' + name) + '&body=' + encodeURIComponent((data.kind === 'policy' ? 'Hi Joel, I made a draft with the AI policy starter. I will paste it below.' : summary) + '\n\n' + name + '\n' + email + (org ? '\n' + org : ''));
         say('err', timedOut
           ? '<strong>This is taking longer than it should.</strong>Your ' + noun + ' may still arrive, and it is still on the page. To be sure it reaches Joel, <a href="' + mail + '">send it by email instead</a>, or <a href="' + esc(S.bookingUrl || '#') + '" target="_blank" rel="noopener">book a call</a>.'
           : '<strong>That did not go through.</strong>Nothing was lost: your ' + noun + ' is still on the page. Try again, <a href="' + mail + '">send it by email instead</a>, or <a href="' + esc(S.bookingUrl || '#') + '" target="_blank" rel="noopener">book a call</a>.');
+        if (S.shake) S.shake([status]);
       }).then(function () {
         clearTimeout(timer2); clearTimeout(wait2);
-        submit.disabled = false; submit.textContent = 'Send my ' + noun + ' to Joel';
+        submit.disabled = false; submit.textContent = 'Send my ' + noun + ' to Joel'; submit.classList.remove('is-sending');
       });
     });
   });
