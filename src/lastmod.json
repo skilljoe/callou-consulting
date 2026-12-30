@@ -1,122 +1,134 @@
 {
   "": {
-    "hash": "9e40fde4881c4c7e",
+    "hash": "f3b86de531bce475",
     "date": "2026-12-29"
   },
   "about/": {
-    "hash": "d96ad2490367f8dd",
+    "hash": "dc18d9ab4650e602",
     "date": "2026-12-29"
   },
   "contact/": {
-    "hash": "df06199bd7a14791",
+    "hash": "b6b70e05313c3f99",
     "date": "2026-12-29"
   },
   "insights/": {
-    "hash": "ae97b08d7ba5322f",
+    "hash": "4281d91a1abf74af",
     "date": "2026-12-29"
   },
   "insights/ai-adoption-canada/": {
-    "hash": "d2eddd4ff11cffa3",
+    "hash": "ed4e2839d864e876",
     "date": "2026-12-29"
   },
   "insights/ai-for-toronto-nonprofits/": {
-    "hash": "693073d7f50e33f5",
+    "hash": "d65870634dca0453",
+    "date": "2026-12-29"
+  },
+  "insights/nonprofit-ai-policy/": {
+    "hash": "9e184d2ba0678591",
     "date": "2026-12-29"
   },
   "insights/outgrown-spreadsheets/": {
-    "hash": "43e73b8fa7db1eb4",
+    "hash": "e675e71c35632f99",
     "date": "2026-12-29"
   },
   "insights/the-process-was-the-product/": {
-    "hash": "eabf944c6c15b114",
+    "hash": "780de21e5bebb8d7",
     "date": "2026-12-29"
   },
   "privacy/": {
-    "hash": "0fcffff1dd891a66",
+    "hash": "fcb933404a00b8bd",
     "date": "2026-12-29"
   },
   "services/": {
-    "hash": "21ed46ccb38e1f96",
+    "hash": "81aa75c60395fe2a",
     "date": "2026-12-29"
   },
   "services/ai-and-data/": {
-    "hash": "3ba4b006a76a67d6",
+    "hash": "75fd36b84ed22cd1",
     "date": "2026-12-29"
   },
   "services/business-consulting/": {
-    "hash": "0a9b9eb8809a9b20",
+    "hash": "e44cc65159201a5d",
     "date": "2026-12-29"
   },
   "services/custom-software/": {
-    "hash": "8cfe840d283cb3f9",
+    "hash": "2e066076bed25ea8",
     "date": "2026-12-29"
   },
   "services/nonprofits/": {
-    "hash": "00ada09cf42cf1c5",
+    "hash": "421a564ddb5d2c9f",
     "date": "2026-12-29"
   },
   "services/websites/": {
-    "hash": "dda7f727498259a2",
+    "hash": "137983193f80d7d6",
     "date": "2026-12-29"
   },
   "speaking/": {
-    "hash": "bfec77ecdbb88e7c",
+    "hash": "51fd4d5f7e07dfc4",
+    "date": "2026-12-29"
+  },
+  "speaking/black-history-month/": {
+    "hash": "4da7256dc2c6eea8",
     "date": "2026-12-29"
   },
   "tools/": {
-    "hash": "a3ffc41edccc2eed",
+    "hash": "d200343da4273062",
+    "date": "2026-12-29"
+  },
+  "tools/ai-policy/": {
+    "hash": "95c42bec997f3175",
     "date": "2026-12-29"
   },
   "tools/hours-back/": {
-    "hash": "3765fab1539c4a87",
+    "hash": "472fb70ad8931cd7",
     "date": "2026-12-29"
   },
   "tools/operations-check/": {
-    "hash": "7aada3435507db58",
+    "hash": "f428494c38012026",
     "date": "2026-12-29"
   },
   "tools/spreadsheet-or-system/": {
-    "hash": "5fd55b535559920d",
+    "hash": "01f56bff92762ce0",
     "date": "2026-12-29"
   },
   "tools/website-check/": {
-    "hash": "8e0d5ff36ce1dc45",
+    "hash": "fcb3bec1c753e4be",
     "date": "2026-12-29"
   },
   "website-by-callou/": {
-    "hash": "638755be1fd4b63e",
+    "hash": "640df4cfef71fdbd",
     "date": "2026-12-29"
   },
   "work/": {
-    "hash": "0ad2c1964d275abb",
+    "hash": "ae1b4e69fb89f8fe",
     "date": "2026-12-29"
   },
   "work/cara-burke/": {
-    "hash": "a110a1b4a6b9bdec",
+    "hash": "362408364fb09849",
     "date": "2026-12-29"
   },
   "work/clearance-club/": {
-    "hash": "f6871e0ba4e07c3c",
+    "hash": "eab271fe362e977d",
     "date": "2026-12-29"
   },
   "work/demand-trades/": {
-    "hash": "171206d6da04564a",
+    "hash": "14290e61067eba07",
     "date": "2026-12-29"
   },
   "work/openpinna/": {
-    "hash": "f2897b4346a5d6b2",
+    "hash": "a58343c1227d5001",
     "date": "2026-12-29"
   },
   "work/quickpos/": {
-    "hash": "fc134fa28a83d378",
+    "hash": "2532e74ea807b7a9",
     "date": "2026-12-29"
   },
   "work/rebuildmeconnect/": {
-    "hash": "e75db00b21c809c1",
+    "hash": "c01b22a609f3edde",
     "date": "2026-12-29"
   },
   "work/spanvo/": {
-    "hash": "67c43ab6c225701c",
+    "hash": "2c6f23b4290bd2c7",
     "date": "2026-12-29"
   }
 }

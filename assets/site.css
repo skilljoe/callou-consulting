@@ -126,7 +126,9 @@ body.menu-open{overflow:hidden}
 
 /* ---------- Breadcrumbs ---------- */
 .crumbs{position:absolute;z-index:3;left:0;right:0;top:calc(var(--header-h) + 14px);pointer-events:none}
-.crumbs ol{width:min(100% - 2*var(--gutter), var(--maxw));margin:0 auto;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;font:500 13px var(--mono);letter-spacing:.01em;color:var(--muted)}
+.crumbs ol{width:min(100% - 2*var(--gutter), var(--maxw));margin:0 auto;padding:0;list-style:none;display:flex;gap:6px;font:500 13px var(--mono);letter-spacing:.01em;color:var(--muted)}
+.crumbs li{white-space:nowrap;flex:none}
+.crumbs li:last-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .crumbs li+li::before{content:"/";margin-right:6px;opacity:.5}
 .crumbs a{pointer-events:auto;text-decoration:none;color:var(--muted);padding:6px 0;transition:color .2s ease}
 .crumbs a:hover{color:var(--ink)}
@@ -200,6 +202,7 @@ body.menu-open{overflow:hidden}
 .prose{max-width:40em;font-size:17.5px;color:var(--muted)}
 .prose p.lead,.lead{font:400 clamp(21px,2vw,26px)/1.45 var(--serif);color:var(--ink);letter-spacing:-.01em}
 .prose a{color:var(--gold-ink);text-underline-offset:3px}
+.prose a.btn{color:var(--ink)}.prose a.btn-primary{color:var(--paper)}
 .prose ul{margin:0 0 1em;padding-left:1.2em}.prose li{margin:0 0 .6em}.prose li::marker{color:var(--gold)}.prose strong{color:var(--ink);font-weight:600}
 .f-base a{color:inherit;text-underline-offset:3px}
 .for{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink)}
@@ -757,7 +760,7 @@ a.fact:hover{border-color:var(--line-2);box-shadow:var(--shadow-soft)}
 
 /* ---------- Service cards ---------- */
 .svc-cards{list-style:none;margin:0;padding:0;display:grid;gap:clamp(14px,1.6vw,20px)}
-@media (min-width:820px){ .svc-cards{grid-template-columns:1fr 1fr} }
+@media (min-width:820px){ .svc-cards{grid-template-columns:1fr 1fr} .tool-cards>li:last-child:nth-child(odd){grid-column:1/-1} }
 .svc-cards>li{display:flex}
 /* Names start at the top of every card. Cards in the same row share their lines, so the text under the names and the links line up too. */
 @supports (grid-template-rows:subgrid){
@@ -785,3 +788,12 @@ a.fact:hover{border-color:var(--line-2);box-shadow:var(--shadow-soft)}
 .facts-logo .brand-logo{width:56px;height:56px;border-radius:22%}
 .facts-logo .brand-logo.is-word{width:auto;height:34px;border-radius:0;max-width:100%}
 .wl-name .brand-logo{width:.6em;height:.6em}
+
+/* Speaking: bios, introduction and photo for organizers */
+.kit{display:grid;gap:14px}
+.kit-item{padding:clamp(20px,2.6vw,30px);border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.kit-item h3{margin:0 0 8px;font:400 clamp(21px,2vw,25px)/1.2 var(--serif);letter-spacing:-.01em}
+.kit-item p{margin:0;color:var(--muted);user-select:text}
+.kit-item ul{margin:0;padding-left:1.2em;color:var(--muted)}
+.kit-item li{margin:0 0 .4em}
+.kit-item li::marker{color:var(--gold)}

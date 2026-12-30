@@ -9,7 +9,7 @@ export const SITE = {
   name: 'Callou Consulting',
   founder: 'Joel Callou',
   bookingUrl: 'https://calendly.com/joecallou',
-  email: 'joecallou@gmail.com', // TODO(Joel): switch to joel@ your domain once it exists.
+  email: 'hello@joelcallou.com', // Forwards to Joel's inbox, and is where the forms deliver too.
   linkedinUrl: 'https://www.linkedin.com/in/callou876/',
   // Callou Consulting's own profiles elsewhere. They go into the business's structured data (sameAs), which
   // tells AI engines these pages are the same firm. Add each one once it is live: the LinkedIn company page,
@@ -438,6 +438,36 @@ export const SPEAKING_TOPICS = [
   ['AI that hands time back', 'For teams and nonprofits: where AI helps, where it does not, and how people stay in charge.'],
 ];
 
+// For organizers: bios to paste into a program, an introduction to read aloud, and the photo. Confirmed facts only.
+export const SPEAKER_KIT = {
+  short: 'Joel Callou is the founder of Callou Consulting, a Toronto firm that helps small businesses and nonprofits run better and builds the software they need. He also founded OpenPinna, a public safety AI startup. From Kingston, Jamaica, he studied law at the University of the West Indies and speaks about careers, business and AI.',
+  long: 'Joel Callou is the founder of Callou Consulting in Toronto, where he helps small businesses and nonprofits improve how they run, then builds the software, AI tools and websites they need. His first client engagement became RebuildMeConnect, a case management portal used by a nonprofit serving young people in Brampton and Toronto. In 2024 he founded OpenPinna, an AI startup that helps officers make decisions grounded in law and people\u2019s rights. Joel led the student council at Kingston College in Jamaica and studied law at the University of the West Indies before a career in media sales, community building and business analysis. He has spoken for Jays Care Foundation, the York Region District School Board and the Newmarket African Caribbean Canadian Association, and writes the newsletter Count on Callou.',
+  intro: 'Our next speaker started out leading the student council at Kingston College in Jamaica, studied law, sold media, and then became a business analyst in Toronto. Today he runs Callou Consulting and builds AI that respects people\u2019s rights. He is here to tell you how it actually happened, mistakes included. Please welcome Joel Callou.',
+  photo: ['assets/joel-callou.jpg', 'joel-callou.jpg'],
+  tell: ['The date, the place and the start time', 'Who will be in the room, and roughly how many', 'What you want people to do or feel when they leave', 'The format: keynote, panel, workshop or booth'],
+};
+
+// The Black History Month page (speaking/black-history-month/). Built on talks Joel has given.
+export const BHM = {
+  title: 'Black History Month speaker, Toronto',
+  description: 'Joel Callou speaks at Black History Month events in Toronto and the GTA for schools, workplaces and community groups: careers, business and AI.',
+  headline: ['The history is still', 'being built.'],
+  lede: 'Black History Month talks for schools, workplaces and community organizations in Toronto and the GTA. I talk about what comes next: how a career starts, how a business gets off the ground, and who gets to shape AI.',
+  proof: 'In February 2025 I joined the panel at NACCA\u2019s Black History Month reception at Old Town Hall in Newmarket, on leadership, innovation and wellness for Black destiny, and presented on AI as the founder of OpenPinna. That May I gave the keynote at the York Region District School Board\u2019s Alliance of Educators for Black Students Achievement Awards, for an audience of about 550.',
+  talks: [
+    ['Nobody hands you the map', 'For students and youth programs. How a career actually starts, told through my own path from Kingston to Toronto: the skills that carried over, the mistakes, and the people who opened doors.'],
+    ['Skills that travel', 'For workplaces and employee groups. What newcomers and career changers bring that a resume does not show, and how a team can make room for it.'],
+    ['Who gets to shape AI', 'For community organizations, schools and public bodies. Why the people affected by AI belong in the room when it is built, from someone building it for public safety.'],
+    ['From idea to first customer', 'For founders and small business owners. What the first year of a business asks of you, and the plain steps that come before the pitch deck.'],
+  ],
+  faq: [
+    ['Who are these talks for?', 'Schools, workplaces, employee groups, community organizations and public bodies. The same story is told differently for a gym full of students and a boardroom, so tell me who will be there.'],
+    ['Do you travel outside Toronto?', 'Yes. I am based in Toronto and speak across the GTA. I am open to events elsewhere in Canada and the Caribbean, in person or by video.'],
+    ['Can we book you outside February?', 'Yes. Career days, staff summits, graduations and team days run all year, and these talks work at any of them.'],
+    ['How do we book?', 'Email the date, the place, who will be in the room and what you want them to leave with. I reply personally.'],
+  ],
+};
+
 // Articles. A piece with status 'draft' shows on the Insights page as "In the notebook" with no link.
 // To publish: set status to 'published', add date (YYYY-MM-DD) and body (HTML paragraphs), then rebuild.
 export const ARTICLES = [
@@ -515,6 +545,38 @@ export const ARTICLES = [
 <li>Start with one small, boring task, measure the time it saves, then decide on the next one.</li>
 </ul>
 <p>In RebuildMeConnect, the case management portal I built for a youth nonprofit in Brampton and Toronto, summaries and matching happen inside the system, next to the case file, and staff make every decision about the young people they serve.</p>`,
+  },
+  {
+    slug: 'nonprofit-ai-policy',
+    title: 'Your nonprofit already uses AI. Here is the policy it needs.',
+    metaTitle: 'AI policy for nonprofits: what to include',
+    question: 'What should an AI policy for a small nonprofit say?',
+    teaser: 'Most Canadian nonprofits use AI, and most of those have no rules for it. A good policy fits on two pages and answers seven plain questions.',
+    topic: 'AI and people',
+    services: ['ai-and-data'],
+    work: ['rebuildmeconnect', 'openpinna'],
+    tool: 'ai-policy',
+    status: 'published',
+    date: '2026-12-29',
+    body: `<p>It should say what your team uses AI for, what never goes into it, which decisions always belong to a person, and who to tell when something goes wrong. For a small nonprofit that fits on two pages. If people will not read it, it will not protect anyone.</p>
+<h2>Why write one now</h2>
+<p>Because your team is probably using AI already. <a href="https://imaginecanada.ca/en/research/ai-report" target="_blank" rel="noopener">Imagine Canada surveyed 963 organizations</a> in the summer of 2025. Eighty percent said they use AI in some way. Only 10 percent had formal policies. Among the organizations using AI, 64 percent had no policy and were not working on one.</p>
+<p>That gap matters more in a nonprofit than almost anywhere else. The files hold people\u2019s hardest moments. One well meaning person pasting a case note into a free tool to get a summary is all it takes.</p>
+<h2>Seven questions a good policy answers</h2>
+<ul>
+<li><strong>What do we use AI for?</strong> Name the tasks. Drafting letters, summarizing meetings, finding a document. Anything not on the list needs a yes first.</li>
+<li><strong>What never goes in?</strong> Names, case notes, health details, anything about a child. Be specific, because \u201csensitive information\u201d means something different to everyone.</li>
+<li><strong>Which tools are allowed?</strong> Someone should check where the information is stored, who can see it, and whether the provider trains its models on it.</li>
+<li><strong>What does a person always decide?</strong> Eligibility, risk, and anything else that changes what happens to somebody.</li>
+<li><strong>Who checks the work?</strong> AI gets facts wrong with great confidence. The person who sends it owns it.</li>
+<li><strong>When do we tell people?</strong> The people you serve should not have to guess whether they are talking to a machine.</li>
+<li><strong>Who do we tell when it goes wrong?</strong> One name, the same day, with no blame for speaking up.</li>
+</ul>
+<h2>What I learned building it into software</h2>
+<p>I studied law before I built software, and it shows up here. In <a href="../../work/openpinna/">OpenPinna</a>, my public safety AI startup, a human stays in charge of every decision by design. In <a href="../../work/rebuildmeconnect/">RebuildMeConnect</a>, summaries and matching sit beside the case file and staff make the call. The rule is the same in both: AI prepares, people decide. A policy is how you hold that line before you have software that holds it for you.</p>
+<h2>Start with a draft, not a committee</h2>
+<p>I built a free <a href="../../tools/ai-policy/">AI policy starter</a>. Answer six questions and it writes a first draft for your organization, in plain language, that you can copy or open in Word. Then do three things: read it aloud at a staff meeting, change what does not match how you work, and take it to your board.</p>
+<p>It is a starting point, not legal advice. If you hold health, child welfare or immigration records, have a lawyer or a privacy officer read it before you adopt it.</p>`,
   },
   {
     slug: 'ai-adoption-canada',
